@@ -2,7 +2,7 @@
 
 Thank you for sharing a template! A good one saves many people the work of setting up the same lists. This page shows how to make one, check it and send it in.
 
-You need Swift To-Do List 12 to make and try the template, a GitHub account, and [Node.js](https://nodejs.org/) 20 or later to run the check.
+You need Swift To-Do List to make and try the template, a GitHub account, and [Node.js](https://nodejs.org/) 20 or later to run the check.
 
 ## 1. Make the items in the app
 
@@ -58,7 +58,7 @@ Try the file as someone else would get it: in a new, empty database, choose **Im
 
 Don't edit `catalog.json`: it is written automatically when a template is added to `main`.
 
-The menu commands in steps 2 to 4 (**Save as Template…**, **Export…** and **Import Template File…**) come with app version 12.0, which is being finished now. Until then, or whenever you prefer, you can write `template.json` by hand with [FORMAT.md](FORMAT.md) and the examples in [`templates/`](templates/).
+The menu commands in steps 2 to 4 (**Save as Template…**, **Export…** and **Import Template File…**) come with the next version of the app, which is being finished now. Until then, or whenever you prefer, you can write `template.json` by hand with [FORMAT.md](FORMAT.md) and the examples in [`templates/`](templates/).
 
 ## What the reviewers check
 

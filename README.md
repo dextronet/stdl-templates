@@ -1,37 +1,8 @@
 # Swift To-Do List templates
 
-Ready-made templates for **Swift To-Do List 12**, the task manager for Mac, Windows, the web and phones. A template makes a whole setup in one step: a project folder with its plan, a checklist with notes, a Document with a spreadsheet it reads, and the automations that go with them.
+Ready-made templates for **Swift To-Do List**, the task manager for Mac, Windows, the web and phones. A template makes a whole setup in one step: a project folder with its plan, a checklist with notes, a Document with a spreadsheet it reads, and the automations that go with them.
 
 This repository is the public catalog of these templates. Anyone can suggest a new one: see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## How the app uses it
-
-- The app reads the catalog straight from this repository: first [`catalog.json`](catalog.json), at `https://raw.githubusercontent.com/dextronet/stdl-templates/main/catalog.json`, then each template's `template.json` and preview picture next to it. It keeps a copy of what it has read.
-- `catalog.json` lists the categories and, for each template, its name, description, category, tags, author, version, license, the oldest app version it needs, what it makes (its top item's type, how many items and tasks, whether it has automations and questions), its file with the file's size and SHA-256, and its preview.
-- When someone uses a template, the app checks the file, asks the template's questions, and makes its items in their database in one step that Undo takes back. Due dates count from that day. Priorities, statuses and fields are matched by name, and anything the database doesn't have is left out. Automations are added **switched off**.
-- `catalog.json` is written by a GitHub Action whenever `templates/` or `categories.json` changes on `main`. Don't edit it by hand.
-
-## What's in it
-
-```text
-catalog.json                  the index the app reads (written by the Action)
-categories.json               the categories, kept by Dextronet
-templates/
-  <id>/
-    template.json             one template
-    preview.png               its preview picture (optional)
-schema/
-  stdl-template.schema.json   the format's JSON Schema
-scripts/
-  check.mjs                   npm run check, npm run catalog
-  LICENSE                     MIT, for scripts/ and .github/
-.github/
-  workflows/check.yml         checks pull requests, updates catalog.json on main
-  pull_request_template.md    the checklist of a pull request
-FORMAT.md                     the template format, for template authors
-CONTRIBUTING.md               how to add a template
-LICENSE                       CC BY 4.0, for the templates and everything else
-```
 
 ## The templates
 
