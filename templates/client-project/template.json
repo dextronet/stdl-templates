@@ -10,6 +10,7 @@
   "version": "1.0.0",
   "license": "CC-BY-4.0",
   "minAppVersion": "12.0.0",
+  "preview": "preview.png",
   "questions": [
     {
       "key": "client",

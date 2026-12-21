@@ -2,7 +2,7 @@
   "name": "stdl-templates",
   "version": "1.0.0",
   "private": true,
-  "description": "Checks the Swift To-Do List template catalogue and writes catalog.json.",
+  "description": "Checks the Swift To-Do List template catalog and writes catalog.json.",
   "license": "MIT",
   "type": "module",
   "engines": {

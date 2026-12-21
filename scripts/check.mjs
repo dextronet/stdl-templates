@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Checks the template catalogue and writes its index.
+ * Checks the template catalog and writes its index.
  *
  *   npm run check     checks categories.json and every templates/<id>/ folder
  *   npm run catalog   checks, then writes catalog.json (only when something in it changed)
@@ -32,9 +32,9 @@ const TEMPLATE_FILE = 'template.json';
 
 /** The format's limits (format v1). */
 const LIMITS = { bytes: 5_000_000, jsonDepth: 120, nodeDepth: 10, taskDepth: 10, nodes: 500, tasks: 5_000 };
-/** The catalogue's preview picture. */
+/** The catalog's preview picture. */
 const PREVIEW = { file: 'preview.png', width: 1200, height: 750, bytes: 300_000 };
-/** The catalogue's license. */
+/** The catalog's license. */
 const LICENSE = 'CC-BY-4.0';
 /** Templates came with this app version. */
 const FIRST_APP_VERSION = '12.0.0';
@@ -791,7 +791,7 @@ function checkTemplate(id, validate, categoryIds) {
   const shaped = validate(raw);
   if (!shaped) for (const line of schemaErrors(validate.errors ?? [])) report.errors.push(line);
 
-  // the catalogue's own rules (each where the schema found its field well formed)
+  // the catalog's own rules (each where the schema found its field well formed)
   if (typeof raw.id === 'string' && raw.id !== id)
     report.error(['id'], `must be the folder's name, "${id}" (or rename the folder to "${raw.id}")`);
   if (typeof raw.category === 'string' && !categoryIds.has(raw.category))
@@ -800,7 +800,7 @@ function checkTemplate(id, validate, categoryIds) {
       `"${raw.category}" is not a category of ${CATEGORIES_FILE} (${[...categoryIds].join(', ')}); suggest a new one in the pull request`,
     );
   if (typeof raw.license === 'string' && raw.license !== LICENSE)
-    report.error(['license'], `templates of this catalogue are ${LICENSE}`);
+    report.error(['license'], `templates of this catalog are ${LICENSE}`);
   if (
     typeof raw.minAppVersion === 'string' &&
     /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(raw.minAppVersion) &&
@@ -811,7 +811,7 @@ function checkTemplate(id, validate, categoryIds) {
   // the preview picture
   const hasPreview = files.includes(PREVIEW.file);
   if (raw.preview !== undefined && raw.preview !== PREVIEW.file)
-    report.error(['preview'], `the catalogue's preview is a PNG named "${PREVIEW.file}"`);
+    report.error(['preview'], `the catalog's preview is a PNG named "${PREVIEW.file}"`);
   else if (raw.preview !== undefined && !hasPreview)
     report.error(['preview'], `${TEMPLATES_DIR}/${id}/${PREVIEW.file} is missing`);
   else if (raw.preview === undefined && hasPreview)

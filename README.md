@@ -2,11 +2,11 @@
 
 Ready-made templates for **Swift To-Do List 12**, the task manager for Mac, Windows, the web and phones. A template makes a whole setup in one step: a project folder with its plan, a checklist with notes, a Document with a spreadsheet it reads, and the automations that go with them.
 
-This repository is the public catalogue of these templates. Anyone can suggest a new one: see [CONTRIBUTING.md](CONTRIBUTING.md).
+This repository is the public catalog of these templates. Anyone can suggest a new one: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How the app uses it
 
-- The app reads the catalogue straight from this repository: first [`catalog.json`](catalog.json), at `https://raw.githubusercontent.com/dextronet/stdl-templates/main/catalog.json`, then each template's `template.json` and preview picture next to it. It keeps a copy of what it has read.
+- The app reads the catalog straight from this repository: first [`catalog.json`](catalog.json), at `https://raw.githubusercontent.com/dextronet/stdl-templates/main/catalog.json`, then each template's `template.json` and preview picture next to it. It keeps a copy of what it has read.
 - `catalog.json` lists the categories and, for each template, its name, description, category, tags, author, version, license, the oldest app version it needs, what it makes (its top item's type, how many items and tasks, whether it has automations and questions), its file with the file's size and SHA-256, and its preview.
 - When someone uses a template, the app checks the file, asks the template's questions, and makes its items in their database in one step that Undo takes back. Due dates count from that day. Priorities, statuses and fields are matched by name, and anything the database doesn't have is left out. Automations are added **switched off**.
 - `catalog.json` is written by a GitHub Action whenever `templates/` or `categories.json` changes on `main`. Don't edit it by hand.
@@ -43,7 +43,7 @@ LICENSE                       CC BY 4.0, for the templates and everything else
 
 ## The format in short
 
-A template is one JSON file with `"format": "stdl-template"` and `"schema": 1`. Its top level holds the catalogue's facts about it (`id`, `name`, `description`, `category`, `tags`, `author`, `version`, `license`, `minAppVersion`), optional `questions`, the `root` item, and optional `automations`.
+A template is one JSON file with `"format": "stdl-template"` and `"schema": 1`. Its top level holds the catalog's facts about it (`id`, `name`, `description`, `category`, `tags`, `author`, `version`, `license`, `minAppVersion`), optional `questions`, the `root` item, and optional `automations`.
 
 - **Items** are To-Do Lists, Lists (a List that holds other items is a folder), memos, Documents and spreadsheets, nested to any depth.
 - **Parts** are what an item holds: its tasks, a memo's or a Document's text, a spreadsheet's workbook.
@@ -67,7 +67,7 @@ npm run catalog   # checks, then writes catalog.json if anything in it changed
 
 ## Licenses
 
-- **The templates, and everything else in this repository** except the two folders below, are licensed under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0). You may share and adapt them for any purpose, as long as you give credit: name the template's `author` and this catalogue, link to the license, and say if you changed it.
+- **The templates, and everything else in this repository** except the two folders below, are licensed under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0). You may share and adapt them for any purpose, as long as you give credit: name the template's `author` and this catalog, link to the license, and say if you changed it.
 - **The check scripts** in [`scripts/`](scripts/) and [`.github/`](.github/), with the `package.json` that runs them, are licensed under the [MIT License](scripts/LICENSE), Copyright (c) 2026 Dextronet.
 
 Swift To-Do List is made by Dextronet.

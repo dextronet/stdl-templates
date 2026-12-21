@@ -20,7 +20,7 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 - [What v1 does not keep](#what-v1-does-not-keep)
 - ["Needs a newer version of the app"](#needs-a-newer-version-of-the-app)
 - [Text is data](#text-is-data)
-- [The catalogue's own rules](#the-catalogues-own-rules)
+- [The catalog's own rules](#the-catalogues-own-rules)
 
 ## A small example
 
@@ -70,12 +70,12 @@ Two kinds of text appear below:
 | `name` | yes | Its name, one line, at most 200 characters. |
 | `description` | yes | What it makes and who it is for: text, at most 2,000 characters. |
 | `category` | yes | A category id from [`categories.json`](categories.json). |
-| `tags` | yes | Up to 20 words for search in the catalogue (lowercase letters, digits and dashes, at most 40 each). May be `[]`. These are not the tags of tasks. |
+| `tags` | yes | Up to 20 words for search in the catalog (lowercase letters, digits and dashes, at most 40 each). May be `[]`. These are not the tags of tasks. |
 | `author` | yes | Who made it, one line, at most 200 characters. |
 | `version` | yes | The template's own version, like `1.0.0`. Raise it when you change the template. |
-| `license` | yes | An SPDX license id. In this catalogue: `CC-BY-4.0`. |
+| `license` | yes | An SPDX license id. In this catalog: `CC-BY-4.0`. |
 | `minAppVersion` | yes | The oldest app version that makes it whole, like `12.0.0`. |
-| `preview` | no | The file name of a picture beside the template (`.png`, `.jpg`, `.jpeg` or `.webp`). In this catalogue: `preview.png`. |
+| `preview` | no | The file name of a picture beside the template (`.png`, `.jpg`, `.jpeg` or `.webp`). In this catalog: `preview.png`. |
 | `questions` | no | Up to 10 [questions](#questions-and-placeholders) asked before the template is used. |
 | `root` | yes | The top [item](#items). |
 | `automations` | no | Up to 50 [automations](#automations). |
@@ -216,7 +216,7 @@ They are not filled in anywhere else: not in the template's own name and descrip
 
 `{{ client }}`, with spaces, works too. In Markdown (notes, memos, Documents), an answer is put in as plain text: its Markdown characters show as written, and line breaks become spaces. An unanswered question without a default leaves the placeholder empty. An answer that itself holds `{{...}}` is not filled again. If an item's name ends up empty, it gets the template's name.
 
-A placeholder whose key no question has stays in the text as written. The catalogue's check refuses it.
+A placeholder whose key no question has stays in the text as written. The catalog's check refuses it.
 
 ## Keys and references
 
@@ -235,7 +235,7 @@ When the template is used, every key becomes the id of the new item or task, so 
 | A Document's mention of an item (`node`) | Any item |
 | A Document's mention of a task (`item`) | A task |
 
-An automation that names a key no item or task has is refused. A Document's reference to a key that nothing has is left out (a mention becomes its label as plain text). The catalogue's check refuses both.
+An automation that names a key no item or task has is refused. A Document's reference to a key that nothing has is left out (a mention becomes its label as plain text). The catalog's check refuses both.
 
 ## Documents
 
@@ -324,7 +324,7 @@ An automation does something when something happens: "when the kick-off task is 
 
 | `kind` | Fields |
 | --- | --- |
-| `task` | `event`: `created`, `completed`, `changed` or `moved`. Optional: `lists` (list keys, with their sub-lists), `tasks` (task keys), `fields` (for `changed`: only these fields count, as the app's field ids; best made in the app). Without `lists` or `tasks`, any task in the database counts. |
+| `task` | `event`: `created`, `completed`, `changed` or `moved`. Optional: `lists` (list keys, with their sub-lists), `tasks` (task keys), `fields` (for `changed`: only these fields count, by their names as the database shows them, such as `Priority` or a custom field's name; a template whose watched field the database doesn't have leaves that automation out). Without `lists` or `tasks`, any task in the database counts. |
 | `count` | `list` (a list key, with its sub-lists), `which` (`open`, `done`, `all`, `overdue` or `today`), `op` (`above` or `below`) and `value` (0 to 1,000,000): it runs when the number of tasks crosses the line. |
 | `value` | `formula` (a Document formula: a cell, `TASKS(...)`, `TIMESPENT(...)`), `op` (`above`, `below` or `changes`), `value` (a number), and optionally `books` (spreadsheet names to keys, as in a Document) and `cell` (the cell it watches; made in the app). |
 | `date` | `field` (`due` or `start`), `daysBefore` (0 to 365), `at` (`"09:00"`), and optionally `lists` and `tasks`: it runs when a task's date comes. |
@@ -341,7 +341,7 @@ An automation does something when something happens: "when the kick-off task is 
 
 The texts of steps may hold `{task}`, `{list}`, `{count}`, `{value}` and `{automation}`, filled in when the automation runs (single braces; `{{key}}` placeholders are filled when the template is used). An automation of a template cannot ask an AI agent: agents belong to one database.
 
-The format also accepts a fixed day (`2027-01-31`) as an automation's `due` or `start`. This catalogue doesn't: by the time someone uses the template, the day is past.
+An automation's `due` and `start` are always relative, like every date in a template. A fixed day (`2027-01-31`) is refused: by the time someone uses the template, the day would be past.
 
 ## Limits
 
@@ -390,9 +390,9 @@ Set `minAppVersion` to the oldest app version that has everything your template 
 
 Nothing in a template is read as HTML or run as code. Names and titles are plain text, Markdown is read by the app's Markdown reader, and a Document's blocks and a workbook are checked by the app before anything is made. The app refuses a file with one of three reasons: it needs a newer version of the app, it is too large, or it is not a valid template (with the place and the problem, such as `root.children[0].parts[0].tasks[1].due: dates in a template are relative to the day it is used`).
 
-## The catalogue's own rules
+## The catalog's own rules
 
-`npm run check` checks everything on this page that the app checks, and a little more for this catalogue:
+`npm run check` checks everything on this page that the app checks, and a little more for this catalog:
 
 - the folder's name is the template's `id`, and the folder holds only `template.json` and `preview.png`;
 - the `category` is in `categories.json`, and the `license` is `CC-BY-4.0`;

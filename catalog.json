@@ -1,7 +1,7 @@
 {
   "format": "stdl-template-catalog",
   "schema": 1,
-  "generated": "2026-12-21T14:29:34Z",
+  "generated": "2026-12-21T15:33:02Z",
   "categories": [
     {
       "id": "projects",
@@ -76,9 +76,9 @@
       "hasAutomations": true,
       "hasQuestions": true,
       "file": "templates/client-project/template.json",
-      "size": 10992,
-      "sha256": "7283aa95c082ef27e36a6a4af9d12372708f480c680c61ef25f347252160376d",
-      "preview": null
+      "size": 11020,
+      "sha256": "d1a6df803bb05213801e35ad1dcc117464a08d1682c285b0519a00c67fb64ba3",
+      "preview": "templates/client-project/preview.png"
     },
     {
       "id": "trip-planning",
@@ -102,9 +102,9 @@
       "hasAutomations": false,
       "hasQuestions": true,
       "file": "templates/trip-planning/template.json",
-      "size": 6679,
-      "sha256": "d59009109beca28f65e5916ade97be316cf0ea5447cd49e9910472e3d1bc61ad",
-      "preview": null
+      "size": 6707,
+      "sha256": "bf80fed2c4526f6b6eeb821a7e885757654170e544724ba1ae6c20ad70a932b0",
+      "preview": "templates/trip-planning/preview.png"
     },
     {
       "id": "weekly-review",
@@ -128,9 +128,9 @@
       "hasAutomations": false,
       "hasQuestions": false,
       "file": "templates/weekly-review/template.json",
-      "size": 4374,
-      "sha256": "1afb3291f3aa18b326993007ba41c8cb60c0054eefc4d20eba2bf87c925a6b1b",
-      "preview": null
+      "size": 4402,
+      "sha256": "b2ab67a0cb09c2795191fd2d254d62d2fe770fda90ee6783c8bdf1171ce41476",
+      "preview": "templates/weekly-review/preview.png"
     }
   ]
 }
