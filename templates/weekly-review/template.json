@@ -1,0 +1,94 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "weekly-review",
+  "name": "Weekly review",
+  "description": "A checklist for a weekly review in about an hour: empty your inboxes, bring your calendar and tasks up to date, and pick next week's priorities. Every step has short notes on how to do it, and a memo beside the tasks explains the routine. Make a fresh copy from the template every week.",
+  "category": "planning",
+  "tags": ["weekly", "review", "routine", "productivity", "checklist"],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "root": {
+    "type": "todo_list",
+    "name": "Weekly review",
+    "icon": "stdl:1016",
+    "options": { "show_numbers": true, "task_order": "manual" },
+    "parts": [
+      {
+        "kind": "tasks",
+        "tasks": [
+          {
+            "title": "Get clear",
+            "estimate_minutes": 20,
+            "notes": "Empty your head and your inboxes, so that nothing waits in a place you don't look.",
+            "subtask_order": "manual",
+            "subtasks": [
+              { "title": "Gather loose papers, receipts and notes in one place" },
+              {
+                "title": "Go through your email inbox",
+                "notes": "For each message, choose one:\n\n- **Delete** or archive it.\n- **Do it now**, if it takes less than two minutes.\n- **Make it a task**, with a due date if it has one."
+              },
+              { "title": "Go through your other inboxes: messages, voicemail, downloads, the desktop" },
+              {
+                "title": "Write down everything still on your mind",
+                "notes": "Calls to make, things to buy, ideas, worries. Add each one as a task, or delete it."
+              }
+            ]
+          },
+          {
+            "title": "Get current",
+            "estimate_minutes": 25,
+            "subtask_order": "manual",
+            "subtasks": [
+              {
+                "title": "Look back at last week's calendar",
+                "notes": "Did a meeting or an event leave something to follow up? Add it as a task."
+              },
+              {
+                "title": "Look ahead at the next two weeks in your calendar",
+                "notes": "Add tasks for what you need to prepare: meetings, trips, birthdays, deadlines."
+              },
+              {
+                "title": "Go through your open tasks",
+                "notes": "Check off what is done, delete what no longer matters, and move the due dates that slipped."
+              },
+              {
+                "title": "Check what you are waiting for",
+                "notes": "Look at the tasks with the status **Waiting**. Send a reminder where it has been too long."
+              },
+              {
+                "title": "Review your projects",
+                "notes": "Each active project needs at least one next step. Add one where it is missing."
+              }
+            ]
+          },
+          {
+            "title": "Plan next week",
+            "estimate_minutes": 15,
+            "subtask_order": "manual",
+            "subtasks": [
+              { "title": "Read through your someday and maybe ideas" },
+              {
+                "title": "Pick the three most important tasks for next week",
+                "priority": "High",
+                "notes": "Give each one a due date and the priority **High**, so that they lead your lists."
+              },
+              { "title": "Block time in your calendar for them" }
+            ]
+          },
+          {
+            "title": "Look back on the week",
+            "estimate_minutes": 5,
+            "notes": "Answer each question in a sentence or two, here in the notes:\n\n1. What went well this week?\n2. What got in the way?\n3. What will you do differently next week?\n\n---\n\n"
+          }
+        ]
+      },
+      {
+        "kind": "memo",
+        "markdown": "## How to use this list\n\nPick a time each week that you can keep free, such as Friday afternoon, and work through the steps from top to bottom. Check them off as you go.\n\n| Step | About |\n| --- | --- |\n| Get clear | 20 minutes |\n| Get current | 25 minutes |\n| Plan next week | 15 minutes |\n| Look back on the week | 5 minutes |\n\nNext week, make a fresh copy: **New from Template…**, then **Weekly review**."
+      }
+    ]
+  }
+}

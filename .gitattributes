@@ -1,0 +1,3 @@
+# The same bytes on every computer: catalog.json lists each template's size and SHA-256.
+* text=auto eol=lf
+*.png binary

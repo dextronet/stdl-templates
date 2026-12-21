@@ -1,0 +1,52 @@
+[
+  {
+    "id": "projects",
+    "name": "Projects",
+    "description": "Plan and track projects from the kick-off to the finish."
+  },
+  {
+    "id": "work",
+    "name": "Work",
+    "description": "Everyday work: meetings, routines, onboarding and team checklists."
+  },
+  {
+    "id": "personal",
+    "name": "Personal",
+    "description": "Your own goals, habits and life admin."
+  },
+  {
+    "id": "planning",
+    "name": "Planning & Reviews",
+    "description": "Daily, weekly and yearly planning, reviews and goal setting."
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "description": "Budgets, bills, taxes and savings."
+  },
+  {
+    "id": "travel",
+    "name": "Travel",
+    "description": "Trips, packing lists and itineraries."
+  },
+  {
+    "id": "home",
+    "name": "Home & Family",
+    "description": "Chores, moving, repairs and household projects."
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "description": "Courses, studying, research and teaching."
+  },
+  {
+    "id": "health",
+    "name": "Health & Fitness",
+    "description": "Exercise, appointments, meals and well-being."
+  },
+  {
+    "id": "events",
+    "name": "Events",
+    "description": "Parties, weddings, conferences and other events."
+  }
+]

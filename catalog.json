@@ -1,0 +1,136 @@
+{
+  "format": "stdl-template-catalog",
+  "schema": 1,
+  "generated": "2026-12-21T14:29:34Z",
+  "categories": [
+    {
+      "id": "projects",
+      "name": "Projects",
+      "description": "Plan and track projects from the kick-off to the finish."
+    },
+    {
+      "id": "work",
+      "name": "Work",
+      "description": "Everyday work: meetings, routines, onboarding and team checklists."
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "description": "Your own goals, habits and life admin."
+    },
+    {
+      "id": "planning",
+      "name": "Planning & Reviews",
+      "description": "Daily, weekly and yearly planning, reviews and goal setting."
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "description": "Budgets, bills, taxes and savings."
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "description": "Trips, packing lists and itineraries."
+    },
+    {
+      "id": "home",
+      "name": "Home & Family",
+      "description": "Chores, moving, repairs and household projects."
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "description": "Courses, studying, research and teaching."
+    },
+    {
+      "id": "health",
+      "name": "Health & Fitness",
+      "description": "Exercise, appointments, meals and well-being."
+    },
+    {
+      "id": "events",
+      "name": "Events",
+      "description": "Parties, weddings, conferences and other events."
+    }
+  ],
+  "templates": [
+    {
+      "id": "client-project",
+      "name": "Client project",
+      "description": "A folder for one client project: a plan in four phases with subtasks and due dates, a brief to fill in, and a budget page that adds up the costs from a small spreadsheet. It asks for the client's name and puts it in the folder's name, the tasks and the brief. Due dates count from the day you use the template; move them to fit your project.\n\nIt includes one automation, added switched off: when you complete the kick-off meeting, it adds a task to send the client a summary, due the next day. Turn it on in Manage › Automations if you want it.",
+      "category": "projects",
+      "tags": [
+        "clients",
+        "freelance",
+        "agency",
+        "budget"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "list",
+      "items": 5,
+      "tasks": 21,
+      "hasAutomations": true,
+      "hasQuestions": true,
+      "file": "templates/client-project/template.json",
+      "size": 10992,
+      "sha256": "7283aa95c082ef27e36a6a4af9d12372708f480c680c61ef25f347252160376d",
+      "preview": null
+    },
+    {
+      "id": "trip-planning",
+      "name": "Trip planning",
+      "description": "A folder for one trip: a to-do list of what to arrange before you go, a packing list grouped by kind to check off as you pack, and an itinerary to fill in day by day. It asks where you are going and puts it in the folder's name and the itinerary.\n\nThe due dates count from the day you use the template and assume you leave in about four weeks; move them if your trip is sooner or later. The out-of-office reminder stays hidden until the last week.",
+      "category": "travel",
+      "tags": [
+        "travel",
+        "vacation",
+        "packing",
+        "itinerary",
+        "checklist"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "list",
+      "items": 4,
+      "tasks": 44,
+      "hasAutomations": false,
+      "hasQuestions": true,
+      "file": "templates/trip-planning/template.json",
+      "size": 6679,
+      "sha256": "d59009109beca28f65e5916ade97be316cf0ea5447cd49e9910472e3d1bc61ad",
+      "preview": null
+    },
+    {
+      "id": "weekly-review",
+      "name": "Weekly review",
+      "description": "A checklist for a weekly review in about an hour: empty your inboxes, bring your calendar and tasks up to date, and pick next week's priorities. Every step has short notes on how to do it, and a memo beside the tasks explains the routine. Make a fresh copy from the template every week.",
+      "category": "planning",
+      "tags": [
+        "weekly",
+        "review",
+        "routine",
+        "productivity",
+        "checklist"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "todo_list",
+      "items": 1,
+      "tasks": 16,
+      "hasAutomations": false,
+      "hasQuestions": false,
+      "file": "templates/weekly-review/template.json",
+      "size": 4374,
+      "sha256": "1afb3291f3aa18b326993007ba41c8cb60c0054eefc4d20eba2bf87c925a6b1b",
+      "preview": null
+    }
+  ]
+}

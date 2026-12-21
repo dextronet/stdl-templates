@@ -1,0 +1,272 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "client-project",
+  "name": "Client project",
+  "description": "A folder for one client project: a plan in four phases with subtasks and due dates, a brief to fill in, and a budget page that adds up the costs from a small spreadsheet. It asks for the client's name and puts it in the folder's name, the tasks and the brief. Due dates count from the day you use the template; move them to fit your project.\n\nIt includes one automation, added switched off: when you complete the kick-off meeting, it adds a task to send the client a summary, due the next day. Turn it on in Manage › Automations if you want it.",
+  "category": "projects",
+  "tags": ["clients", "freelance", "agency", "budget"],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "questions": [
+    {
+      "key": "client",
+      "label": "Client's name",
+      "default": "New client",
+      "help": "Used in the folder's name, the tasks and the brief."
+    }
+  ],
+  "root": {
+    "key": "project",
+    "type": "list",
+    "name": "{{client}}",
+    "icon": "stdl:6",
+    "children": [
+      {
+        "key": "plan",
+        "type": "todo_list",
+        "name": "Plan",
+        "icon": "stdl:1194",
+        "options": { "task_order": "manual" },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "key": "kickoff",
+                "title": "Kick-off meeting with {{client}}",
+                "priority": "High",
+                "start": "+2d 10:00",
+                "due": "+2d 11:00",
+                "estimate_minutes": 60,
+                "notes": "**Agenda**\n\n- Introductions: who does what on both sides\n- Goals: what {{client}} wants to achieve, and how you will both know it worked\n- Scope: what is in, and what is out\n- Timeline and key dates\n- How and how often you keep in touch\n\nWrite the answers into the **Brief**.",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Send the meeting invitation", "due": "+0d" },
+                  { "title": "Prepare the agenda and questions", "due": "+1d" }
+                ]
+              },
+              {
+                "title": "Phase 1: Discovery",
+                "due": "+7d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Collect the requirements", "due": "+5d" },
+                  { "title": "Review the material {{client}} shares", "due": "+5d" },
+                  { "title": "Finish the brief and share it with {{client}}", "due": "+7d" }
+                ]
+              },
+              {
+                "title": "Phase 2: Proposal",
+                "due": "+14d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Draft the scope and the timeline", "due": "+10d" },
+                  { "title": "Estimate the costs in the Budget sheet", "due": "+11d", "estimate_minutes": 60 },
+                  { "title": "Send the proposal to {{client}}", "due": "+12d" },
+                  {
+                    "title": "Get the proposal approved in writing",
+                    "due": "+14d",
+                    "priority": "High",
+                    "notes": "Don't start the work before the scope and the budget are agreed."
+                  }
+                ]
+              },
+              {
+                "title": "Phase 3: Delivery",
+                "due": "+45d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Split the work into milestones", "due": "+16d" },
+                  {
+                    "title": "Check in with {{client}} every week",
+                    "notes": "Share what is done, what comes next, and anything that needs a decision."
+                  },
+                  { "title": "Deliver the final work", "due": "+45d", "priority": "High" }
+                ]
+              },
+              {
+                "title": "Phase 4: Wrap-up",
+                "due": "+52d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Get the final sign-off", "due": "+47d" },
+                  { "title": "Send the invoice", "due": "+48d" },
+                  {
+                    "title": "Look back: what went well, and what to do better next time",
+                    "due": "+50d",
+                    "estimate_minutes": 30
+                  },
+                  { "title": "Archive the project's files", "due": "+52d" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "brief",
+        "type": "memo",
+        "name": "Brief",
+        "icon": "stdl:50",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "# Brief: {{client}}\n\n## Goals\n\nWhat does {{client}} want to achieve? How will you both know it worked?\n\n## Scope\n\n- In scope:\n- Out of scope:\n\n## People\n\nWho decides, who approves, and who to ask day to day.\n\n## Key dates\n\n- Kick-off:\n- Proposal:\n- Delivery:\n\n## Notes\n"
+          }
+        ]
+      },
+      {
+        "key": "budget",
+        "type": "document",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "document",
+            "blocks": [
+              {
+                "type": "heading",
+                "props": { "level": 1 },
+                "content": [{ "type": "text", "text": "Budget for {{client}}" }]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  { "type": "text", "text": "Write the planned and the actual costs in the spreadsheet " },
+                  { "type": "mention", "props": { "kind": "node", "id": "budget-sheet", "label": "Budget sheet" } },
+                  { "type": "text", "text": ". This page adds them up." }
+                ]
+              },
+              {
+                "type": "stdlCalc",
+                "props": {
+                  "cells": "[[\"\",\"Amount\"],[\"Planned\",\"=[Budget sheet]Costs!B7\"],[\"Spent so far\",\"=[Budget sheet]Costs!C7\"],[\"Left\",\"=[Budget sheet]Costs!D7\"]]",
+                  "books": "{\"Budget sheet\":\"budget-sheet\"}",
+                  "shown": ""
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  { "type": "text", "text": "Used so far: " },
+                  {
+                    "type": "mention",
+                    "props": {
+                      "kind": "formula",
+                      "id": "{\"f\":\"=TEXT(IF([Budget sheet]Costs!B7=0,0,[Budget sheet]Costs!C7/[Budget sheet]Costs!B7),\\\"0%\\\")\",\"b\":{\"Budget sheet\":\"budget-sheet\"}}",
+                      "label": ""
+                    }
+                  },
+                  { "type": "text", "text": " of the plan." }
+                ]
+              },
+              {
+                "type": "heading",
+                "props": { "level": 2 },
+                "content": [{ "type": "text", "text": "Tips" }]
+              },
+              {
+                "type": "bulletListItem",
+                "content": [{ "type": "text", "text": "Agree on the budget with {{client}} before the work starts." }]
+              },
+              {
+                "type": "bulletListItem",
+                "content": [{ "type": "text", "text": "Fill in the Actual column as the costs come in." }]
+              },
+              {
+                "type": "bulletListItem",
+                "content": [{ "type": "text", "text": "Add rows above the Total row for costs of your own." }]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "budget-sheet",
+        "type": "spreadsheet",
+        "name": "Budget sheet",
+        "icon": "stdl:1005",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "active": 0,
+              "styles": [{}, { "font": { "b": true } }, { "numFmt": "#,##0.00" }, { "font": { "b": true }, "numFmt": "#,##0.00" }],
+              "sheets": [
+                {
+                  "id": "costs",
+                  "name": "Costs",
+                  "dims": { "rows": 7, "cols": 4 },
+                  "cols": { "0": { "w": 180 }, "1": { "w": 110 }, "2": { "w": 110 }, "3": { "w": 110 } },
+                  "cells": {
+                    "0": {
+                      "0": { "v": "Cost", "t": "s", "s": 1 },
+                      "1": { "v": "Planned", "t": "s", "s": 1 },
+                      "2": { "v": "Actual", "t": "s", "s": 1 },
+                      "3": { "v": "Difference", "t": "s", "s": 1 }
+                    },
+                    "1": {
+                      "0": { "v": "Work", "t": "s" },
+                      "1": { "v": 0, "t": "n", "s": 2 },
+                      "2": { "v": 0, "t": "n", "s": 2 },
+                      "3": { "f": "=B2-C2", "s": 2 }
+                    },
+                    "2": {
+                      "0": { "v": "Materials", "t": "s" },
+                      "1": { "v": 0, "t": "n", "s": 2 },
+                      "2": { "v": 0, "t": "n", "s": 2 },
+                      "3": { "f": "=B3-C3", "s": 2 }
+                    },
+                    "3": {
+                      "0": { "v": "Software and services", "t": "s" },
+                      "1": { "v": 0, "t": "n", "s": 2 },
+                      "2": { "v": 0, "t": "n", "s": 2 },
+                      "3": { "f": "=B4-C4", "s": 2 }
+                    },
+                    "4": {
+                      "0": { "v": "Travel", "t": "s" },
+                      "1": { "v": 0, "t": "n", "s": 2 },
+                      "2": { "v": 0, "t": "n", "s": 2 },
+                      "3": { "f": "=B5-C5", "s": 2 }
+                    },
+                    "5": {
+                      "0": { "v": "Other", "t": "s" },
+                      "1": { "v": 0, "t": "n", "s": 2 },
+                      "2": { "v": 0, "t": "n", "s": 2 },
+                      "3": { "f": "=B6-C6", "s": 2 }
+                    },
+                    "6": {
+                      "0": { "v": "Total", "t": "s", "s": 1 },
+                      "1": { "f": "=SUM(B2:B6)", "s": 3 },
+                      "2": { "f": "=SUM(C2:C6)", "s": 3 },
+                      "3": { "f": "=B7-C7", "s": 3 }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "name": "{{client}}: kick-off done",
+      "when": { "kind": "task", "event": "completed", "tasks": ["kickoff"] },
+      "then": [
+        {
+          "do": "create_task",
+          "list": "plan",
+          "title": "Send {{client}} a summary of the kick-off meeting",
+          "due": "+1d",
+          "priority": "High"
+        }
+      ]
+    }
+  ]
+}

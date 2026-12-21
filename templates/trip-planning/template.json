@@ -1,0 +1,172 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "trip-planning",
+  "name": "Trip planning",
+  "description": "A folder for one trip: a to-do list of what to arrange before you go, a packing list grouped by kind to check off as you pack, and an itinerary to fill in day by day. It asks where you are going and puts it in the folder's name and the itinerary.\n\nThe due dates count from the day you use the template and assume you leave in about four weeks; move them if your trip is sooner or later. The out-of-office reminder stays hidden until the last week.",
+  "category": "travel",
+  "tags": ["travel", "vacation", "packing", "itinerary", "checklist"],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "questions": [
+    {
+      "key": "destination",
+      "label": "Where are you going?",
+      "default": "Vacation",
+      "help": "A place or a name for the trip, such as Lisbon or Summer vacation."
+    }
+  ],
+  "root": {
+    "key": "trip",
+    "type": "list",
+    "name": "Trip: {{destination}}",
+    "icon": "stdl:12",
+    "children": [
+      {
+        "key": "before",
+        "type": "todo_list",
+        "name": "Before you go",
+        "icon": "stdl:1006",
+        "options": { "task_order": "manual" },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Check your passport or ID",
+                "due": "+2d",
+                "priority": "High",
+                "notes": "Many countries ask that a passport is valid for at least six months after you return. Renewing one can take weeks."
+              },
+              {
+                "title": "Check the visa and entry rules for {{destination}}",
+                "due": "+3d",
+                "priority": "High",
+                "notes": "Look at your government's travel advice and the official site of the country you visit."
+              },
+              {
+                "title": "Book the travel",
+                "due": "+7d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Book the flights or the train", "due": "+7d" },
+                  { "title": "Book where you'll stay", "due": "+7d" },
+                  { "title": "Plan how to get from the airport or station", "due": "+14d" }
+                ]
+              },
+              { "title": "Get travel insurance", "due": "+14d" },
+              {
+                "title": "Check that your cards work abroad, and what they charge",
+                "due": "+21d"
+              },
+              { "title": "Arrange care for pets and plants", "due": "+21d" },
+              {
+                "title": "Save your tickets, bookings and offline maps on your phone",
+                "due": "+25d"
+              },
+              {
+                "title": "Set an out-of-office reply",
+                "due": "+27d",
+                "hide_until": "+21d"
+              },
+              {
+                "title": "Check the weather and finish packing",
+                "due": "+27d 18:00",
+                "estimate_minutes": 60
+              },
+              {
+                "title": "Before you leave: trash out, windows closed, door locked",
+                "start": "+28d 07:00",
+                "due": "+28d 08:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "packing",
+        "type": "todo_list",
+        "name": "Packing",
+        "icon": "stdl:1274",
+        "options": { "task_order": "manual" },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Documents and money",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Passport or ID" },
+                  { "title": "Tickets and booking confirmations" },
+                  { "title": "Travel insurance details" },
+                  { "title": "Cards and some local cash" },
+                  { "title": "Driver's license" }
+                ]
+              },
+              {
+                "title": "Clothes",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Underwear and socks" },
+                  { "title": "Shirts and tops" },
+                  { "title": "Pants, shorts or skirts" },
+                  { "title": "Something warm" },
+                  { "title": "Sleepwear" },
+                  { "title": "Comfortable shoes" },
+                  { "title": "Swimwear" }
+                ]
+              },
+              {
+                "title": "Toiletries and health",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Toothbrush and toothpaste" },
+                  { "title": "Deodorant" },
+                  { "title": "Shampoo and soap" },
+                  { "title": "Sunscreen" },
+                  { "title": "Medicines and prescriptions" },
+                  { "title": "Glasses or contact lenses" }
+                ]
+              },
+              {
+                "title": "Electronics",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Phone and charger" },
+                  { "title": "Travel adapter" },
+                  { "title": "Headphones" },
+                  { "title": "Power bank" }
+                ]
+              },
+              {
+                "title": "For the journey",
+                "subtask_order": "manual",
+                "subtasks": [
+                  { "title": "Water bottle" },
+                  { "title": "Snacks" },
+                  { "title": "Something to read" },
+                  { "title": "Travel pillow" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "itinerary",
+        "type": "document",
+        "name": "Itinerary",
+        "icon": "stdl:266",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# {{destination}}\n\n## Getting there\n\n- **Outbound:** date, time, flight or train\n- **Return:** date, time, flight or train\n\n## Where you're staying\n\n- **Address:**\n- **Check-in:**\n- **Check-out:**\n\n## Day by day\n\n### Day 1\n\n- Morning:\n- Afternoon:\n- Evening:\n\n### Day 2\n\n- Morning:\n- Afternoon:\n- Evening:\n\n### Day 3\n\n- Morning:\n- Afternoon:\n- Evening:\n\n## Good to know\n\n- Emergency number:\n- Currency and tipping:\n- A few words in the local language:\n\n## Ideas\n\nPlaces to see, food to try, and things to do if there's time.\n"
+          }
+        ]
+      }
+    ]
+  }
+}

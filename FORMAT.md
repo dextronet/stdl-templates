@@ -1,0 +1,405 @@
+# The template format, v1
+
+A template is one JSON file, `template.json`. It holds one tree item (a To-Do List, a List, a memo, a Document or a spreadsheet) with everything in it: its tasks, its text, its sub-items to any depth, and the automations that work on them. The app makes all of it again, in the user's database, when they use the template.
+
+The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](schema/stdl-template.schema.json). This page explains them for people who write or edit templates. The easiest way to make a template is in the app (see [CONTRIBUTING.md](CONTRIBUTING.md)). You can also write the file by hand, or fix one, with this page.
+
+- [A small example](#a-small-example)
+- [The top level](#the-top-level)
+- [Items](#items)
+- [Parts](#parts)
+- [Tasks](#tasks)
+- [Priorities, statuses and fields: matched by name](#priorities-statuses-and-fields-matched-by-name)
+- [Relative dates](#relative-dates)
+- [Questions and placeholders](#questions-and-placeholders)
+- [Keys and references](#keys-and-references)
+- [Documents](#documents)
+- [Spreadsheets](#spreadsheets)
+- [Automations](#automations)
+- [Limits](#limits)
+- [What v1 does not keep](#what-v1-does-not-keep)
+- ["Needs a newer version of the app"](#needs-a-newer-version-of-the-app)
+- [Text is data](#text-is-data)
+- [The catalogue's own rules](#the-catalogues-own-rules)
+
+## A small example
+
+```json
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "packing-basics",
+  "name": "Packing basics",
+  "description": "A short packing list to check off as you pack.",
+  "category": "travel",
+  "tags": ["packing"],
+  "author": "Your name",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "root": {
+    "type": "todo_list",
+    "name": "Packing",
+    "parts": [
+      {
+        "kind": "tasks",
+        "tasks": [
+          { "title": "Passport", "due": "+3d", "priority": "High" },
+          { "title": "Phone charger" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The three templates in [`templates/`](templates/) are larger examples: a folder with a plan, a memo, a Document and a spreadsheet (`client-project`), a To-Do List with notes and a memo beside its tasks (`weekly-review`), and a folder with two To-Do Lists and a Document written in Markdown (`trip-planning`).
+
+Two kinds of text appear below:
+
+- **One line**: no line breaks, tabs or other control characters (names, titles, labels).
+- **Text**: line breaks and tabs are fine, other control characters are not (descriptions, notes, Markdown).
+
+## The top level
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `format` | yes | Always `"stdl-template"`. |
+| `schema` | yes | The format's version: `1`. |
+| `id` | yes | The template's id: lowercase letters, digits and dashes, at most 64 characters (`client-project`). |
+| `name` | yes | Its name, one line, at most 200 characters. |
+| `description` | yes | What it makes and who it is for: text, at most 2,000 characters. |
+| `category` | yes | A category id from [`categories.json`](categories.json). |
+| `tags` | yes | Up to 20 words for search in the catalogue (lowercase letters, digits and dashes, at most 40 each). May be `[]`. These are not the tags of tasks. |
+| `author` | yes | Who made it, one line, at most 200 characters. |
+| `version` | yes | The template's own version, like `1.0.0`. Raise it when you change the template. |
+| `license` | yes | An SPDX license id. In this catalogue: `CC-BY-4.0`. |
+| `minAppVersion` | yes | The oldest app version that makes it whole, like `12.0.0`. |
+| `preview` | no | The file name of a picture beside the template (`.png`, `.jpg`, `.jpeg` or `.webp`). In this catalogue: `preview.png`. |
+| `questions` | no | Up to 10 [questions](#questions-and-placeholders) asked before the template is used. |
+| `root` | yes | The top [item](#items). |
+| `automations` | no | Up to 50 [automations](#automations). |
+
+No other fields are allowed, at the top or anywhere else.
+
+## Items
+
+`root` is an item, and each item may have `children`, which are items too.
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `type` | yes | `todo_list`, `list`, `memo`, `document` or `spreadsheet` (below). |
+| `name` | yes | One line, 1 to 255 characters. |
+| `key` | no | A name for the item inside the template, for [references](#keys-and-references). |
+| `icon` | no | One of the app's tree icons, `stdl:<number>` (`stdl:0` is the folder). Without one, the item gets the folder icon. |
+| `color` | no | A color like `#2B8A3E`. |
+| `options` | no | `{ "show_numbers": true }` shows row numbers; `{ "task_order": "manual" }` keeps the tasks in the order given (`"sorted"`: by the list's sort). |
+| `parts` | no | Its [parts](#parts), up to 20. |
+| `children` | no | Its sub-items. |
+
+The item types:
+
+| `type` | In the app | Its main part |
+| --- | --- | --- |
+| `todo_list` | A To-Do List: tasks with check boxes. | `tasks` |
+| `list` | A List: tasks without check boxes. A List that holds other items is a folder. | `tasks` |
+| `memo` | A memo. | `memo` |
+| `document` | A Document. | `document` |
+| `spreadsheet` | A spreadsheet. | `spreadsheet` |
+
+To find an icon's number, give an item the icon in the app, export it as a template, and look at its `icon`. A few: `stdl:0` folder, `stdl:6` folder with a briefcase, `stdl:12` folder with a globe, `stdl:50` notepad, `stdl:266` map, `stdl:1005` spreadsheet, `stdl:1006` checklist, `stdl:1016` this week, `stdl:1194` Gantt chart, `stdl:1199` budget, `stdl:1274` suitcase.
+
+## Parts
+
+An item's `parts` are what it holds. The first part is its **main part**, of the kind its type gives (the table above). More parts after it are memos, Documents or spreadsheets shown beside the main part, such as a memo beside a To-Do List's tasks. An item has at most one task list, its main part.
+
+A folder (a List with children and no tasks) needs no `parts`, and an empty memo needs none either.
+
+| `kind` | Fields |
+| --- | --- |
+| `tasks` | `tasks`: a list of [tasks](#tasks). |
+| `memo` | `markdown`: the memo's text in Markdown. |
+| `document` | Either `markdown` (the Document as Markdown) or `blocks` (the Document's blocks): one of the two. See [Documents](#documents). |
+| `spreadsheet` | `workbook`: the spreadsheet. See [Spreadsheets](#spreadsheets). |
+
+## Tasks
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `title` | yes | One line, at most 2,000 characters. |
+| `key` | no | A name for the task inside the template, for [references](#keys-and-references). |
+| `notes` | no | The task's notes in Markdown: headings, lists, check lists, tables, links. At most 100,000 characters. |
+| `priority` | no | A priority by name, such as `High`. |
+| `status` | no | A status by name, such as `Waiting`. |
+| `check_state` | no | A check box state by name, such as `Question`. |
+| `start` | no | The start date, [relative](#relative-dates): `+0d`, `+2d 09:00`. |
+| `due` | no | The due date, relative. |
+| `hide_until` | no | Hidden until this day, relative, without a time: `+7d`. |
+| `estimate_minutes` | no | The time estimate in minutes, 0 to 1,000,000. |
+| `fields` | no | Other fields by name: `{ "Type": "Call" }`. Up to 50. |
+| `subtask_order` | no | `"manual"`: the subtasks stay in the order given; `"sorted"`: by the list's sort. |
+| `subtasks` | no | Its subtasks, which are tasks too. |
+
+A task without `priority` or `status` gets the database's defaults. A template keeps no done state and no assignees (see [What v1 does not keep](#what-v1-does-not-keep)).
+
+## Priorities, statuses and fields: matched by name
+
+A template names priorities, statuses, check box states, fields and their choices by **name**, never by an id, because each database has its own. When the template is used, the app looks each name up in the user's database. Case and accents don't matter, and a choice's key works too (`High`, `high`, `In Progress`, `in_progress`).
+
+**Anything the database does not have is left out**, and the app tells the user what was left out. The rest of the template is made as usual.
+
+A new database has:
+
+- **Priorities**: Highest, High, Medium, Low, Lowest.
+- **Statuses**: Created, In progress, Waiting, On hold, Canceled, Done, Question, Blocked.
+- **Check box states**: Question.
+- **Fields a template can set**: Type (Call, Email, Meeting, Errand) and Context (Home, Office, Phone, Computer).
+
+People change these, so a template that sticks to them works best. A custom field (`Budget`, `Client`) is set only in databases that have a field of that name.
+
+`fields` takes a field's name (or its key) and a value:
+
+| Value | For |
+| --- | --- |
+| Text | A text field, or a choice field (the choice's name). |
+| A number | A number field. |
+| `true` or `false` | A yes/no field. |
+| A list of names, `["urgent", "client"]` | A multiple-choice field, or a tags field (the tags' names). |
+| A relative date, `"+7d"` or `"+7d 14:00"` | A date field. The time is kept where the field has times. |
+| `{ "from": "+0d", "to": "+7d" }` | A date range field. |
+
+`fields` cannot set people fields, Assigned To, the check box state (use `check_state`) or a project's task key. A value that the field cannot hold is left out. Tags and choices that the database does not have are left out too, so use them sparingly.
+
+## Relative dates
+
+A template never holds a fixed day: dates count from **the day the template is used**, in the user's own time zone.
+
+- `+3d`: three days later. `-1d`: the day before. `+0d`: that day.
+- `+0d 09:00`: that day at 9:00 in the morning (24-hour time). A time is allowed on `start`, `due`, and in date fields.
+- `hide_until` takes a day only: `+7d`.
+- At most 3,660 days either way.
+
+A fixed date like `2026-12-24` is refused, in a task's dates and as the whole value of a field. A text that only starts with a date, like `"2026-12-24 was a good day"`, is just text.
+
+Say in the description that the dates count from the day the template is used, so people know to move them when they need to.
+
+## Questions and placeholders
+
+A template may ask up to 10 questions before it is used, and put the answers into its text with **placeholders**: `{{client}}` is replaced with the answer to the question whose key is `client`.
+
+```json
+"questions": [
+  {
+    "key": "client",
+    "label": "Client's name",
+    "default": "New client",
+    "help": "Used in the folder's name and the tasks."
+  }
+]
+```
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `key` | yes | A lowercase letter, then lowercase letters, digits and `_`, at most 40 characters (`client_name`). |
+| `label` | yes | The question, one line, at most 200 characters. |
+| `default` | no | The answer when the user gives none. Text, at most 2,000 characters. |
+| `help` | no | A hint under the question, one line, at most 400 characters. |
+
+Placeholders are filled in:
+
+- items' names;
+- tasks' titles and notes, and the text values of their `fields`;
+- memos, and Documents (their Markdown, or the text of their blocks);
+- automations' names, the titles and notes of the tasks they create, and the text of their comments and notices.
+
+They are not filled in anywhere else: not in the template's own name and description, the questions, spreadsheets, or the settings of a Document's tables and formulas.
+
+`{{ client }}`, with spaces, works too. In Markdown (notes, memos, Documents), an answer is put in as plain text: its Markdown characters show as written, and line breaks become spaces. An unanswered question without a default leaves the placeholder empty. An answer that itself holds `{{...}}` is not filled again. If an item's name ends up empty, it gets the template's name.
+
+A placeholder whose key no question has stays in the text as written. The catalogue's check refuses it.
+
+## Keys and references
+
+A **key** names an item or a task inside the template, so that other parts of the template can point at it. A key is 1 to 64 lowercase letters, digits, `-` and `_`, and starts with a letter or a digit (`plan`, `budget-sheet`, `kickoff`). Each key is used once in the whole template: items and tasks share them.
+
+When the template is used, every key becomes the id of the new item or task, so the references point at what was just made. These refer to keys:
+
+| What | Refers to |
+| --- | --- |
+| Automations: `lists`, `list`, `moveTo` | To-Do Lists and Lists |
+| Automations: `tasks` | Tasks |
+| Automations: `books`, `cell.node_id` | Spreadsheets |
+| A Document's calculation table (`books`) and formula (`b`) | Spreadsheets |
+| A Document's live cell value | A spreadsheet |
+| A Document's live task list (`nodeId`) | A To-Do List or a List |
+| A Document's mention of an item (`node`) | Any item |
+| A Document's mention of a task (`item`) | A task |
+
+An automation that names a key no item or task has is refused. A Document's reference to a key that nothing has is left out (a mention becomes its label as plain text). The catalogue's check refuses both.
+
+## Documents
+
+A Document part has either `markdown` or `blocks`.
+
+**`markdown`** is the simple way: the app reads it like a memo's Markdown (headings, lists, check lists, tables, links) and makes the Document's blocks from it. Use it for Documents of text.
+
+**`blocks`** keeps everything a Document can hold, including STDL's own blocks: calculation tables, formulas, live values and live task lists. The blocks are the Document editor's JSON (BlockNote's). Each block has a `type`, and optionally `props`, `content` (its text) and `children`:
+
+```json
+{ "type": "heading", "props": { "level": 2 }, "content": [{ "type": "text", "text": "Notes" }] }
+```
+
+Text runs are `{ "type": "text", "text": "...", "styles": { "bold": true } }` (`styles` is optional). Links are `{ "type": "link", "href": "https://...", "content": "..." }`. The common block types are `paragraph`, `heading` (with its `level`), `bulletListItem`, `numberedListItem`, `checkListItem` and `table`. The app checks every block before it makes anything, and refuses a Document it cannot read.
+
+STDL's own blocks and inline content:
+
+- **A calculation table**, `stdlCalc`. Its `props` are text that holds JSON:
+  - `cells`: the rows of cells, each cell a text, a number or a formula: `"[[\"Total\",\"=B2+B3\"]]"`.
+  - `books`: the spreadsheets its formulas read, by name to key: `"{\"Budget sheet\":\"budget-sheet\"}"`. Empty (`""`) when it reads none.
+  - `shown`: what each cell showed. Leave it `""`: the app calculates it.
+- **A formula**, an inline `mention` with `"kind": "formula"`. Its `id` is JSON text of `{ "f": "=formula", "b": { "Budget sheet": "budget-sheet" } }`, and its `label` is its last result (leave it `""`).
+- **A live task list**, `stdlTasks`: the open tasks of a list, with `props` `{ "nodeId": "<list key>", "label": "<the list's name>" }`.
+- **A mention** of an item or a task, an inline `mention` with `"kind": "node"` or `"item"`, the key as its `id`, and the name as its `label`.
+- **A live cell value**, an inline `mention` with `"kind": "cell"`. Its `id` starts with the spreadsheet's key: `<key>#<sheet id>#<cell>#<name id>`. Make this one in the app and export it.
+
+A formula names a spreadsheet as `[Spreadsheet name]`, before the sheet and the cell: `=[Budget sheet]Costs!B7`. Its name in `books` (or `b`) must be the spreadsheet item's `name` in the template. When the template is used, each spreadsheet gets a name that no other spreadsheet in the database has (`Budget sheet 2` when there is already a `Budget sheet`), and the formulas, `books` and automations follow it.
+
+Writing these by hand is fiddly: JSON inside JSON text needs its quotes escaped twice. Make them in the app and export, or copy them from [`templates/client-project/template.json`](templates/client-project/template.json).
+
+Pictures, files, video and audio are left out of Documents in v1.
+
+## Spreadsheets
+
+A spreadsheet part's `workbook` is the app's spreadsheet JSON. The app checks the whole workbook before it makes anything. A small one:
+
+```json
+{
+  "v": 1,
+  "active": 0,
+  "styles": [{}, { "font": { "b": true } }, { "numFmt": "#,##0.00" }],
+  "sheets": [
+    {
+      "id": "costs",
+      "name": "Costs",
+      "dims": { "rows": 3, "cols": 2 },
+      "cols": { "0": { "w": 180 } },
+      "cells": {
+        "0": { "0": { "v": "Cost", "t": "s", "s": 1 }, "1": { "v": "Amount", "t": "s", "s": 1 } },
+        "1": { "0": { "v": "Travel", "t": "s" }, "1": { "v": 120, "t": "n", "s": 2 } },
+        "2": { "0": { "v": "Total", "t": "s", "s": 1 }, "1": { "f": "=SUM(B2:B2)", "s": 2 } }
+      }
+    }
+  ]
+}
+```
+
+- `v` is `1`. `styles` is a list of cell styles (font, fill, borders, alignment, `numFmt`, an Excel number format), the first one `{}`. `active` is the index of the sheet that opens first.
+- Each sheet has an `id` (1 to 64 characters, used once), a `name` (1 to 31 characters, without `[ ] : * ? / \`), its size in `dims`, and its `cells`.
+- `cells` maps rows to columns to cells, counted from `"0"` (row `"0"`, column `"0"` is A1). A cell has a value `v` with its type `t` (`n` number, `s` text, `b` true or false, `e` error), or a formula `f` (Excel's: English function names, `,` between arguments, starting with `=`), and a style `s` (an index into `styles`).
+- A formula cell needs no value: the app calculates it.
+- `cols` sets column widths: `{ "0": { "w": 180 } }`.
+
+Spreadsheets can hold much more (merged cells, conditional formats, data validation, charts, names). Make those in the app and export. Pictures are left out in v1.
+
+## Automations
+
+An automation does something when something happens: "when the kick-off task is completed, create a follow-up task". A template's automations are **always added switched off**. The user reads them and turns them on in Manage › Automations. Only a database's owner and admins get them, in an edition of the app that has automations. For anyone else, the rest of the template is made, and the app says that the automations were left out.
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `name` | yes | One line, at most 200 characters. |
+| `when` | yes | What starts it (below). |
+| `then` | yes | What it does: 1 to 10 steps (below), in order. |
+| `perHour` | no | At most this many runs an hour, 1 to 200 (the app's default is 20). |
+
+```json
+{
+  "name": "{{client}}: kick-off done",
+  "when": { "kind": "task", "event": "completed", "tasks": ["kickoff"] },
+  "then": [{ "do": "create_task", "list": "plan", "title": "Send {{client}} a summary", "due": "+1d" }]
+}
+```
+
+**`when`**, by its `kind`:
+
+| `kind` | Fields |
+| --- | --- |
+| `task` | `event`: `created`, `completed`, `changed` or `moved`. Optional: `lists` (list keys, with their sub-lists), `tasks` (task keys), `fields` (for `changed`: only these fields count, as the app's field ids; best made in the app). Without `lists` or `tasks`, any task in the database counts. |
+| `count` | `list` (a list key, with its sub-lists), `which` (`open`, `done`, `all`, `overdue` or `today`), `op` (`above` or `below`) and `value` (0 to 1,000,000): it runs when the number of tasks crosses the line. |
+| `value` | `formula` (a Document formula: a cell, `TASKS(...)`, `TIMESPENT(...)`), `op` (`above`, `below` or `changes`), `value` (a number), and optionally `books` (spreadsheet names to keys, as in a Document) and `cell` (the cell it watches; made in the app). |
+| `date` | `field` (`due` or `start`), `daysBefore` (0 to 365), `at` (`"09:00"`), and optionally `lists` and `tasks`: it runs when a task's date comes. |
+| `schedule` | `every` (`day`, `week` or `month`), `at` (`"09:00"`), and `weekday` (1 Monday to 7 Sunday) or `monthDay` (1 to 31). |
+
+**`then`**, each step by its `do`:
+
+| `do` | Fields |
+| --- | --- |
+| `create_task` | `list` (a list key), `title`, and optionally `notes`, `due` and `start` (`+0d`, `+1d`: relative to the day the automation runs), `priority`, `status` (by name) and `remindAt` (`"09:00"`: a reminder on the due date at that time). |
+| `update_task` | Changes the task that made it run: `priority`, `status`, `due` (`null` clears one), `done` (`true` or `false`) and `moveTo` (a list key). |
+| `comment` | `text`, and optionally `list` (a list key). The comment goes on the task that made it run, else on the list, else in the database's discussion. |
+| `notify` | `text`: a notice in the app's windows. |
+
+The texts of steps may hold `{task}`, `{list}`, `{count}`, `{value}` and `{automation}`, filled in when the automation runs (single braces; `{{key}}` placeholders are filled when the template is used). An automation of a template cannot ask an AI agent: agents belong to one database.
+
+The format also accepts a fixed day (`2027-01-31`) as an automation's `due` or `start`. This catalogue doesn't: by the time someone uses the template, the day is past.
+
+## Limits
+
+| What | At most |
+| --- | --- |
+| The file | 5 MB (5,000,000 bytes) |
+| Nesting of the JSON (objects and lists) | 120 levels |
+| Items | 500 |
+| Levels of items under the top item | 10 |
+| Tasks, with all subtasks | 5,000 |
+| Levels of subtasks under a top task | 10 |
+| Parts of an item | 20 |
+| Fields of a task | 50 |
+| Questions | 10 |
+| Automations | 50, each with up to 10 steps |
+| A memo's or a Document's Markdown | 1,000,000 characters |
+| A Document's blocks | 20,000 |
+
+A file past a limit is refused as too large, before anything is made.
+
+## What v1 does not keep
+
+A template holds no one's personal data and nothing that belongs to one database alone. When an item is saved as a template, the app leaves these out and says so:
+
+- people: assignees and people fields;
+- comments and discussions;
+- attachments, and pictures and files in notes, memos, Documents and spreadsheets;
+- reminders and recurrences;
+- whether a task is done: tasks are saved without it, and archived tasks are not saved at all;
+- Rules for AI and project task keys;
+- automations that reach outside the item or ask an AI agent;
+- references to items outside the saved item: a mention becomes plain text, and a table or a live task list loses it.
+
+## "Needs a newer version of the app"
+
+The app refuses a template it cannot make whole, and makes nothing. It says the template **needs a newer version of the app** when:
+
+- its `schema` is later than `1`;
+- its `minAppVersion` is later than the app's version;
+- it has an item type, a part kind, an automation trigger (`when.kind`) or an automation step (`do`) that the app does not know;
+- an item has a second task list.
+
+Set `minAppVersion` to the oldest app version that has everything your template uses: `12.0.0` for everything on this page.
+
+## Text is data
+
+Nothing in a template is read as HTML or run as code. Names and titles are plain text, Markdown is read by the app's Markdown reader, and a Document's blocks and a workbook are checked by the app before anything is made. The app refuses a file with one of three reasons: it needs a newer version of the app, it is too large, or it is not a valid template (with the place and the problem, such as `root.children[0].parts[0].tasks[1].due: dates in a template are relative to the day it is used`).
+
+## The catalogue's own rules
+
+`npm run check` checks everything on this page that the app checks, and a little more for this catalogue:
+
+- the folder's name is the template's `id`, and the folder holds only `template.json` and `preview.png`;
+- the `category` is in `categories.json`, and the `license` is `CC-BY-4.0`;
+- every reference names a key of the right kind, including a Document's;
+- every `{{placeholder}}` has a question;
+- automations use relative dates only;
+- no pictures in Documents or spreadsheets;
+- the preview is a PNG of 1200 × 750 pixels, at most 300 KB.
+
+It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers.
