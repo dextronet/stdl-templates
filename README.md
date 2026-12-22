@@ -40,7 +40,7 @@ npm run check     # checks every template, as the pull request check does
 npm run catalog   # checks, then writes catalog.json if anything in it changed
 ```
 
-`npm run check` validates each `template.json` against the schema, then checks what a schema can't: the folder's name, the category, the keys and references, the placeholders, the dates, the limits and the preview picture. It lists every link it finds, for the reviewers.
+`npm run check` validates each `template.json` against the schema, then checks what a schema can't: the folder's name, the category, the keys and references, the placeholders, the dates, the limits, the app version it needs and the preview picture. It lists every link it finds, for the reviewers.
 
 ## Licenses
 

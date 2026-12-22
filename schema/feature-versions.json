@@ -1,0 +1,173 @@
+{
+  "$comment": "Generated from the template format of Swift To-Do List (do not edit): the app version that first reads each thing a template may hold. scripts/check.mjs refuses a template whose minAppVersion is lower than the latest version of what it uses. A row looks at the objects of one place of a template (\"in\": template, question, node, part, task, automation, when, step or block, a Document block or inline content), at one field of them (a name, or a dotted path like props.kind); it counts where the field has the \"value\", or, without a value, where the field is there at all.",
+  "features": [
+    {
+      "id": "format-1",
+      "label": "template format 1",
+      "in": "template",
+      "field": "schema",
+      "value": 1,
+      "version": "12.0.0"
+    },
+    {
+      "id": "item-todo-list",
+      "label": "a To-Do List",
+      "in": "node",
+      "field": "type",
+      "value": "todo_list",
+      "version": "12.0.0"
+    },
+    {
+      "id": "item-list",
+      "label": "a List",
+      "in": "node",
+      "field": "type",
+      "value": "list",
+      "version": "12.0.0"
+    },
+    {
+      "id": "item-memo",
+      "label": "a memo",
+      "in": "node",
+      "field": "type",
+      "value": "memo",
+      "version": "12.0.0"
+    },
+    {
+      "id": "item-document",
+      "label": "a Document",
+      "in": "node",
+      "field": "type",
+      "value": "document",
+      "version": "12.0.0"
+    },
+    {
+      "id": "item-spreadsheet",
+      "label": "a spreadsheet",
+      "in": "node",
+      "field": "type",
+      "value": "spreadsheet",
+      "version": "12.0.0"
+    },
+    {
+      "id": "part-tasks",
+      "label": "a task list part",
+      "in": "part",
+      "field": "kind",
+      "value": "tasks",
+      "version": "12.0.0"
+    },
+    {
+      "id": "part-memo",
+      "label": "a memo part",
+      "in": "part",
+      "field": "kind",
+      "value": "memo",
+      "version": "12.0.0"
+    },
+    {
+      "id": "part-document",
+      "label": "a Document part",
+      "in": "part",
+      "field": "kind",
+      "value": "document",
+      "version": "12.0.0"
+    },
+    {
+      "id": "part-spreadsheet",
+      "label": "a spreadsheet part",
+      "in": "part",
+      "field": "kind",
+      "value": "spreadsheet",
+      "version": "12.0.0"
+    },
+    {
+      "id": "question-text",
+      "label": "a question answered with text",
+      "in": "question",
+      "field": "kind",
+      "value": "text",
+      "version": "12.0.0"
+    },
+    {
+      "id": "question-list",
+      "label": "a question that picks a list (@list:)",
+      "in": "question",
+      "field": "kind",
+      "value": "list",
+      "version": "12.0.0"
+    },
+    {
+      "id": "when-task",
+      "label": "an automation that starts when a task changes",
+      "in": "when",
+      "field": "kind",
+      "value": "task",
+      "version": "12.0.0"
+    },
+    {
+      "id": "when-count",
+      "label": "an automation that starts on a number of tasks",
+      "in": "when",
+      "field": "kind",
+      "value": "count",
+      "version": "12.0.0"
+    },
+    {
+      "id": "when-value",
+      "label": "an automation that starts on a value",
+      "in": "when",
+      "field": "kind",
+      "value": "value",
+      "version": "12.0.0"
+    },
+    {
+      "id": "when-date",
+      "label": "an automation that starts on a task’s date",
+      "in": "when",
+      "field": "kind",
+      "value": "date",
+      "version": "12.0.0"
+    },
+    {
+      "id": "when-schedule",
+      "label": "an automation that starts on a schedule",
+      "in": "when",
+      "field": "kind",
+      "value": "schedule",
+      "version": "12.0.0"
+    },
+    {
+      "id": "step-create-task",
+      "label": "an automation step that adds a task",
+      "in": "step",
+      "field": "do",
+      "value": "create_task",
+      "version": "12.0.0"
+    },
+    {
+      "id": "step-update-task",
+      "label": "an automation step that changes a task",
+      "in": "step",
+      "field": "do",
+      "value": "update_task",
+      "version": "12.0.0"
+    },
+    {
+      "id": "step-comment",
+      "label": "an automation step that adds a comment",
+      "in": "step",
+      "field": "do",
+      "value": "comment",
+      "version": "12.0.0"
+    },
+    {
+      "id": "step-notify",
+      "label": "an automation step that sends a notification",
+      "in": "step",
+      "field": "do",
+      "value": "notify",
+      "version": "12.0.0"
+    }
+  ]
+}

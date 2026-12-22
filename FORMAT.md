@@ -20,9 +20,10 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 - [Limits](#limits)
 - [What v1 does not keep](#what-v1-does-not-keep)
 - ["Needs a newer version of the app"](#needs-a-newer-version-of-the-app)
+- [Versions](#versions)
 - [Text is data](#text-is-data)
 - [Pro and Team](#pro-and-team)
-- [The catalog's own rules](#the-catalogues-own-rules)
+- [The catalog's own rules](#the-catalogs-own-rules)
 
 ## A small example
 
@@ -76,7 +77,7 @@ Two kinds of text appear below:
 | `author` | yes | Who made it, one line, at most 200 characters. |
 | `version` | yes | The template's own version, like `1.0.0`. Raise it when you change the template. |
 | `license` | yes | An SPDX license id. In this catalog: `CC-BY-4.0`. |
-| `minAppVersion` | yes | The oldest app version that makes it whole, like `12.0.0`. |
+| `minAppVersion` | yes | The oldest app version that makes it whole, like `12.0.0`. The app writes it for you: see [Versions](#versions). |
 | `preview` | no | The file name of a picture beside the template (`.png`, `.jpg`, `.jpeg` or `.webp`). In this catalog: `preview.png`. |
 | `questions` | no | Up to 10 [questions](#questions-and-placeholders) asked before the template is used. |
 | `root` | yes | The top [item](#items). |
@@ -412,7 +413,14 @@ The app refuses a template it cannot make whole, and makes nothing. It says the 
 - it has an item type, a part kind, a kind of question, an automation trigger (`when.kind`) or an automation step (`do`) that the app does not know;
 - an item has a second task list.
 
-Set `minAppVersion` to the oldest app version that has everything your template uses: `12.0.0` for everything on this page.
+## Versions
+
+Besides its own `version`, a template has two version fields:
+
+- `schema` is the version of the format: `1`, the format on this page. It goes up only if the format changes so much that older apps can't read it at all.
+- `minAppVersion` is the oldest version of Swift To-Do List that makes the template whole. New kinds of items, questions, automations and fields come with new app versions, within format `1`. An app older than `minAppVersion` says the template needs a newer version of the app, instead of calling it broken.
+
+You don't have to work `minAppVersion` out. When you save or export a template, the app writes the oldest version that has everything the template uses, not its own version, so a template that uses nothing new still works in older apps. The catalog's check does the same with [`schema/feature-versions.json`](schema/feature-versions.json), the list of the app version that first reads each thing a template may hold. It refuses a template whose `minAppVersion` is too low, naming what needs a later version and the version to set, and warns when `minAppVersion` is higher than needed. Today, everything on this page needs `12.0.0`.
 
 ## Text is data
 
@@ -438,6 +446,7 @@ The catalog's check writes this into `catalog.json` for each template: `needs`, 
 - the `category` is in `categories.json`, and the `license` is `CC-BY-4.0`;
 - every reference names a key of the right kind, including a Document's, and every `@list:<key>` a list question;
 - every `{{placeholder}}` has a question;
+- `minAppVersion` is at least the app version of everything the template uses ([Versions](#versions));
 - automations use relative dates only;
 - no pictures in Documents or spreadsheets;
 - the preview is a PNG of 1200 × 750 pixels, at most 300 KB.

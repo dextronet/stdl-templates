@@ -34,7 +34,7 @@ Open it in a text editor and check the top of the file:
 | `author` | The name you want to be credited with: your name, your GitHub username or your company. |
 | `version` | `1.0.0` for a new template. |
 | `license` | `CC-BY-4.0`. |
-| `minAppVersion` | `12.0.0`, unless the template needs something newer. |
+| `minAppVersion` | Leave it as the app wrote it (see [Versions](#versions)). |
 
 [FORMAT.md](FORMAT.md) explains every field, if you want to change more by hand.
 
@@ -89,6 +89,14 @@ Save it as `templates/<id>/preview.png` and add `"preview": "preview.png"` to th
 ## Changing a template
 
 Keep its `id` and raise its `version`: `1.0.1` for a fix, `1.1.0` for something new. Describe the change in the pull request.
+
+## Versions
+
+- `version` is your template's own version. Raise it when you change the template (above).
+- `schema` is the version of the template format, `1`. Leave it as it is.
+- `minAppVersion` is the oldest version of Swift To-Do List that can use the template. The app writes it when you save or export the template: the oldest version that has everything the template uses, not the app's own version. If you write or change a template by hand, `npm run check` tells you when it is too low (it says what needs a later version and what to set) and warns when it is higher than needed.
+
+[FORMAT.md](FORMAT.md#versions) says more.
 
 ## Suggesting a category
 
