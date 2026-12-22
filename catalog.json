@@ -1,7 +1,7 @@
 {
   "format": "stdl-template-catalog",
   "schema": 1,
-  "generated": "2026-12-21T15:33:02Z",
+  "generated": "2026-12-22T08:15:24Z",
   "categories": [
     {
       "id": "projects",
@@ -56,6 +56,37 @@
   ],
   "templates": [
     {
+      "id": "budget",
+      "name": "Budget",
+      "description": "A month’s budget: a spreadsheet of what you plan and what you spend per category, and a summary Document that adds it up. The categories, their amounts and the currency (US dollars) are examples: rename them and change the amounts in the spreadsheet.\n\nIt includes two automations, added switched off: one tells you when you go over the month’s plan, the other reminds you on the 1st that a new month starts. Turn them on in Manage › Automations if you want them.",
+      "category": "finance",
+      "tags": [
+        "budget",
+        "money",
+        "monthly",
+        "expenses",
+        "spreadsheet"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "list",
+      "items": 3,
+      "tasks": 0,
+      "hasAutomations": true,
+      "hasQuestions": false,
+      "needs": [
+        "formulas",
+        "automations"
+      ],
+      "edition": "pro",
+      "file": "templates/budget/template.json",
+      "size": 12563,
+      "sha256": "416aa8660a0617e8d834972b2c28396b4ec4130f63ce9dc321fb7efdb98e06a4",
+      "preview": "templates/budget/preview.png"
+    },
+    {
       "id": "client-project",
       "name": "Client project",
       "description": "A folder for one client project: a plan in four phases with subtasks and due dates, a brief to fill in, and a budget page that adds up the costs from a small spreadsheet. It asks for the client's name and puts it in the folder's name, the tasks and the brief. Due dates count from the day you use the template; move them to fit your project.\n\nIt includes one automation, added switched off: when you complete the kick-off meeting, it adds a task to send the client a summary, due the next day. Turn it on in Manage › Automations if you want it.",
@@ -75,10 +106,109 @@
       "tasks": 21,
       "hasAutomations": true,
       "hasQuestions": true,
+      "needs": [
+        "formulas",
+        "automations"
+      ],
+      "edition": "pro",
       "file": "templates/client-project/template.json",
       "size": 11020,
       "sha256": "d1a6df803bb05213801e35ad1dcc117464a08d1682c285b0519a00c67fb64ba3",
       "preview": "templates/client-project/preview.png"
+    },
+    {
+      "id": "hours-and-invoices",
+      "name": "Hours and invoices",
+      "description": "For freelancers: the hours tracked on a client’s list this month, times your hourly rate, and what to invoice. It asks for the client’s list; the rate (80) and the currency (US dollars) are examples to change in the table, and a row for each other client is easy to add.\n\nIt includes one automation, added switched off, that reminds you on the 1st to send the invoices. Turn it on in Manage › Automations if you want it.",
+      "category": "work",
+      "tags": [
+        "freelance",
+        "invoices",
+        "time-tracking",
+        "clients",
+        "hours"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "document",
+      "items": 1,
+      "tasks": 0,
+      "hasAutomations": true,
+      "hasQuestions": true,
+      "needs": [
+        "formulas",
+        "automations"
+      ],
+      "edition": "pro",
+      "file": "templates/hours-and-invoices/template.json",
+      "size": 3486,
+      "sha256": "3e2e21b51f7cd3713fa63004f9e92a2dccee462a223944f6382f00d877b3b492",
+      "preview": "templates/hours-and-invoices/preview.png"
+    },
+    {
+      "id": "portfolio-tracker",
+      "name": "Portfolio tracker",
+      "description": "Your crypto and stocks at today’s prices, with a total, in a Document that calculates by itself. The holdings (Bitcoin, Ether and Apple shares), their amounts and the currency (US dollars) are examples: change them in the table, or add a row for another holding.\n\nIt includes one automation, added switched off, that warns you when the total drops below 20,000 USD: set your own line in Manage › Automations, then turn it on.",
+      "category": "finance",
+      "tags": [
+        "crypto",
+        "stocks",
+        "investments",
+        "portfolio",
+        "live-data"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "document",
+      "items": 1,
+      "tasks": 0,
+      "hasAutomations": true,
+      "hasQuestions": false,
+      "needs": [
+        "formulas",
+        "live-data",
+        "automations"
+      ],
+      "edition": "pro",
+      "file": "templates/portfolio-tracker/template.json",
+      "size": 4336,
+      "sha256": "f7a7a023c7807de9d4e6c36e70ccbc33aef8a1eb6fd9fcde3f510f4938319c64",
+      "preview": "templates/portfolio-tracker/preview.png"
+    },
+    {
+      "id": "project-numbers",
+      "name": "Project numbers",
+      "description": "A list’s numbers, always up to date: open, done and overdue tasks, progress, the time spent this week and this month, and the list’s open tasks. It asks which of your lists to follow.\n\nIt includes one automation, added switched off, that tells you when more than 5 of the list’s tasks are overdue: change the number in Manage › Automations, then turn it on.",
+      "category": "projects",
+      "tags": [
+        "project",
+        "progress",
+        "time-tracking",
+        "dashboard",
+        "overdue"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.0",
+      "type": "document",
+      "items": 1,
+      "tasks": 0,
+      "hasAutomations": true,
+      "hasQuestions": true,
+      "needs": [
+        "formulas",
+        "automations"
+      ],
+      "edition": "pro",
+      "file": "templates/project-numbers/template.json",
+      "size": 3106,
+      "sha256": "5c21c972cccef7093d9f974377c6702ff9c298bb7887559901952f305e66d4b2",
+      "preview": "templates/project-numbers/preview.png"
     },
     {
       "id": "trip-planning",
@@ -101,6 +231,8 @@
       "tasks": 44,
       "hasAutomations": false,
       "hasQuestions": true,
+      "needs": [],
+      "edition": "free",
       "file": "templates/trip-planning/template.json",
       "size": 6707,
       "sha256": "bf80fed2c4526f6b6eeb821a7e885757654170e544724ba1ae6c20ad70a932b0",
@@ -127,6 +259,8 @@
       "tasks": 16,
       "hasAutomations": false,
       "hasQuestions": false,
+      "needs": [],
+      "edition": "free",
       "file": "templates/weekly-review/template.json",
       "size": 4402,
       "sha256": "b2ab67a0cb09c2795191fd2d254d62d2fe770fda90ee6783c8bdf1171ce41476",

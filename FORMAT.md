@@ -12,6 +12,7 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 - [Priorities, statuses and fields: matched by name](#priorities-statuses-and-fields-matched-by-name)
 - [Relative dates](#relative-dates)
 - [Questions and placeholders](#questions-and-placeholders)
+- [A question that picks a list](#a-question-that-picks-a-list)
 - [Keys and references](#keys-and-references)
 - [Documents](#documents)
 - [Spreadsheets](#spreadsheets)
@@ -20,6 +21,7 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 - [What v1 does not keep](#what-v1-does-not-keep)
 - ["Needs a newer version of the app"](#needs-a-newer-version-of-the-app)
 - [Text is data](#text-is-data)
+- [Pro and Team](#pro-and-team)
 - [The catalog's own rules](#the-catalogues-own-rules)
 
 ## A small example
@@ -53,7 +55,7 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 }
 ```
 
-The three templates in [`templates/`](templates/) are larger examples: a folder with a plan, a memo, a Document and a spreadsheet (`client-project`), a To-Do List with notes and a memo beside its tasks (`weekly-review`), and a folder with two To-Do Lists and a Document written in Markdown (`trip-planning`).
+The templates in [`templates/`](templates/) are larger examples: a folder with a plan, a memo, a Document and a spreadsheet (`client-project`), a To-Do List with notes and a memo beside its tasks (`weekly-review`), a folder with two To-Do Lists and a Document written in Markdown (`trip-planning`), Documents of formulas and live data (`portfolio-tracker`, `budget`), and Documents that follow a list the user picks (`project-numbers`, `hours-and-invoices`).
 
 Two kinds of text appear below:
 
@@ -202,21 +204,47 @@ A template may ask up to 10 questions before it is used, and put the answers int
 | --- | --- | --- |
 | `key` | yes | A lowercase letter, then lowercase letters, digits and `_`, at most 40 characters (`client_name`). |
 | `label` | yes | The question, one line, at most 200 characters. |
-| `default` | no | The answer when the user gives none. Text, at most 2,000 characters. |
+| `kind` | no | `"text"` (the default: the user types the answer) or `"list"` (the user picks one of their lists: [below](#a-question-that-picks-a-list)). |
+| `default` | no | The answer when the user gives none. Text, at most 2,000 characters. A list question has none. |
 | `help` | no | A hint under the question, one line, at most 400 characters. |
 
 Placeholders are filled in:
 
 - items' names;
 - tasks' titles and notes, and the text values of their `fields`;
-- memos, and Documents (their Markdown, or the text of their blocks);
+- memos, and Documents (their Markdown, or the text of their blocks, the text cells of their calculation tables, and the labels of their live task lists and mentions);
 - automations' names, the titles and notes of the tasks they create, and the text of their comments and notices.
 
-They are not filled in anywhere else: not in the template's own name and description, the questions, spreadsheets, or the settings of a Document's tables and formulas.
+They are not filled in anywhere else: not in the template's own name and description, the questions, spreadsheets, or formulas.
 
 `{{ client }}`, with spaces, works too. In Markdown (notes, memos, Documents), an answer is put in as plain text: its Markdown characters show as written, and line breaks become spaces. An unanswered question without a default leaves the placeholder empty. An answer that itself holds `{{...}}` is not filled again. If an item's name ends up empty, it gets the template's name.
 
 A placeholder whose key no question has stays in the text as written. The catalog's check refuses it.
+
+## A question that picks a list
+
+A question with `"kind": "list"` asks the user to pick one of their own lists that hold tasks (a To-Do List or a List), such as the project whose numbers a Document should show. It has no `default`.
+
+```json
+"questions": [
+  { "key": "project", "label": "Which list", "kind": "list", "help": "The numbers follow this list's tasks." }
+]
+```
+
+The list the user picks stands in for `@list:<key>` (here `@list:project`) in these places:
+
+| Where | How |
+| --- | --- |
+| Automations: `lists`, `list`, `moveTo` | `"list": "@list:project"`, where a list's key may stand. |
+| A Document's live task list | `"nodeId": "@list:project"` in an `stdlTasks` block. |
+| A Document's mention of an item | `"id": "@list:project"` in a mention of `"kind": "node"`. |
+| Formulas | A text argument that is exactly `"@list:project"`: `=TASKS("@list:project","overdue")`, `=TIMESPENT("@list:project","month")`, in a Document's calculation tables and formulas and in a `value` automation's `formula`. |
+
+When the template is used, each `@list:project` becomes the picked list's id, so the formulas and automations keep finding the list when it is renamed. Its placeholder, `{{project}}`, is the list's name: `"{{project}}: numbers"` becomes `"Website: numbers"`.
+
+A `@list:` reference must name a question of `"kind": "list"`; the app and the catalog's check refuse any other. It cannot stand where a task or a spreadsheet is expected.
+
+Templates that use list questions need app version `12.0.0` or later, like everything on this page.
 
 ## Keys and references
 
@@ -226,13 +254,13 @@ When the template is used, every key becomes the id of the new item or task, so 
 
 | What | Refers to |
 | --- | --- |
-| Automations: `lists`, `list`, `moveTo` | To-Do Lists and Lists |
+| Automations: `lists`, `list`, `moveTo` | To-Do Lists and Lists (or `@list:<key>`, [the list a question picks](#a-question-that-picks-a-list)) |
 | Automations: `tasks` | Tasks |
 | Automations: `books`, `cell.node_id` | Spreadsheets |
 | A Document's calculation table (`books`) and formula (`b`) | Spreadsheets |
 | A Document's live cell value | A spreadsheet |
-| A Document's live task list (`nodeId`) | A To-Do List or a List |
-| A Document's mention of an item (`node`) | Any item |
+| A Document's live task list (`nodeId`) | A To-Do List or a List (or `@list:<key>`) |
+| A Document's mention of an item (`node`) | Any item (or `@list:<key>`) |
 | A Document's mention of a task (`item`) | A task |
 
 An automation that names a key no item or task has is refused. A Document's reference to a key that nothing has is left out (a mention becomes its label as plain text). The catalog's check refuses both.
@@ -381,7 +409,7 @@ The app refuses a template it cannot make whole, and makes nothing. It says the 
 
 - its `schema` is later than `1`;
 - its `minAppVersion` is later than the app's version;
-- it has an item type, a part kind, an automation trigger (`when.kind`) or an automation step (`do`) that the app does not know;
+- it has an item type, a part kind, a kind of question, an automation trigger (`when.kind`) or an automation step (`do`) that the app does not know;
 - an item has a second task list.
 
 Set `minAppVersion` to the oldest app version that has everything your template uses: `12.0.0` for everything on this page.
@@ -390,16 +418,28 @@ Set `minAppVersion` to the oldest app version that has everything your template 
 
 Nothing in a template is read as HTML or run as code. Names and titles are plain text, Markdown is read by the app's Markdown reader, and a Document's blocks and a workbook are checked by the app before anything is made. The app refuses a file with one of three reasons: it needs a newer version of the app, it is too large, or it is not a valid template (with the place and the problem, such as `root.children[0].parts[0].tasks[1].due: dates in a template are relative to the day it is used`).
 
+## Pro and Team
+
+Some things a template can hold work only in Swift To-Do List Pro and Team:
+
+- **formulas**: a Document's calculation tables, formulas and live cell values;
+- **live data**: live data functions in any formula, in a Document, a spreadsheet or an automation (`QUOTE`, `FX`, `HOLIDAY`, `WEATHER`);
+- **automations**.
+
+A template that holds any of them is marked **Pro and Team** in the app. In the free edition, the app asks the user to upgrade when they use it; keeping it among their own templates is fine. Spreadsheets with ordinary formulas, tasks, memos and Documents of text are for every edition.
+
+The catalog's check writes this into `catalog.json` for each template: `needs`, the list of what it holds (`["formulas", "live-data", "automations"]`), and `edition`, `"pro"` when it needs any of them, else `"free"`. The app checks the template file itself too.
+
 ## The catalog's own rules
 
 `npm run check` checks everything on this page that the app checks, and a little more for this catalog:
 
 - the folder's name is the template's `id`, and the folder holds only `template.json` and `preview.png`;
 - the `category` is in `categories.json`, and the `license` is `CC-BY-4.0`;
-- every reference names a key of the right kind, including a Document's;
+- every reference names a key of the right kind, including a Document's, and every `@list:<key>` a list question;
 - every `{{placeholder}}` has a question;
 - automations use relative dates only;
 - no pictures in Documents or spreadsheets;
 - the preview is a PNG of 1200 × 750 pixels, at most 300 KB.
 
-It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers.
+It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers. `npm run catalog` writes each template's [Pro and Team](#pro-and-team) marks into `catalog.json`.

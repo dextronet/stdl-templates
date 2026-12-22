@@ -1,0 +1,428 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "budget",
+  "name": "Budget",
+  "description": "A month’s budget: a spreadsheet of what you plan and what you spend per category, and a summary Document that adds it up. The categories, their amounts and the currency (US dollars) are examples: rename them and change the amounts in the spreadsheet.\n\nIt includes two automations, added switched off: one tells you when you go over the month’s plan, the other reminds you on the 1st that a new month starts. Turn them on in Manage › Automations if you want them.",
+  "category": "finance",
+  "tags": [
+    "budget",
+    "money",
+    "monthly",
+    "expenses",
+    "spreadsheet"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "preview": "preview.png",
+  "root": {
+    "key": "budget",
+    "type": "list",
+    "name": "Budget",
+    "children": [
+      {
+        "key": "summary",
+        "type": "document",
+        "name": "Summary",
+        "parts": [
+          {
+            "kind": "document",
+            "blocks": [
+              {
+                "type": "heading",
+                "props": {
+                  "level": 1
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Budget"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Write what you spend in the "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Budget sheet",
+                    "styles": {
+                      "bold": true
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " spreadsheet next to this Document; this page sums it up."
+                  }
+                ]
+              },
+              {
+                "type": "stdlCalc",
+                "props": {
+                  "cells": "[[\"\",\"USD\"],[\"Planned\",\"=[Budget sheet]Budget!B8\"],[\"Spent\",\"=[Budget sheet]Budget!C8\"],[\"Left\",\"=[Budget sheet]Budget!D8\"],[\"Used\",\"=TEXT([Budget sheet]Budget!E8,\\\"0%\\\")\"]]",
+                  "shown": "",
+                  "books": "{\"Budget sheet\":\"budget-sheet\"}"
+                }
+              },
+              {
+                "type": "heading",
+                "props": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This month"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Left to spend: "
+                  },
+                  {
+                    "type": "mention",
+                    "props": {
+                      "kind": "formula",
+                      "id": "{\"f\":\"=[Budget sheet]Budget!D8\",\"b\":{\"Budget sheet\":\"budget-sheet\"}}",
+                      "label": ""
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " USD."
+                  }
+                ]
+              },
+              {
+                "type": "bulletListItem",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Over plan in a category: the Left column turns negative."
+                  }
+                ]
+              },
+              {
+                "type": "bulletListItem",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "On the 1st, write last month down somewhere if you want to keep it, and set Spent back to 0."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "budget-sheet",
+        "type": "spreadsheet",
+        "name": "Budget sheet",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "budget",
+                  "name": "Budget",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Category",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Planned (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Spent (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Left (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Used",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Rent",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B2=0,0,C2/B2)",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Groceries",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B3=0,0,C3/B3)",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Transport",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 150,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B4=0,0,C4/B4)",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Utilities",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 120,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B5=0,0,C5/B5)",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Fun",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 100,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B6=0,0,C6/B6)",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Savings",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B7=0,0,C7/B7)",
+                        "s": 4
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B7)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C7)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=B8-C8",
+                        "s": 3
+                      },
+                      "4": {
+                        "f": "=IF(B8=0,0,C8/B8)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 160
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    },
+                    "4": {
+                      "w": 80
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "name": "Budget: over budget",
+      "when": {
+        "kind": "value",
+        "formula": "=[Budget sheet]Budget!C8-[Budget sheet]Budget!B8",
+        "op": "above",
+        "value": 0,
+        "books": {
+          "Budget sheet": "budget-sheet"
+        }
+      },
+      "then": [
+        {
+          "do": "notify",
+          "text": "Budget: you’re {value} USD over the month’s plan."
+        }
+      ]
+    },
+    {
+      "name": "Budget: a new month",
+      "when": {
+        "kind": "schedule",
+        "every": "month",
+        "at": "09:00",
+        "monthDay": 1
+      },
+      "then": [
+        {
+          "do": "notify",
+          "text": "Budget: a new month starts. Set Spent back to 0 in Budget sheet."
+        }
+      ]
+    }
+  ]
+}

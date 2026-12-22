@@ -7,9 +7,13 @@
  *
  * Each templates/<id>/template.json is checked against schema/stdl-template.schema.json (JSON Schema draft 2020-12),
  * then for what a schema cannot say: the folder's name is the id, the category exists, keys are unique and every
- * reference names a key of the right kind, every {{placeholder}} has a question, dates are relative, the limits of the
- * format, the preview picture, and no other files. Every URL and e-mail address found is listed for the reviewers
- * (a warning, not an error). Errors make the exit code 1.
+ * reference names a key of the right kind (or, as @list:<key>, a list question), every {{placeholder}} has a question,
+ * dates are relative, the limits of the format, the preview picture, and no other files. Every URL and e-mail address
+ * found is listed for the reviewers (a warning, not an error). Errors make the exit code 1.
+ *
+ * catalog.json says what of Swift To-Do List Pro and Team each template needs (`needs`: "formulas" for a Document's
+ * calculation tables, formulas and live cell values, "live-data" for live data functions such as QUOTE and FX in any
+ * formula, "automations"), and `edition`: "pro" when it needs any, else "free". The app checks the file itself too.
  *
  * MIT License, Copyright (c) 2026 Dextronet: see scripts/LICENSE.
  */
@@ -49,6 +53,8 @@ const MAIN_PART = {
   spreadsheet: 'spreadsheet',
 };
 const PART_KINDS = ['tasks', 'memo', 'document', 'spreadsheet'];
+/** The kinds of question: typed text (the default) and one of the person's lists. */
+const QUESTION_KINDS = ['text', 'list'];
 const WHEN_KINDS = ['task', 'count', 'value', 'date', 'schedule'];
 /** (`ask_agent` is known too, and refused in a template: agents belong to one database.) */
 const ACTION_KINDS = ['create_task', 'update_task', 'comment', 'notify', 'ask_agent'];
@@ -70,6 +76,10 @@ const RELATIVE_DAY_RE = /^[+-]\d{1,4}d$/;
 const ABSOLUTE_DATE_RE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?/;
 const ABSOLUTE_VALUE_RE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?: \S+)?)?$/;
 const PLACEHOLDER_RE = /\{\{\s*([a-z][a-z0-9_]{0,39})\s*\}\}/g;
+/** The list a list question picks, where a list's key may stand: `@list:<question key>`. */
+const LIST_ANSWER_RE = /^@list:([a-z][a-z0-9_]{0,39})$/;
+/** Live data functions (Pro and Team): `PRICE` is QUOTE's former name. */
+const LIVE_CALL_RE = /(^|[^A-Za-z0-9_.])(FX|QUOTE|PRICE|HOLIDAY|WEATHER)\s*\(/i;
 const LOOSE_PLACEHOLDER_RE = /\{\{[^{}]{0,80}\}\}/g;
 const URL_RE = /\b(?:https?:\/\/|ftp:\/\/|mailto:|www\.)[^\s<>"'`\\)\]}]+/gi;
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
@@ -102,6 +112,10 @@ function pointerPath(pointer) {
 const PATTERN_WORDS = new Map([
   ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'must be lowercase letters, digits and dashes, like "client-project"'],
   ['^[a-z0-9][a-z0-9_-]{0,63}$', 'must be a key: lowercase letters, digits, "-" and "_", at most 64 characters'],
+  [
+    '^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$',
+    'must be a key of the template (lowercase letters, digits, "-" and "_"), or @list: and the key of a list question',
+  ],
   ['^[a-z][a-z0-9_]{0,39}$', 'must be a key like client_name: a lowercase letter, then letters, digits and "_"'],
   ['^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$', 'must be a version like 1.0.0'],
   ['^[^\\u0000-\\u001f\\u007f]*$', 'must be one line of text, without control characters'],
@@ -281,6 +295,45 @@ function jsonIn(s) {
   }
 }
 
+/** A formula's text arguments ("…", a quote inside doubled). */
+function formulaTexts(f) {
+  const out = [];
+  for (let i = 0; i < f.length; i++) {
+    if (f[i] !== '"') continue;
+    let j = i + 1;
+    let text = '';
+    for (; j < f.length; j++) {
+      if (f[j] !== '"') text += f[j];
+      else if (f[j + 1] === '"') {
+        text += '"';
+        j++;
+      } else break;
+    }
+    out.push(text);
+    i = j;
+  }
+  return out;
+}
+
+/** The list questions a formula names as a text argument: `TASKS("@list:project")` → `project`. */
+const formulaListAnswers = (f) => formulaTexts(f).flatMap((t) => LIST_ANSWER_RE.exec(t)?.slice(1, 2) ?? []);
+
+/** The formulas of a Document block: a calculation table's formula cells, a formula's. */
+function blockFormulas(b) {
+  const props = isObj(b.props) ? b.props : {};
+  if (b.type === 'stdlCalc') {
+    const cells = jsonIn(props.cells);
+    return Array.isArray(cells)
+      ? cells.flatMap((r) => (Array.isArray(r) ? r.filter((c) => typeof c === 'string' && c.trim().startsWith('=')) : []))
+      : [];
+  }
+  if (b.type === 'mention' && props.kind === 'formula') {
+    const f = jsonIn(props.id);
+    return isObj(f) && typeof f.f === 'string' ? [f.f] : [];
+  }
+  return [];
+}
+
 // ---- the report -----------------------------------------------------------------------------------------------------
 
 class Report {
@@ -375,6 +428,13 @@ function newerThings(raw, report) {
     report.error(['schema'], `${newer}: it is written in template format ${raw.schema}`);
     return true;
   }
+  if (Array.isArray(raw.questions))
+    raw.questions.forEach((q, i) => {
+      if (isObj(q) && typeof q.kind === 'string' && !QUESTION_KINDS.includes(q.kind)) {
+        report.error(['questions', i, 'kind'], `${newer}: "${q.kind}" is a kind of question format v1 does not know`);
+        found = true;
+      }
+    });
   const walk = (n, at) => {
     if (!isObj(n)) return;
     if (typeof n.type === 'string' && !NODE_TYPES.includes(n.type)) {
@@ -582,10 +642,39 @@ function meaning(t, report) {
   if (nodes > LIMITS.nodes) report.error(null, `a template holds at most ${LIMITS.nodes} items (this one ${nodes})`);
   if (tasks > LIMITS.tasks) report.error(null, `a template holds at most ${LIMITS.tasks} tasks (this one ${tasks})`);
 
+  // ---- questions: their keys, and which ask for a list ----
+  const questions = new Map();
+  const listQuestions = new Set();
+  /** The questions a `@list:<key>` reference uses (a use, as a placeholder is). */
+  const usedQuestions = new Set();
+  (t.questions ?? []).forEach((q, i) => {
+    if (questions.has(q.key)) report.error(['questions', i, 'key'], `the key "${q.key}" is used twice`);
+    else questions.set(q.key, i);
+    if (q.kind === 'list') {
+      listQuestions.add(q.key);
+      if (q.default !== undefined)
+        report.error(['questions', i, 'default'], 'a list question has no default: the person picks one of their lists');
+    }
+  });
+
   // ---- references ----
   const WANT = { task: 'a task', list: 'a To-Do List or a List', spreadsheet: 'a spreadsheet', item: 'an item' };
+  /** A `@list:<key>` reference: a list question's list, only where a list may stand. */
+  const listAnswer = (k, want, at) => {
+    const q = LIST_ANSWER_RE.exec(k)?.[1];
+    if (q === undefined) return false;
+    usedQuestions.add(q);
+    if (!want.includes('list')) report.error(at, `"${k}" is the list a question picks: it cannot stand here, ${WANT[want[0]] ?? 'an item'} does`);
+    else if (!listQuestions.has(q))
+      report.error(at, `"${k}" names no list question: add a question with the key "${q}" and "kind": "list"`);
+    return true;
+  };
+  const formulaAnswers = (f, at) => {
+    for (const q of formulaListAnswers(f)) listAnswer(`@list:${q}`, ['list'], at);
+  };
   const ref = (k, want, at, word) => {
     if (typeof k !== 'string') return null;
+    if (listAnswer(k, want, at)) return null;
     const is = keys.get(k);
     if (!is) report.error(at, `no item or task of the template has the key "${k}"`);
     else if (!want.includes(is.what)) report.error(at, `"${k}" is not ${WANT[word]}`);
@@ -611,6 +700,10 @@ function meaning(t, report) {
     eachBlock(blocks, at, (b, bat) => {
       const props = isObj(b.props) ? b.props : {};
       if (b.type === 'text' && typeof b.text === 'string') fill([...bat, 'text']);
+      // (a calculation table's text cells, a live task list's and a mention's label: filled in too)
+      if (b.type === 'stdlCalc') fill([...bat, 'props', 'cells']);
+      if (b.type === 'stdlTasks' || (b.type === 'mention' && (props.kind === 'node' || props.kind === 'item')))
+        fill([...bat, 'props', 'label']);
       if (MEDIA_BLOCKS.includes(b.type))
         report.error(bat, `a template leaves out pictures, files, video and audio (this "${b.type}" block): remove it`);
       else if (b.type === 'stdlCalc') {
@@ -622,6 +715,7 @@ function meaning(t, report) {
             m = {};
           } else books(m, [...bat, 'props', 'books']);
         }
+        for (const f of blockFormulas(b)) formulaAnswers(f, [...bat, 'props', 'cells']);
         const cells = jsonIn(props.cells);
         if (!Array.isArray(cells) || !cells.every((r) => Array.isArray(r) && r.every((c) => typeof c === 'string')))
           report.error([...bat, 'props', 'cells'], 'must be JSON text of rows of cells: [["Total", "=B2+B3"], ...]');
@@ -643,6 +737,7 @@ function meaning(t, report) {
           if (!isObj(f) || typeof f.f !== 'string')
             report.error([...bat, 'props', 'id'], 'must be JSON text of { "f": "=formula", "b": { "name": "key" } }');
           else {
+            formulaAnswers(f.f, [...bat, 'props', 'id']);
             if (f.b !== undefined) books(f.b, [...bat, 'props', 'id', 'b']);
             for (const name of namedBooks(f.f))
               if (!isObj(f.b) || !(name in f.b))
@@ -655,13 +750,7 @@ function meaning(t, report) {
       }
     });
 
-  // ---- questions and automations ----
-  const questions = new Map();
-  (t.questions ?? []).forEach((q, i) => {
-    if (questions.has(q.key)) report.error(['questions', i, 'key'], `the key "${q.key}" is used twice`);
-    else questions.set(q.key, i);
-  });
-
+  // ---- automations ----
   (t.automations ?? []).forEach((a, i) => {
     const at = ['automations', i];
     fill([...at, 'name']);
@@ -672,6 +761,7 @@ function meaning(t, report) {
       (w.tasks ?? []).forEach((k, j) => ref(k, ['task'], [...wat, 'tasks', j], 'task'));
     } else if (w.kind === 'count') ref(w.list, ['list'], [...wat, 'list'], 'list');
     else if (w.kind === 'value') {
+      formulaAnswers(w.formula, [...wat, 'formula']);
       if (w.books) books(w.books, [...wat, 'books']);
       if (w.cell) ref(w.cell.node_id, ['spreadsheet'], [...wat, 'cell', 'node_id'], 'spreadsheet');
     }
@@ -704,7 +794,6 @@ function meaning(t, report) {
   });
 
   // ---- placeholders ----
-  const usedQuestions = new Set();
   eachString(t, [], (s, path) => {
     const strict = new Set();
     for (const m of s.matchAll(PLACEHOLDER_RE)) {
@@ -723,9 +812,48 @@ function meaning(t, report) {
         );
   });
   for (const [k, i] of questions)
-    if (!usedQuestions.has(k)) report.warn(['questions', i], `no text of the template uses {{${k}}}`);
+    if (!usedQuestions.has(k))
+      report.warn(
+        ['questions', i],
+        listQuestions.has(k) ? `nothing of the template uses @list:${k} or {{${k}}}` : `no text of the template uses {{${k}}}`,
+      );
 
-  return { nodes, tasks };
+  return { nodes, tasks, needs: needsOf(t, documents) };
+}
+
+/**
+ * What of Swift To-Do List Pro and Team a template needs (the app's own check is the same): "formulas" (a Document's
+ * calculation tables, formulas and live cell values), "live-data" (live data functions in any formula: a Document's,
+ * a spreadsheet cell's, a value automation's), "automations".
+ */
+function needsOf(t, documents) {
+  let formulas = false;
+  let live = false;
+  const formula = (f) => {
+    if (typeof f === 'string' && LIVE_CALL_RE.test(f)) live = true;
+  };
+  for (const { blocks, at } of documents)
+    eachBlock(blocks, at, (b) => {
+      const props = isObj(b.props) ? b.props : {};
+      if (b.type === 'stdlCalc' || (b.type === 'mention' && (props.kind === 'formula' || props.kind === 'cell')))
+        formulas = true;
+      blockFormulas(b).forEach(formula);
+    });
+  const walk = (node) => {
+    for (const p of node.parts ?? [])
+      if (p.kind === 'spreadsheet' && Array.isArray(p.workbook?.sheets))
+        for (const sh of p.workbook.sheets)
+          for (const row of Object.values(isObj(sh?.cells) ? sh.cells : {}))
+            for (const c of Object.values(isObj(row) ? row : {})) if (isObj(c)) formula(c.f);
+    (node.children ?? []).forEach(walk);
+  };
+  walk(t.root);
+  for (const a of t.automations ?? []) if (a.when?.kind === 'value') formula(a.when.formula);
+  const out = [];
+  if (formulas) out.push('formulas');
+  if (live) out.push('live-data');
+  if (t.automations?.length) out.push('automations');
+  return out;
 }
 
 /** A PNG's width and height from its header (IHDR), or a problem. */
@@ -837,6 +965,7 @@ function checkTemplate(id, validate, categoryIds) {
     n(entry.counts.tasks, 'task'),
     n(raw.automations?.length ?? 0, 'automation'),
     n(raw.questions?.length ?? 0, 'question'),
+    entry.counts.needs.length ? `Pro and Team (${entry.counts.needs.join(', ')})` : 'every edition',
   ].join(', ');
   return entry;
 }
@@ -860,6 +989,8 @@ function catalogOf(entries, categories) {
       tasks: counts.tasks,
       hasAutomations: (t.automations?.length ?? 0) > 0,
       hasQuestions: (t.questions?.length ?? 0) > 0,
+      needs: counts.needs,
+      edition: counts.needs.length ? 'pro' : 'free',
       file: `${TEMPLATES_DIR}/${id}/${TEMPLATE_FILE}`,
       size: bytes.length,
       sha256: createHash('sha256').update(bytes).digest('hex'),

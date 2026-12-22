@@ -1,0 +1,146 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "portfolio-tracker",
+  "name": "Portfolio tracker",
+  "description": "Your crypto and stocks at today’s prices, with a total, in a Document that calculates by itself. The holdings (Bitcoin, Ether and Apple shares), their amounts and the currency (US dollars) are examples: change them in the table, or add a row for another holding.\n\nIt includes one automation, added switched off, that warns you when the total drops below 20,000 USD: set your own line in Manage › Automations, then turn it on.",
+  "category": "finance",
+  "tags": [
+    "crypto",
+    "stocks",
+    "investments",
+    "portfolio",
+    "live-data"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "preview": "preview.png",
+  "root": {
+    "type": "document",
+    "name": "Portfolio tracker",
+    "parts": [
+      {
+        "kind": "document",
+        "blocks": [
+          {
+            "type": "heading",
+            "props": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Portfolio"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Prices come live through "
+              },
+              {
+                "type": "text",
+                "text": "QUOTE",
+                "styles": {
+                  "code": true
+                }
+              },
+              {
+                "type": "text",
+                "text": ", converted to "
+              },
+              {
+                "type": "text",
+                "text": "USD",
+                "styles": {
+                  "bold": true
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Change an amount in the table, or add a row for another holding."
+              }
+            ]
+          },
+          {
+            "type": "stdlCalc",
+            "props": {
+              "cells": "[[\"Holding\",\"Amount\",\"Price\",\"Value (USD)\"],[\"BTC\",\"0.5\",\"=QUOTE(\\\"BTC\\\")\",\"=B2*C2\"],[\"ETH\",\"2\",\"=QUOTE(\\\"ETH\\\")\",\"=B3*C3\"],[\"AAPL\",\"10\",\"=QUOTE(\\\"AAPL\\\")\",\"=B4*C4\"],[\"Total\",\"\",\"\",\"=SUM(D2:D4)\"]]",
+              "shown": "",
+              "books": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Another currency: write it after a crypto symbol, "
+              },
+              {
+                "type": "text",
+                "text": "QUOTE(\"BTC\",\"EUR\")",
+                "styles": {
+                  "code": true
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and multiply a stock’s price by "
+              },
+              {
+                "type": "text",
+                "text": "FX(\"USD\",\"EUR\")",
+                "styles": {
+                  "code": true
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An automation can warn you when the total drops below 20,000 USD. "
+              },
+              {
+                "type": "text",
+                "text": "It is added switched off, and it counts the amounts above as they were when the template was used: change them and the line in Manage › Automations, then turn it on.",
+                "styles": {
+                  "italic": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "name": "Portfolio tracker: total below 20,000 USD",
+      "when": {
+        "kind": "value",
+        "formula": "=0.5*QUOTE(\"BTC\")+2*QUOTE(\"ETH\")+10*QUOTE(\"AAPL\")",
+        "op": "below",
+        "value": 20000
+      },
+      "then": [
+        {
+          "do": "notify",
+          "text": "Portfolio tracker: the total is {value} USD, below 20,000."
+        }
+      ]
+    }
+  ]
+}

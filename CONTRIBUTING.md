@@ -74,6 +74,8 @@ Dextronet reviews every pull request. A template is added when:
 
 The reviewers may ask for changes, or make small ones themselves.
 
+You don't mark a template for Swift To-Do List Pro and Team yourself: the catalog's check does it from what the template holds (formulas, live data, automations; see [FORMAT.md](FORMAT.md#pro-and-team)).
+
 ## A preview picture
 
 A preview is optional but helps people choose. Take a screenshot of the app showing what the template makes, with its default answers:

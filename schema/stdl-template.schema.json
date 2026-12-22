@@ -85,6 +85,10 @@
                 "maxLength": 200,
                 "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
               },
+              "kind": {
+                "type": "string",
+                "enum": ["text", "list"]
+              },
               "default": {
                 "type": "string",
                 "maxLength": 2000,
@@ -414,7 +418,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "tasks": {
@@ -422,7 +426,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "fields": {
@@ -447,7 +451,7 @@
                 },
                 "list": {
                   "type": "string",
-                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                  "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                 },
                 "which": {
                   "type": "string",
@@ -561,7 +565,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "tasks": {
@@ -569,7 +573,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 }
               },
@@ -622,7 +626,7 @@
                   },
                   "list": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   },
                   "title": {
                     "type": "string",
@@ -706,7 +710,7 @@
                   },
                   "moveTo": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "required": ["do"],
@@ -726,7 +730,7 @@
                   },
                   "list": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "required": ["do", "text"],
@@ -757,7 +761,7 @@
                   },
                   "agent": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   },
                   "text": {
                     "type": "string",
@@ -766,7 +770,7 @@
                   },
                   "list": {
                     "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                    "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
                 "required": ["do", "agent", "text"],
@@ -783,7 +787,7 @@
       },
       "required": ["name", "when", "then"],
       "additionalProperties": false,
-      "description": "An automation of the template (no AI agent steps): its lists, tasks and spreadsheets are keys of the template, the fields a \"changed\" trigger watches are names, its dates count from the day it runs (+1d). Made switched off."
+      "description": "An automation of the template (no AI agent steps): its lists, tasks and spreadsheets are keys of the template (a list may be @list:<key>, the list a list question picks), the fields a \"changed\" trigger watches are names, its dates count from the day it runs (+1d). Made switched off."
     }
   }
 }

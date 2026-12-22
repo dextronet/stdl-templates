@@ -1,0 +1,117 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "hours-and-invoices",
+  "name": "Hours and invoices",
+  "description": "For freelancers: the hours tracked on a client’s list this month, times your hourly rate, and what to invoice. It asks for the client’s list; the rate (80) and the currency (US dollars) are examples to change in the table, and a row for each other client is easy to add.\n\nIt includes one automation, added switched off, that reminds you on the 1st to send the invoices. Turn it on in Manage › Automations if you want it.",
+  "category": "work",
+  "tags": [
+    "freelance",
+    "invoices",
+    "time-tracking",
+    "clients",
+    "hours"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.0",
+  "preview": "preview.png",
+  "questions": [
+    {
+      "key": "client",
+      "label": "Your client’s list",
+      "kind": "list",
+      "help": "The time spent on the tasks of this list and its sub-lists counts."
+    }
+  ],
+  "root": {
+    "type": "document",
+    "name": "Hours and invoices",
+    "parts": [
+      {
+        "kind": "document",
+        "blocks": [
+          {
+            "type": "heading",
+            "props": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Hours and invoices"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The time tracked on each client’s tasks this month, and what to invoice."
+              }
+            ]
+          },
+          {
+            "type": "stdlCalc",
+            "props": {
+              "cells": "[[\"Client\",\"Hours this month\",\"Rate (USD)\",\"Amount (USD)\"],[\"{{client}}\",\"=ROUND(TIMESPENT(\\\"@list:client\\\",\\\"month\\\"),2)\",\"80\",\"=B2*C2\"],[\"Total\",\"=SUM(B2:B2)\",\"\",\"=SUM(D2:D2)\"]]",
+              "shown": "",
+              "books": ""
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The rate and the currency are examples: change them in the table. For another client, add a row with the client’s name, "
+              },
+              {
+                "type": "text",
+                "text": "=ROUND(TIMESPENT(\"Clients » Acme\",\"month\"),2)",
+                "styles": {
+                  "code": true
+                }
+              },
+              {
+                "type": "text",
+                "text": " with the path of the client’s list, and the rate."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Last month is in the tracker’s reports; this table shows the month so far.",
+                "styles": {
+                  "italic": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "name": "Hours and invoices: send the invoices",
+      "when": {
+        "kind": "schedule",
+        "every": "month",
+        "at": "09:00",
+        "monthDay": 1
+      },
+      "then": [
+        {
+          "do": "notify",
+          "text": "Hours and invoices: a new month. Time to send last month’s invoices."
+        }
+      ]
+    }
+  ]
+}

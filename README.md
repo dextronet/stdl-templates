@@ -6,11 +6,17 @@ This repository is the public catalog of these templates. Anyone can suggest a n
 
 ## The templates
 
-| Template | Category | What it makes |
-| --- | --- | --- |
-| [Client project](templates/client-project/template.json) | Projects | A folder for one client: a plan in four phases, a brief, and a budget Document that adds up a spreadsheet, with one automation. |
-| [Trip planning](templates/trip-planning/template.json) | Travel | A folder for one trip: what to arrange before you go, a packing list, and an itinerary. |
-| [Weekly review](templates/weekly-review/template.json) | Planning & Reviews | A checklist for a weekly review, with notes for each step. |
+| Template | Category | What it makes | Edition |
+| --- | --- | --- | --- |
+| [Budget](templates/budget/template.json) | Finance | A month's budget: a spreadsheet of what you plan and spend per category, and a summary Document that adds it up, with two automations. | Pro and Team |
+| [Client project](templates/client-project/template.json) | Projects | A folder for one client: a plan in four phases, a brief, and a budget Document that adds up a spreadsheet, with one automation. | Pro and Team |
+| [Hours and invoices](templates/hours-and-invoices/template.json) | Work | The hours tracked on a client's list this month, times your rate, and what to invoice, with a reminder on the 1st. | Pro and Team |
+| [Portfolio tracker](templates/portfolio-tracker/template.json) | Finance | Your crypto and stocks at today's prices, with a total and a warning automation. | Pro and Team |
+| [Project numbers](templates/project-numbers/template.json) | Projects | A list's numbers, always up to date: open, done and overdue tasks, progress and time spent, and its open tasks. | Pro and Team |
+| [Trip planning](templates/trip-planning/template.json) | Travel | A folder for one trip: what to arrange before you go, a packing list, and an itinerary. | Every edition |
+| [Weekly review](templates/weekly-review/template.json) | Planning & Reviews | A checklist for a weekly review, with notes for each step. | Every edition |
+
+Templates with formulas, live data or automations need Swift To-Do List Pro or Team: see [Pro and Team](FORMAT.md#pro-and-team).
 
 ## The format in short
 
@@ -19,7 +25,7 @@ A template is one JSON file with `"format": "stdl-template"` and `"schema": 1`. 
 - **Items** are To-Do Lists, Lists (a List that holds other items is a folder), memos, Documents and spreadsheets, nested to any depth.
 - **Parts** are what an item holds: its tasks, a memo's or a Document's text, a spreadsheet's workbook.
 - **Tasks** have titles, Markdown notes, priorities and statuses by name, dates relative to the day the template is used (`+3d`, `+0d 09:00`), estimates, fields and subtasks.
-- **Questions** fill `{{placeholders}}` in names and texts.
+- **Questions** fill `{{placeholders}}` in names and texts; a question can also ask the user to pick one of their lists, which the template's formulas and automations then follow (`@list:<key>`).
 - **Keys** let automations and Documents point at the template's own lists, tasks and spreadsheets.
 
 The full description is in [FORMAT.md](FORMAT.md), and the exact rules in [`schema/stdl-template.schema.json`](schema/stdl-template.schema.json).
