@@ -9,6 +9,12 @@ on:
     paths:
       - 'templates/**'
       - 'categories.json'
+      # the rules themselves: a change to the check or the schema is checked against every template at once
+      - 'schema/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/check.yml'
 
 permissions:
   contents: read
