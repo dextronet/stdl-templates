@@ -1,0 +1,144 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "project-dashboard",
+  "name": "Project dashboard",
+  "description": "A page that shows how a project is going: how much is done, what comes in the next two weeks, what is late and what was just finished. It only shows your tasks and changes nothing. It comes with a project list and sample tasks, and it follows them as you work.\n\nTo see it with another list of yours, open the Mini App and choose Lists and Rules in the ribbon. Dates count from the day you use the template.",
+  "category": "projects",
+  "tags": [
+    "dashboard",
+    "mini-app",
+    "progress",
+    "deadlines",
+    "overview",
+    "status"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.1",
+  "preview": "preview.png",
+  "root": {
+    "type": "mini_app",
+    "name": "Dashboard",
+    "icon": "stdl:1111",
+    "parts": [
+      {
+        "kind": "page",
+        "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Dashboard</title>\n    <script type=\"application/json\" id=\"stdl\">\n      {\n        \"lists\": [\n          {\n            \"id\": \"project\",\n            \"name\": \"Project\",\n            \"about\": \"The list this dashboard shows\",\n            \"see\": \"everything\",\n            \"fields\": [\"status\", \"priority\", \"due\", \"done\", \"completed\"],\n            \"sample\": [\n              { \"name\": \"Agree on the site map\", \"done\": true, \"completed\": \"-6d\", \"due\": \"-7d\" },\n              { \"name\": \"Pick the fonts and colors\", \"done\": true, \"completed\": \"-2d\", \"due\": \"-1d\" },\n              { \"name\": \"Write the home page\", \"status\": \"In progress\", \"due\": \"-2d\", \"priority\": \"High\" },\n              { \"name\": \"Choose the photos\", \"status\": \"Waiting\", \"due\": \"+1d\" },\n              { \"name\": \"Set up the contact form\", \"due\": \"+3d\" },\n              { \"name\": \"Test on phones\", \"due\": \"+6d\" },\n              { \"name\": \"Move the domain\", \"due\": \"+9d\", \"priority\": \"High\" }\n            ]\n          }\n        ]\n      }\n    </script>\n    <style>\n      :root {\n        color-scheme: light;\n        --page: #f3f5f4;\n        --card: #ffffff;\n        --ink: #191c1b;\n        --soft: #5c6462;\n        --edge: #dde2e0;\n        --rest: #cfd6d3;\n        --done: #008a17;\n        --now: #257de0;\n        --wait: #f47230;\n        --late: #c02626;\n      }\n      :root[data-theme='dark'] {\n        color-scheme: dark;\n        --page: #131516;\n        --card: #1c1e22;\n        --ink: #eef0f0;\n        --soft: #a3aaa9;\n        --edge: #30343a;\n        --rest: #4a5057;\n        --done: #0aac23;\n        --now: #338ced;\n        --wait: #e76624;\n        --late: #ff8f8a;\n      }\n      * {\n        box-sizing: border-box;\n      }\n      body {\n        max-width: 1120px;\n        margin: 0 auto;\n        padding: clamp(18px, 3.5vw, 40px);\n        background: var(--page);\n        color: var(--ink);\n        font:\n          15px/1.45 system-ui,\n          sans-serif;\n      }\n      html {\n        background: var(--page);\n      }\n      header {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 4px 20px;\n        align-items: baseline;\n        margin-bottom: 20px;\n      }\n      h1 {\n        flex: 1 1 auto;\n        margin: 0;\n        font-size: clamp(24px, 3.4vw, 32px);\n        line-height: 1.2;\n        letter-spacing: -0.02em;\n        overflow-wrap: anywhere;\n      }\n      header p {\n        margin: 0;\n        color: var(--soft);\n      }\n      section {\n        padding: 20px 22px;\n        border: 1px solid var(--edge);\n        border-radius: 14px;\n        background: var(--card);\n      }\n      h2 {\n        margin: 0 0 14px;\n        font-size: 15px;\n      }\n      .grid {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));\n        gap: 16px;\n        margin-top: 16px;\n        align-items: start;\n      }\n\n      /* how far it is */\n      .far {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 2px 16px;\n        align-items: baseline;\n      }\n      .far strong {\n        font-size: clamp(44px, 8vw, 68px);\n        line-height: 1.05;\n        letter-spacing: -0.04em;\n      }\n      .far span {\n        font-size: 17px;\n      }\n      .bar {\n        display: flex;\n        gap: 2px;\n        height: 18px;\n        margin: 14px 0 12px;\n      }\n      .bar i {\n        min-width: 4px;\n        border-radius: 3px;\n        forced-color-adjust: none;\n      }\n      .bar i:first-child {\n        border-radius: 9px 3px 3px 9px;\n      }\n      .bar i:last-child {\n        border-radius: 3px 9px 9px 3px;\n      }\n      .bar i:only-child {\n        border-radius: 9px;\n      }\n      .legend {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 6px 22px;\n        margin: 0;\n        padding: 0;\n        list-style: none;\n      }\n      .legend i {\n        display: inline-block;\n        width: 11px;\n        height: 11px;\n        margin-right: 7px;\n        border-radius: 3px;\n        forced-color-adjust: none;\n      }\n      .legend b {\n        margin-left: 4px;\n      }\n      .done {\n        background: var(--done);\n      }\n      .now {\n        background: var(--now);\n      }\n      .wait {\n        background: var(--wait);\n      }\n      .rest {\n        background: var(--rest);\n      }\n\n      /* the days ahead */\n      .days {\n        display: grid;\n        grid-template-columns: repeat(14, minmax(0, 1fr));\n        height: 160px;\n        margin: 0;\n        padding: 0;\n        list-style: none;\n      }\n      .days li {\n        position: relative;\n        display: grid;\n        grid-template-rows: 1fr auto;\n        text-align: center;\n        font-size: 12px;\n        color: var(--soft);\n        outline-offset: -1px;\n      }\n      .days .bar-of {\n        display: flex;\n        flex-direction: column;\n        justify-content: flex-end;\n        align-items: center;\n        border-bottom: 1px solid var(--edge);\n      }\n      .days i {\n        width: min(24px, calc(100% - 4px));\n        border-radius: 4px 4px 0 0;\n        background: var(--now);\n        forced-color-adjust: none;\n      }\n      .days li > span {\n        padding-top: 6px;\n        line-height: 1.25;\n      }\n      .days .today > span {\n        color: var(--ink);\n        font-weight: 700;\n      }\n      .days em {\n        font-style: normal;\n        font-size: 13px;\n        color: var(--ink);\n      }\n      .days .tip {\n        position: absolute;\n        z-index: 1;\n        bottom: calc(100% - 20px);\n        left: 50%;\n        display: none;\n        width: max-content;\n        max-width: 220px;\n        padding: 8px 11px;\n        border-radius: 8px;\n        background: var(--ink);\n        color: var(--card);\n        font-size: 13px;\n        line-height: 1.4;\n        text-align: left;\n        transform: translateX(-50%);\n        pointer-events: none;\n      }\n      .days li:nth-child(-n + 3) .tip {\n        left: 0;\n        transform: none;\n      }\n      .days li:nth-child(n + 12) .tip {\n        right: 0;\n        left: auto;\n        transform: none;\n      }\n      .days li:hover .tip,\n      .days li:focus .tip {\n        display: block;\n      }\n\n      /* tasks */\n      .tasks {\n        margin: 0;\n        padding: 0;\n        list-style: none;\n      }\n      .tasks li {\n        display: flex;\n        gap: 14px;\n        padding: 9px 0;\n        border-top: 1px solid var(--edge);\n      }\n      .tasks li:first-child {\n        padding-top: 0;\n        border-top: 0;\n      }\n      .tasks li:last-child {\n        padding-bottom: 0;\n      }\n      .tasks span {\n        flex: 1 1 auto;\n        min-width: 0;\n        overflow-wrap: anywhere;\n      }\n      .tasks small {\n        flex: none;\n        color: var(--soft);\n        font-size: 14px;\n      }\n      .tasks small.late {\n        color: var(--late);\n        font-weight: 600;\n      }\n      .note {\n        margin: 0;\n        color: var(--soft);\n      }\n      .hidden {\n        position: absolute;\n        width: 1px;\n        height: 1px;\n        overflow: hidden;\n        clip-path: inset(50%);\n      }\n      :focus-visible {\n        outline: 3px solid var(--now);\n      }\n    </style>\n  </head>\n  <body>\n    <header>\n      <h1 id=\"title\">Dashboard</h1>\n      <p id=\"today\"></p>\n    </header>\n    <main id=\"main\"><p class=\"note\">Loading…</p></main>\n\n    <script>\n      const LIST = 'project';\n      const DAYS = 14;\n      const $ = (id) => document.getElementById(id);\n      const el = (tag, cls, ...kids) => {\n        const e = document.createElement(tag);\n        if (cls) e.className = cls;\n        e.append(...kids);\n        return e;\n      };\n      const many = (n, one, more) => n + ' ' + (n === 1 ? one : more);\n\n      const theme = () => (document.documentElement.dataset.theme = stdl.theme);\n      theme();\n      stdl.on('theme', theme);\n\n      const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);\n      const plus = (n) => {\n        const d = new Date();\n        d.setHours(12, 0, 0, 0);\n        d.setDate(d.getDate() + n);\n        return d;\n      };\n      const daysTo = (date) => Math.round((new Date(date.slice(0, 10) + 'T12:00') - plus(0)) / 86400000);\n      const said = (date, o) => new Date(date.slice(0, 10) + 'T12:00').toLocaleDateString('en', o);\n\n      const stateOf = (t) => {\n        const s = (t.status || '').toLowerCase();\n        if (t.done) return 'done';\n        if (s === 'in progress') return 'now';\n        return ['waiting', 'on hold', 'blocked', 'question'].includes(s) ? 'wait' : 'rest';\n      };\n      const STATES = [\n        ['done', 'Done'],\n        ['now', 'In progress'],\n        ['wait', 'Waiting'],\n        ['rest', 'Not started'],\n      ];\n\n      const panel = (name, ...kids) => el('section', '', el('h2', '', name), ...kids);\n\n      /* How far the whole thing is. */\n      function far(tasks) {\n        const count = (s) => tasks.filter((t) => stateOf(t) === s).length;\n        const n = Object.fromEntries(STATES.map(([s]) => [s, count(s)]));\n        const bar = el('div', 'bar');\n        bar.setAttribute('aria-hidden', 'true');\n        const legend = el('ul', 'legend');\n        for (const [s, name] of STATES) {\n          if (!n[s]) continue;\n          const i = el('i', s);\n          i.style.flex = n[s] + ' 1 0';\n          bar.append(i);\n          legend.append(el('li', '', el('i', s), name, el('b', '', String(n[s]))));\n        }\n        const line = el(\n          'div',\n          'far',\n          el('strong', '', Math.round((n.done / tasks.length) * 100) + '%'),\n          el('span', '', n.done + ' of ' + many(tasks.length, 'task is done', 'tasks are done')),\n        );\n        const box = el('section', '', line, bar, legend);\n        box.setAttribute('aria-label', 'Progress');\n        return box;\n      }\n\n      /* What comes in the next two weeks. */\n      function ahead(tasks) {\n        const on = new Map();\n        for (const t of tasks)\n          if (!t.done && t.due) on.set(t.due.slice(0, 10), [...(on.get(t.due.slice(0, 10)) || []), t]);\n        const days = Array.from({ length: DAYS }, (_, i) => plus(i));\n        const most = Math.max(2, ...days.map((d) => (on.get(iso(d)) || []).length));\n        const list = el('ul', 'days');\n        days.forEach((d, i) => {\n          const here = on.get(iso(d)) || [];\n          const full = d.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' });\n          const bar = el('div', 'bar-of');\n          if (here.length) {\n            const b = el('i');\n            b.style.height = (here.length / most) * 100 + 'px';\n            bar.append(el('em', '', String(here.length)), b);\n          }\n          const label = el('span', '', d.toLocaleDateString('en', { weekday: 'narrow' }), el('br'), String(d.getDate()));\n          bar.setAttribute('aria-hidden', 'true');\n          label.setAttribute('aria-hidden', 'true');\n          const li = el('li', i === 0 ? 'today' : '', bar, label);\n          const names = here.slice(0, 5).map((t) => t.name);\n          if (here.length > 5) names.push('and ' + (here.length - 5) + ' more');\n          li.append(el('span', 'hidden', full + ': ' + (names.join(', ') || 'nothing due')));\n          if (here.length) {\n            li.tabIndex = 0;\n            const tip = el('div', 'tip', el('b', '', full));\n            tip.setAttribute('aria-hidden', 'true');\n            for (const name of names) tip.append(el('br'), name);\n            li.append(tip);\n          }\n          list.append(li);\n        });\n        const total = days.reduce((n, d) => n + (on.get(iso(d)) || []).length, 0);\n        return panel(\n          'The next two weeks',\n          list,\n          ...(total ? [] : [el('p', 'note', 'Nothing is due in the next two weeks.')]),\n        );\n      }\n\n      const rows = (tasks, when) => {\n        const list = el('ul', 'tasks');\n        for (const t of tasks) {\n          const [text, late] = when(t);\n          list.append(el('li', '', el('span', '', t.name), el('small', late ? 'late' : '', text)));\n        }\n        return list;\n      };\n\n      /* Late first, then what is important and due soon. */\n      function attention(tasks) {\n        const urgent = (t) => ['highest', 'high'].includes((t.priority || '').toLowerCase());\n        const open = tasks.filter((t) => !t.done && t.due).sort((a, b) => a.due.localeCompare(b.due));\n        const late = open.filter((t) => daysTo(t.due) < 0);\n        const soon = open.filter((t) => daysTo(t.due) >= 0 && daysTo(t.due) <= (urgent(t) ? DAYS : 1));\n        const all = [...late, ...soon];\n        const when = (t) => {\n          const n = daysTo(t.due);\n          if (n < 0) return [many(-n, 'day late', 'days late'), true];\n          if (n === 0) return ['Today', false];\n          if (n === 1) return ['Tomorrow', false];\n          return [(urgent(t) ? t.priority + ', ' : '') + said(t.due, { month: 'short', day: 'numeric' }), false];\n        };\n        const more = all.length - 6;\n        return panel(\n          'Needs attention',\n          all.length ? rows(all.slice(0, 6), when) : el('p', 'note', 'Nothing is late, and nothing important is close.'),\n          ...(more > 0 ? [el('p', 'note', 'And ' + more + ' more.')] : []),\n        );\n      }\n\n      function finished(tasks) {\n        const done = tasks\n          .filter((t) => t.done && t.completed)\n          .sort((a, b) => b.completed.localeCompare(a.completed))\n          .slice(0, 5);\n        return panel(\n          'Just finished',\n          done.length\n            ? rows(done, (t) => [said(t.completed, { month: 'short', day: 'numeric' }), false])\n            : el('p', 'note', 'Finished tasks show up here.'),\n        );\n      }\n\n      async function load() {\n        try {\n          $('today').textContent = new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' });\n          const list = (await stdl.lists()).find((l) => l.id === LIST);\n          if (!list || list.see === 'nothing')\n            return $('main').replaceChildren(el('p', 'note', 'This dashboard has no list to show yet.'));\n          $('title').textContent = list.name;\n          const tasks = [];\n          for (let from = 0, total = 1; from < total && from < 10000; from += 500) {\n            const r = await stdl.tasks.query({ list: LIST, limit: 500, offset: from });\n            total = r.total;\n            tasks.push(...r.tasks.filter((t) => !/^cancell?ed$/i.test(t.status || '')));\n          }\n          if (!tasks.length)\n            return $('main').replaceChildren(\n              el('p', 'note', 'No tasks yet. Add some to “' + list.name + '” and the numbers appear here.'),\n            );\n          $('main').replaceChildren(far(tasks), el('div', 'grid', ahead(tasks), attention(tasks)), el('div', 'grid', finished(tasks)));\n        } catch (e) {\n          $('main').replaceChildren(el('p', 'note', 'The dashboard can’t be shown right now: ' + e.message));\n        }\n      }\n      stdl.tasks.on('change', load);\n      /* another day has begun */\n      let day = iso(new Date());\n      setInterval(() => {\n        if (iso(new Date()) !== day) {\n          day = iso(new Date());\n          load();\n        }\n      }, 60000);\n      load();\n    </script>\n  </body>\n</html>\n",
+        "lists": [
+          {
+            "id": "project",
+            "list": "list",
+            "see": "everything",
+            "add": false,
+            "change": "nothing",
+            "fields": {
+              "status": "status",
+              "priority": "priority",
+              "due": "due",
+              "done": "done",
+              "completed": "completed"
+            }
+          }
+        ]
+      }
+    ],
+    "children": [
+      {
+        "key": "list",
+        "type": "todo_list",
+        "name": "Website relaunch",
+        "icon": "stdl:12",
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Agree on the goals",
+                "status": "Done",
+                "due": "-14d"
+              },
+              {
+                "title": "Collect examples we like",
+                "status": "Done",
+                "due": "-12d"
+              },
+              {
+                "title": "Agree on the site map",
+                "status": "Done",
+                "due": "-9d"
+              },
+              {
+                "title": "Pick the fonts and colors",
+                "status": "Done",
+                "due": "-5d"
+              },
+              {
+                "title": "Design the home page",
+                "status": "Done",
+                "due": "-3d"
+              },
+              {
+                "title": "Write the home page",
+                "status": "In progress",
+                "priority": "High",
+                "due": "-2d"
+              },
+              {
+                "title": "Get the photos approved",
+                "status": "Waiting",
+                "due": "-1d"
+              },
+              {
+                "title": "Build the page templates",
+                "status": "In progress",
+                "due": "+1d"
+              },
+              {
+                "title": "Set up the contact form",
+                "due": "+3d"
+              },
+              {
+                "title": "Write the product pages",
+                "status": "In progress",
+                "due": "+3d"
+              },
+              {
+                "title": "Translate the texts",
+                "status": "On hold",
+                "due": "+5d"
+              },
+              {
+                "title": "Test on phones",
+                "due": "+6d"
+              },
+              {
+                "title": "Test with five customers",
+                "priority": "High",
+                "due": "+7d"
+              },
+              {
+                "title": "Check every link",
+                "due": "+10d"
+              },
+              {
+                "title": "Redirect the old addresses",
+                "due": "+10d"
+              },
+              {
+                "title": "Move the domain",
+                "priority": "Highest",
+                "due": "+12d"
+              },
+              {
+                "title": "Announce the new website",
+                "due": "+13d"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

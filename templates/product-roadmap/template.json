@@ -1,0 +1,110 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "product-roadmap",
+  "name": "Product roadmap",
+  "description": "A roadmap page with your plans in four stages: ideas, planned, in progress and done. It comes with a list, and the page follows it. Give a task a due date and it moves to Planned, set its status to In progress or check it off, and it moves on.\n\nThe page has a button to suggest an idea, which adds a task to the list. The sample tasks show how it works: change or delete them. Dates count from the day you use the template.",
+  "category": "projects",
+  "tags": [
+    "roadmap",
+    "mini-app",
+    "product",
+    "ideas",
+    "feedback",
+    "planning"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.1",
+  "preview": "preview.png",
+  "root": {
+    "type": "mini_app",
+    "name": "Roadmap",
+    "icon": "stdl:1179",
+    "parts": [
+      {
+        "kind": "page",
+        "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Roadmap</title>\n    <script type=\"application/json\" id=\"stdl\">\n      {\n        \"lists\": [\n          {\n            \"id\": \"roadmap\",\n            \"name\": \"Roadmap ideas\",\n            \"about\": \"Each task is one thing on the roadmap\",\n            \"see\": \"everything\",\n            \"add\": true,\n            \"fields\": [\"notes\", \"status\", \"due\", \"done\", \"completed\", \"created\"],\n            \"sample\": [\n              { \"name\": \"Dark mode\", \"notes\": \"Easier on the eyes in the evening.\", \"status\": \"In progress\", \"due\": \"+20d\" },\n              { \"name\": \"Import from a spreadsheet\", \"notes\": \"Bring in what you already have, with a preview first.\", \"due\": \"+60d\" },\n              { \"name\": \"Share a list by a link\", \"notes\": \"People without an account can look, too.\" },\n              { \"name\": \"Faster search\", \"done\": true, \"completed\": \"-9d\" }\n            ]\n          }\n        ]\n      }\n    </script>\n    <style>\n      :root {\n        color-scheme: light;\n        --page: #fbfaf7;\n        --card: #ffffff;\n        --ink: #1c2230;\n        --soft: #5f6676;\n        --edge: #e3dfd5;\n        --line: #c2410c;\n        --on-line: #ffffff;\n        --shade: rgb(28 34 48 / 0.06);\n      }\n      :root[data-theme='dark'] {\n        color-scheme: dark;\n        --page: #16181d;\n        --card: #1f2229;\n        --ink: #edeff3;\n        --soft: #a4abba;\n        --edge: #333843;\n        --line: #fb923c;\n        --on-line: #231303;\n        --shade: rgb(0 0 0 / 0.35);\n      }\n      * {\n        box-sizing: border-box;\n      }\n      body {\n        margin: 0;\n        padding: clamp(20px, 4vw, 48px);\n        background: var(--page);\n        color: var(--ink);\n        font:\n          15px/1.5 system-ui,\n          sans-serif;\n      }\n      header {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 12px 24px;\n        align-items: center;\n        margin-bottom: 36px;\n      }\n      header > div {\n        flex: 1 1 260px;\n      }\n      h1 {\n        margin: 0;\n        font-size: clamp(26px, 4vw, 36px);\n        line-height: 1.15;\n        letter-spacing: -0.02em;\n      }\n      header p {\n        margin: 4px 0 0;\n        color: var(--soft);\n      }\n      button {\n        font: inherit;\n        color: inherit;\n        cursor: pointer;\n      }\n      .main {\n        border: 0;\n        border-radius: 999px;\n        padding: 11px 20px;\n        background: var(--line);\n        color: var(--on-line);\n        font-weight: 600;\n      }\n      .main:hover {\n        filter: brightness(1.08);\n      }\n      .main:disabled {\n        opacity: 0.55;\n        cursor: default;\n      }\n      :focus-visible {\n        outline: 3px solid var(--line);\n        outline-offset: 2px;\n      }\n\n      /* the road: one line through four stops */\n      .road {\n        display: grid;\n        grid-template-columns: repeat(4, minmax(0, 1fr));\n      }\n      .stop {\n        position: relative;\n        padding: 30px 20px 0 0;\n      }\n      .stop::before {\n        content: '';\n        position: absolute;\n        top: 9px;\n        left: 0;\n        right: 0;\n        height: 4px;\n        background: var(--line);\n      }\n      .stop:first-child::before {\n        left: 9px;\n      }\n      .stop:last-child::before {\n        right: auto;\n        width: 0;\n      }\n      .mark {\n        position: absolute;\n        top: 0;\n        left: 0;\n        width: 22px;\n        height: 22px;\n        border: 4px solid var(--line);\n        border-radius: 50%;\n        background: var(--page);\n      }\n      .stop.now .mark {\n        background: var(--line);\n        box-shadow: 0 0 0 5px color-mix(in srgb, var(--line) 22%, transparent);\n      }\n      .stop.end .mark svg {\n        display: block;\n        width: 14px;\n        height: 14px;\n        stroke: var(--on-line);\n      }\n      .stop.end .mark {\n        background: var(--line);\n      }\n      h2 {\n        display: flex;\n        gap: 8px;\n        align-items: baseline;\n        margin: 4px 0 14px;\n        font-size: 17px;\n      }\n      h2 span {\n        color: var(--soft);\n        font-weight: 400;\n        font-size: 14px;\n      }\n      ul {\n        list-style: none;\n        margin: 0;\n        padding: 0;\n        display: grid;\n        gap: 10px;\n      }\n      li {\n        padding: 13px 15px;\n        border: 1px solid var(--edge);\n        border-radius: 10px;\n        background: var(--card);\n        overflow-wrap: anywhere;\n      }\n      li.new {\n        border-color: var(--line);\n        box-shadow: 0 0 0 1px var(--line);\n      }\n      h3 {\n        margin: 0;\n        font-size: 15px;\n        line-height: 1.35;\n      }\n      li p {\n        margin: 4px 0 0;\n        color: var(--soft);\n        font-size: 14px;\n        white-space: pre-line;\n      }\n      li p.short {\n        display: -webkit-box;\n        -webkit-box-orient: vertical;\n        -webkit-line-clamp: 3;\n        overflow: hidden;\n        white-space: normal;\n      }\n      li .more {\n        margin-top: 2px;\n        padding: 2px 0;\n        border: 0;\n        background: none;\n        color: var(--soft);\n        font-size: 13px;\n        text-decoration: underline;\n      }\n      .when {\n        display: block;\n        margin-top: 9px;\n        font-size: 13px;\n        font-weight: 600;\n        color: var(--line);\n      }\n      .none {\n        padding: 2px 0;\n        border: 0;\n        background: none;\n        color: var(--soft);\n      }\n\n      dialog {\n        width: min(460px, calc(100vw - 32px));\n        padding: 24px;\n        border: 1px solid var(--edge);\n        border-radius: 16px;\n        background: var(--card);\n        color: var(--ink);\n        box-shadow: 0 24px 60px var(--shade);\n      }\n      dialog::backdrop {\n        background: rgb(20 22 28 / 0.45);\n      }\n      dialog h2 {\n        margin: 0 0 16px;\n        font-size: 20px;\n      }\n      label {\n        display: block;\n        margin-bottom: 14px;\n        font-weight: 600;\n        font-size: 14px;\n      }\n      input,\n      textarea {\n        display: block;\n        width: 100%;\n        margin-top: 6px;\n        padding: 10px 12px;\n        border: 1px solid var(--soft);\n        border-radius: 8px;\n        background: var(--page);\n        color: inherit;\n        font: inherit;\n        font-size: 15px;\n      }\n      textarea {\n        min-height: 92px;\n        resize: vertical;\n      }\n      .row {\n        display: flex;\n        gap: 10px;\n        justify-content: flex-end;\n        margin-top: 4px;\n      }\n      .quiet {\n        padding: 11px 16px;\n        border: 0;\n        border-radius: 999px;\n        background: none;\n      }\n      .quiet:hover {\n        background: var(--shade);\n      }\n      .problem {\n        margin: 0 0 12px;\n        color: var(--line);\n      }\n      .problem:empty {\n        display: none;\n      }\n      #said {\n        position: fixed;\n        left: 50%;\n        bottom: 24px;\n        max-width: calc(100vw - 32px);\n        padding: 11px 18px;\n        border-radius: 12px;\n        background: var(--ink);\n        color: var(--page);\n        transform: translateX(-50%);\n      }\n      #said:empty {\n        display: none;\n      }\n\n      /* a phone: the road goes down */\n      @media (max-width: 860px) {\n        .road {\n          grid-template-columns: 1fr;\n        }\n        .stop,\n        .stop:last-child {\n          padding: 0 0 30px 40px;\n        }\n        .stop::before,\n        .stop:first-child::before {\n          top: 9px;\n          bottom: -9px;\n          left: 9px;\n          right: auto;\n          width: 4px;\n          height: auto;\n        }\n        .stop:last-child::before {\n          display: none;\n        }\n        h2 {\n          margin-top: 0;\n        }\n      }\n      @media (forced-colors: active) {\n        .stop::before,\n        .mark {\n          forced-color-adjust: none;\n          background: CanvasText;\n          border-color: CanvasText;\n        }\n        .main {\n          border: 1px solid ButtonText;\n        }\n      }\n    </style>\n  </head>\n  <body>\n    <header>\n      <div>\n        <h1>What we’re working on</h1>\n        <p id=\"sub\">Loading…</p>\n      </div>\n      <button class=\"main\" id=\"suggest\" hidden>Suggest an idea</button>\n    </header>\n    <main class=\"road\" id=\"road\"></main>\n\n    <dialog id=\"form\" aria-labelledby=\"form-title\">\n      <form method=\"dialog\">\n        <h2 id=\"form-title\">Suggest an idea</h2>\n        <label>\n          Your idea\n          <input id=\"name\" maxlength=\"200\" required autocomplete=\"off\" />\n        </label>\n        <label>\n          What would it help you with? (optional)\n          <textarea id=\"notes\" maxlength=\"2000\"></textarea>\n        </label>\n        <p class=\"problem\" id=\"problem\" role=\"alert\"></p>\n        <div class=\"row\">\n          <button class=\"quiet\" type=\"button\" id=\"cancel\">Cancel</button>\n          <button class=\"main\" id=\"send\">Send</button>\n        </div>\n      </form>\n    </dialog>\n    <div id=\"said\" role=\"status\"></div>\n\n    <script>\n      const LIST = 'roadmap';\n      const SHOWN = 8;\n      const $ = (id) => document.getElementById(id);\n      const el = (tag, cls, text) => {\n        const e = document.createElement(tag);\n        if (cls) e.className = cls;\n        if (text !== undefined) e.textContent = text;\n        return e;\n      };\n\n      const theme = () => (document.documentElement.dataset.theme = stdl.theme);\n      theme();\n      stdl.on('theme', theme);\n\n      const month = (d) => {\n        const at = new Date(d.slice(0, 10) + 'T12:00');\n        const year = at.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';\n        return at.toLocaleDateString('en', { month: 'long', year });\n      };\n      const day = (d) =>\n        new Date(d.slice(0, 10) + 'T12:00').toLocaleDateString('en', { month: 'short', day: 'numeric' });\n\n      /* Where a task stands: done, being worked on, planned as soon as it has a due date, else an idea. */\n      const place = (t) => {\n        const status = (t.status || '').toLowerCase();\n        if (t.done) return 'done';\n        if (status === 'canceled' || status === 'cancelled') return null;\n        if (status === 'in progress') return 'now';\n        return t.due ? 'planned' : 'ideas';\n      };\n      const STOPS = [\n        { id: 'ideas', name: 'Ideas', none: 'No ideas yet.', when: () => null },\n        { id: 'planned', name: 'Planned', none: 'Nothing planned yet.', when: (t) => 'Expected in ' + month(t.due) },\n        {\n          id: 'now',\n          name: 'In progress',\n          none: 'Nothing in the works right now.',\n          when: (t) => (t.due ? 'Expected in ' + month(t.due) : null),\n        },\n        { id: 'done', name: 'Done', none: 'Nothing finished yet.', when: (t) => (t.completed ? 'Done ' + day(t.completed) : null) },\n      ];\n      const byDate = (key, back) => (a, b) =>\n        (a[key] || '9999').localeCompare(b[key] || '9999') * (back ? -1 : 1);\n      const ORDER = { ideas: byDate('created', true), planned: byDate('due'), now: byDate('due'), done: byDate('completed', true) };\n\n      const open = new Set();\n      let fresh = null;\n\n      function card(t, stop) {\n        const li = el('li', t.id === fresh ? 'new' : '');\n        li.append(el('h3', '', t.name));\n        const notes = (t.notes || '').trim();\n        if (notes) {\n          const p = el('p', open.has(t.id) ? '' : 'short', notes);\n          li.append(p);\n          if (notes.length > 130) {\n            const more = el('button', 'more', open.has(t.id) ? 'Less' : 'More');\n            more.setAttribute('aria-label', more.textContent + ' about ' + t.name);\n            more.onclick = () => {\n              if (!open.delete(t.id)) open.add(t.id);\n              p.className = open.has(t.id) ? '' : 'short';\n              more.textContent = open.has(t.id) ? 'Less' : 'More';\n            };\n            li.append(more);\n          }\n        }\n        const when = stop.when(t);\n        if (when) li.append(el('span', 'when', when));\n        return li;\n      }\n\n      const all = new Set();\n      function show(tasks) {\n        const at = new Map(STOPS.map((s) => [s.id, []]));\n        for (const t of tasks) at.get(place(t))?.push(t);\n        $('road').replaceChildren(\n          ...STOPS.map((stop) => {\n            const here = at.get(stop.id).sort(ORDER[stop.id]);\n            const box = el('section', 'stop' + (stop.id === 'now' ? ' now' : stop.id === 'done' ? ' end' : ''));\n            const mark = el('span', 'mark');\n            if (stop.id === 'done')\n              mark.innerHTML =\n                '<svg viewBox=\"0 0 14 14\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7.5 6 10l5-6\"/></svg>';\n            const title = el('h2', '', stop.name);\n            title.append(el('span', '', String(here.length)));\n            const list = el('ul');\n            const few = all.has(stop.id) ? here : here.slice(0, SHOWN);\n            list.append(...few.map((t) => card(t, stop)));\n            if (!here.length) list.append(el('li', 'none', stop.none));\n            box.append(mark, title, list);\n            if (few.length < here.length) {\n              const more = el('button', 'quiet', 'Show ' + (here.length - few.length) + ' more');\n              more.onclick = () => {\n                all.add(stop.id);\n                show(tasks);\n              };\n              box.append(more);\n            }\n            return box;\n          }),\n        );\n        const [now, planned] = [at.get('now').length, at.get('planned').length];\n        $('sub').textContent =\n          now || planned ? now + ' in progress, ' + planned + ' planned' : 'Ideas become plans as soon as they have a date.';\n      }\n\n      async function load() {\n        try {\n          const list = (await stdl.lists()).find((l) => l.id === LIST);\n          $('suggest').hidden = !list?.add;\n          if (!list || list.see === 'nothing') {\n            $('sub').textContent = 'This page has no list to show yet.';\n            return;\n          }\n          const tasks = [];\n          for (let from = 0, total = 1; from < total && from < 5000; from += 500) {\n            const r = await stdl.tasks.query({ list: LIST, limit: 500, offset: from });\n            total = r.total;\n            tasks.push(...r.tasks);\n          }\n          show(tasks);\n        } catch (e) {\n          $('sub').textContent = 'The roadmap can’t be shown right now: ' + e.message;\n        }\n      }\n      stdl.tasks.on('change', load);\n      load();\n\n      /* a new idea */\n      $('suggest').onclick = () => {\n        $('problem').textContent = '';\n        $('form').showModal();\n      };\n      $('cancel').onclick = () => $('form').close();\n      $('form').querySelector('form').onsubmit = async (e) => {\n        e.preventDefault();\n        const name = $('name').value.trim();\n        if (!name) return $('name').focus();\n        $('send').disabled = true;\n        try {\n          const t = await stdl.tasks.add(LIST, { name, notes: $('notes').value.trim() });\n          fresh = t.id;\n          $('name').value = $('notes').value = '';\n          $('form').close();\n          await load();\n          $('said').textContent = 'Thank you! Your idea is on the roadmap.';\n          setTimeout(() => ($('said').textContent = ''), 5000);\n        } catch (err) {\n          $('problem').textContent =\n            err.code === 'rate_limited' ? 'That was a lot at once. Please try again in a minute.' : 'It wasn’t sent: ' + err.message;\n        } finally {\n          $('send').disabled = false;\n        }\n      };\n    </script>\n  </body>\n</html>\n",
+        "lists": [
+          {
+            "id": "roadmap",
+            "list": "list",
+            "see": "everything",
+            "add": true,
+            "change": "nothing",
+            "fields": {
+              "notes": "notes",
+              "status": "status",
+              "due": "due",
+              "done": "done",
+              "completed": "completed",
+              "created": "created"
+            }
+          }
+        ]
+      }
+    ],
+    "children": [
+      {
+        "key": "list",
+        "type": "todo_list",
+        "name": "Roadmap ideas",
+        "icon": "stdl:1006",
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Dark mode",
+                "status": "In progress",
+                "due": "+20d",
+                "notes": "Easier on the eyes in the evening. Follows your computer’s setting."
+              },
+              {
+                "title": "Faster search",
+                "status": "In progress",
+                "due": "+35d",
+                "notes": "Results while you type, also in long lists."
+              },
+              {
+                "title": "Import from a spreadsheet",
+                "due": "+60d",
+                "notes": "Bring in what you already have, with a preview first."
+              },
+              {
+                "title": "Weekly summary by email",
+                "due": "+75d"
+              },
+              {
+                "title": "Work together in teams",
+                "due": "+120d",
+                "notes": "Invite people, share your work and see who does what."
+              },
+              {
+                "title": "Keyboard shortcuts for everything",
+                "notes": "For people who don’t like to reach for the mouse."
+              },
+              {
+                "title": "Calendar view"
+              },
+              {
+                "title": "Print a page",
+                "notes": "With a clean layout, without menus."
+              },
+              {
+                "title": "New start page",
+                "status": "Done"
+              },
+              {
+                "title": "Sign in with a passkey",
+                "status": "Done",
+                "notes": "No password to remember."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

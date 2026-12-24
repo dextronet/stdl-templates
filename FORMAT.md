@@ -1,6 +1,6 @@
 # The template format, v1
 
-A template is one JSON file, `template.json`. It holds one tree item (a To-Do List, a List, a memo, a Document or a spreadsheet) with everything in it: its tasks, its text, its sub-items to any depth, and the automations that work on them. The app makes all of it again, in the user's database, when they use the template.
+A template is one JSON file, `template.json`. It holds one tree item (a To-Do List, a List, a memo, a Document, a spreadsheet or a Mini App) with everything in it: its tasks, its text, its sub-items to any depth, and the automations that work on them. The app makes all of it again, in the user's database, when they use the template.
 
 The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](schema/stdl-template.schema.json). This page explains them for people who write or edit templates. The easiest way to make a template is in the app (see [CONTRIBUTING.md](CONTRIBUTING.md)). You can also write the file by hand, or fix one, with this page.
 
@@ -16,6 +16,7 @@ The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](sch
 - [Keys and references](#keys-and-references)
 - [Documents](#documents)
 - [Spreadsheets](#spreadsheets)
+- [Mini Apps](#mini-apps)
 - [Automations](#automations)
 - [Limits](#limits)
 - [What v1 does not keep](#what-v1-does-not-keep)
@@ -91,7 +92,7 @@ No other fields are allowed, at the top or anywhere else.
 
 | Field | Required | What it is |
 | --- | --- | --- |
-| `type` | yes | `todo_list`, `list`, `memo`, `document` or `spreadsheet` (below). |
+| `type` | yes | `todo_list`, `list`, `memo`, `document`, `spreadsheet` or `mini_app` (below). |
 | `name` | yes | One line, 1 to 255 characters. |
 | `key` | no | A name for the item inside the template, for [references](#keys-and-references). |
 | `icon` | no | One of the app's tree icons, `stdl:<number>` (`stdl:0` is the folder). Without one, the item gets the folder icon. |
@@ -109,12 +110,13 @@ The item types:
 | `memo` | A memo. | `memo` |
 | `document` | A Document. | `document` |
 | `spreadsheet` | A spreadsheet. | `spreadsheet` |
+| `mini_app` | A [Mini App](#mini-apps): a page that works with the template's lists. | `page` |
 
 To find an icon's number, give an item the icon in the app, export it as a template, and look at its `icon`. A few: `stdl:0` folder, `stdl:6` folder with a briefcase, `stdl:12` folder with a globe, `stdl:50` notepad, `stdl:266` map, `stdl:1005` spreadsheet, `stdl:1006` checklist, `stdl:1016` this week, `stdl:1194` Gantt chart, `stdl:1199` budget, `stdl:1274` suitcase.
 
 ## Parts
 
-An item's `parts` are what it holds. The first part is its **main part**, of the kind its type gives (the table above). More parts after it are memos, Documents or spreadsheets shown beside the main part, such as a memo beside a To-Do List's tasks. An item has at most one task list, its main part.
+An item's `parts` are what it holds. The first part is its **main part**, of the kind its type gives (the table above). More parts after it are memos, Documents or spreadsheets shown beside the main part, such as a memo beside a To-Do List's tasks. An item has at most one task list, its main part. A Mini App has one part, its page.
 
 A folder (a List with children and no tasks) needs no `parts`, and an empty memo needs none either.
 
@@ -124,6 +126,7 @@ A folder (a List with children and no tasks) needs no `parts`, and an empty memo
 | `memo` | `markdown`: the memo's text in Markdown. |
 | `document` | Either `markdown` (the Document as Markdown) or `blocks` (the Document's blocks): one of the two. See [Documents](#documents). |
 | `spreadsheet` | `workbook`: the spreadsheet. See [Spreadsheets](#spreadsheets). |
+| `page` | `html`: the page, and `lists`: what it may do with the template's lists. See [Mini Apps](#mini-apps). |
 
 ## Tasks
 
@@ -139,11 +142,12 @@ A folder (a List with children and no tasks) needs no `parts`, and an empty memo
 | `due` | no | The due date, relative. |
 | `hide_until` | no | Hidden until this day, relative, without a time: `+7d`. |
 | `estimate_minutes` | no | The time estimate in minutes, 0 to 1,000,000. |
+| `percent` | no | % Done, 0 to 100. The status Done sets 100 by itself. Needs app version `12.0.1`. |
 | `fields` | no | Other fields by name: `{ "Type": "Call" }`. Up to 50. |
 | `subtask_order` | no | `"manual"`: the subtasks stay in the order given; `"sorted"`: by the list's sort. |
 | `subtasks` | no | Its subtasks, which are tasks too. |
 
-A task without `priority` or `status` gets the database's defaults. A template keeps no done state and no assignees (see [What v1 does not keep](#what-v1-does-not-keep)).
+A task without `priority` or `status` gets the database's defaults. Saving an item as a template keeps no done state and no assignees (see [What v1 does not keep](#what-v1-does-not-keep)).
 
 ## Priorities, statuses and fields: matched by name
 
@@ -216,7 +220,7 @@ Placeholders are filled in:
 - memos, and Documents (their Markdown, or the text of their blocks, the text cells of their calculation tables, and the labels of their live task lists and mentions);
 - automations' names, the titles and notes of the tasks they create, and the text of their comments and notices.
 
-They are not filled in anywhere else: not in the template's own name and description, the questions, spreadsheets, or formulas.
+They are not filled in anywhere else: not in the template's own name and description, the questions, spreadsheets, formulas, or a Mini App's page.
 
 `{{ client }}`, with spaces, works too. In Markdown (notes, memos, Documents), an answer is put in as plain text: its Markdown characters show as written, and line breaks become spaces. An unanswered question without a default leaves the placeholder empty. An answer that itself holds `{{...}}` is not filled again. If an item's name ends up empty, it gets the template's name.
 
@@ -263,6 +267,7 @@ When the template is used, every key becomes the id of the new item or task, so 
 | A Document's live task list (`nodeId`) | A To-Do List or a List (or `@list:<key>`) |
 | A Document's mention of an item (`node`) | Any item (or `@list:<key>`) |
 | A Document's mention of a task (`item`) | A task |
+| A Mini App's lists (`list`) | To-Do Lists and Lists of the template (never `@list:<key>`) |
 
 An automation that names a key no item or task has is refused. A Document's reference to a key that nothing has is left out (a mention becomes its label as plain text). The catalog's check refuses both.
 
@@ -330,6 +335,53 @@ A spreadsheet part's `workbook` is the app's spreadsheet JSON. The app checks th
 
 Spreadsheets can hold much more (merged cells, conditional formats, data validation, charts, names). Make those in the app and export. Pictures are left out in v1.
 
+## Mini Apps
+
+A Mini App is a small page of its own inside the app: a roadmap, a dashboard, a tracker. In a template it comes with the lists it works with, so it shows something as soon as it is made. Mini Apps need app version `12.0.1` or later, and Swift To-Do List Pro or Team.
+
+```json
+{
+  "type": "mini_app",
+  "name": "Roadmap",
+  "parts": [
+    {
+      "kind": "page",
+      "html": "<!doctype html>...",
+      "lists": [
+        {
+          "id": "roadmap",
+          "list": "ideas",
+          "see": "everything",
+          "add": true,
+          "change": "nothing",
+          "fields": { "status": "status", "due": "due", "votes": "Votes" }
+        }
+      ]
+    }
+  ],
+  "children": [{ "key": "ideas", "type": "todo_list", "name": "Roadmap ideas" }]
+}
+```
+
+`html` is the whole page in one file, at most 3,000,000 characters. The page runs sealed off: it reaches nothing outside the app, so its pictures, styles and scripts are in the file, and it sees only the lists below. Its `{{...}}` are its own: placeholders are not filled in here.
+
+`lists` says what the page may do, up to 20 lists. The person can change all of it later (Lists and Rules in the app).
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `id` | yes | The page's own word for the list, as its settings have it. |
+| `list` | yes | The `key` of a To-Do List or List of the template. A page never works with a list of the person's own until they choose it, so `@list:<key>` is refused. |
+| `see` | yes | `everything`, `own` (only the tasks the person using it added) or `nothing`. |
+| `add` | yes | Whether it may add tasks. |
+| `change` | yes | `everything`, `own` or `nothing`. |
+| `fields` | yes | The page's word for a field and the field: a built-in one (`notes`, `done`, `due`, `start`, `priority`, `status`, `type`, `tags`, `percent`, `created`, `completed`) or a custom field by its name. A custom field the database doesn't have is left out. The task's name needs no entry. |
+
+Give a page only what it needs: a dashboard sees its list and changes nothing.
+
+The easiest way to make one is with an AI app connected to Swift To-Do List: ask it for a page, turn the page into a Mini App, try it, then save the item as a template. When an item is saved as a template, only lists inside the item come along, so put the Mini App and its lists under one item. A Mini App made of several files can't be saved as a template.
+
+A template made by an AI app through its connection gets the page, but not its rules: the person allows the lists themselves.
+
 ## Automations
 
 An automation does something when something happens: "when the kick-off task is completed, create a follow-up task". A template's automations are **always added switched off**. The user reads them and turns them on in Manage › Automations. Only a database's owner and admins get them, in an edition of the app that has automations. For anyone else, the rest of the template is made, and the app says that the automations were left out.
@@ -388,6 +440,8 @@ An automation's `due` and `start` are always relative, like every date in a temp
 | Automations | 50, each with up to 10 steps |
 | A memo's or a Document's Markdown | 1,000,000 characters |
 | A Document's blocks | 20,000 |
+| A Mini App's page | 3,000,000 characters |
+| Lists of a Mini App | 20 |
 
 A file past a limit is refused as too large, before anything is made.
 
@@ -420,11 +474,11 @@ Besides its own `version`, a template has two version fields:
 - `schema` is the version of the format: `1`, the format on this page. It goes up only if the format changes so much that older apps can't read it at all.
 - `minAppVersion` is the oldest version of Swift To-Do List that makes the template whole. New kinds of items, questions, automations and fields come with new app versions, within format `1`. An app older than `minAppVersion` says the template needs a newer version of the app, instead of calling it broken.
 
-You don't have to work `minAppVersion` out. When you save or export a template, the app writes the oldest version that has everything the template uses, not its own version, so a template that uses nothing new still works in older apps. The catalog's check does the same with [`schema/feature-versions.json`](schema/feature-versions.json), the list of the app version that first reads each thing a template may hold. It refuses a template whose `minAppVersion` is too low, naming what needs a later version and the version to set, and warns when `minAppVersion` is higher than needed. Today, everything on this page needs `12.0.0`.
+You don't have to work `minAppVersion` out. When you save or export a template, the app writes the oldest version that has everything the template uses, not its own version, so a template that uses nothing new still works in older apps. The catalog's check does the same with [`schema/feature-versions.json`](schema/feature-versions.json), the list of the app version that first reads each thing a template may hold. It refuses a template whose `minAppVersion` is too low, naming what needs a later version and the version to set, and warns when `minAppVersion` is higher than needed. Today, [Mini Apps](#mini-apps) and a task's `percent` need `12.0.1`; everything else on this page needs `12.0.0`.
 
 ## Text is data
 
-Nothing in a template is read as HTML or run as code. Names and titles are plain text, Markdown is read by the app's Markdown reader, and a Document's blocks and a workbook are checked by the app before anything is made. The app refuses a file with one of three reasons: it needs a newer version of the app, it is too large, or it is not a valid template (with the place and the problem, such as `root.children[0].parts[0].tasks[1].due: dates in a template are relative to the day it is used`).
+Nothing in a template is read as HTML or run as code, except a [Mini App](#mini-apps)'s page, which runs sealed off from the app, the person's other data and the internet. Names and titles are plain text, Markdown is read by the app's Markdown reader, and a Document's blocks and a workbook are checked by the app before anything is made. The app refuses a file with one of three reasons: it needs a newer version of the app, it is too large, or it is not a valid template (with the place and the problem, such as `root.children[0].parts[0].tasks[1].due: dates in a template are relative to the day it is used`).
 
 ## Pro and Team
 
@@ -432,11 +486,12 @@ Some things a template can hold work only in Swift To-Do List Pro and Team:
 
 - **formulas**: a Document's calculation tables, formulas and live cell values;
 - **live data**: live data functions in any formula, in a Document, a spreadsheet or an automation (`QUOTE`, `FX`, `HOLIDAY`, `WEATHER`);
-- **automations**.
+- **automations**;
+- **Mini Apps**.
 
 A template that holds any of them is marked **Pro and Team** in the app. In the free edition, the app asks the user to upgrade when they use it; keeping it among their own templates is fine. Spreadsheets with ordinary formulas, tasks, memos and Documents of text are for every edition.
 
-The catalog's check writes this into `catalog.json` for each template: `needs`, the list of what it holds (`["formulas", "live-data", "automations"]`), and `edition`, `"pro"` when it needs any of them, else `"free"`. The app checks the template file itself too.
+The catalog's check writes this into `catalog.json` for each template: `needs`, the list of what it holds (`["formulas", "live-data", "automations", "mini-apps"]`), and `edition`, `"pro"` when it needs any of them, else `"free"`. The app checks the template file itself too.
 
 ## The catalog's own rules
 
@@ -449,6 +504,7 @@ The catalog's check writes this into `catalog.json` for each template: `needs`, 
 - `minAppVersion` is at least the app version of everything the template uses ([Versions](#versions));
 - automations use relative dates only;
 - no pictures in Documents or spreadsheets;
+- a Mini App's page loads nothing from the internet, and every list and field its settings name is in its `lists`;
 - the preview is a PNG of 1200 × 750 pixels, at most 300 KB.
 
 It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers. `npm run catalog` writes each template's [Pro and Team](#pro-and-team) marks into `catalog.json`.

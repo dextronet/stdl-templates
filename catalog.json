@@ -1,7 +1,7 @@
 {
   "format": "stdl-template-catalog",
   "schema": 1,
-  "generated": "2026-12-22T08:15:24Z",
+  "generated": "2026-12-24T00:43:15Z",
   "categories": [
     {
       "id": "projects",
@@ -117,6 +117,37 @@
       "preview": "templates/client-project/preview.png"
     },
     {
+      "id": "goal-tracker",
+      "name": "Goal tracker",
+      "description": "A page for your goals: a ring for each one shows how far you are, and a line below says whether you are on track for your date. Drag the slider as you get closer, and press Reached it when you are there. New goals are added right on the page.\n\nThe goals are tasks in a list that comes with it, so you can add notes and reminders to them too. The three sample goals are there to try it: change or delete them. Dates count from the day you use the template.",
+      "category": "personal",
+      "tags": [
+        "goals",
+        "mini-app",
+        "habits",
+        "progress",
+        "tracker",
+        "resolutions"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.1",
+      "type": "mini_app",
+      "items": 2,
+      "tasks": 4,
+      "hasAutomations": false,
+      "hasQuestions": false,
+      "needs": [
+        "mini-apps"
+      ],
+      "edition": "pro",
+      "file": "templates/goal-tracker/template.json",
+      "size": 19919,
+      "sha256": "0abe9c657f068599de9307364166359ac1c094c1f3126be62900341e03aa0d27",
+      "preview": "templates/goal-tracker/preview.png"
+    },
+    {
       "id": "hours-and-invoices",
       "name": "Hours and invoices",
       "description": "For freelancers: the hours tracked on a client’s list this month, times your hourly rate, and what to invoice. It asks for the client’s list; the rate (80) and the currency (US dollars) are examples to change in the table, and a row for each other client is easy to add.\n\nIt includes one automation, added switched off, that reminds you on the 1st to send the invoices. Turn it on in Manage › Automations if you want it.",
@@ -178,6 +209,68 @@
       "size": 4336,
       "sha256": "f7a7a023c7807de9d4e6c36e70ccbc33aef8a1eb6fd9fcde3f510f4938319c64",
       "preview": "templates/portfolio-tracker/preview.png"
+    },
+    {
+      "id": "product-roadmap",
+      "name": "Product roadmap",
+      "description": "A roadmap page with your plans in four stages: ideas, planned, in progress and done. It comes with a list, and the page follows it. Give a task a due date and it moves to Planned, set its status to In progress or check it off, and it moves on.\n\nThe page has a button to suggest an idea, which adds a task to the list. The sample tasks show how it works: change or delete them. Dates count from the day you use the template.",
+      "category": "projects",
+      "tags": [
+        "roadmap",
+        "mini-app",
+        "product",
+        "ideas",
+        "feedback",
+        "planning"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.1",
+      "type": "mini_app",
+      "items": 2,
+      "tasks": 10,
+      "hasAutomations": false,
+      "hasQuestions": false,
+      "needs": [
+        "mini-apps"
+      ],
+      "edition": "pro",
+      "file": "templates/product-roadmap/template.json",
+      "size": 19590,
+      "sha256": "1801ca7311368c0cf51b9850ae6b3068429005d04d402ac9cbe02fdd5f7b23ef",
+      "preview": "templates/product-roadmap/preview.png"
+    },
+    {
+      "id": "project-dashboard",
+      "name": "Project dashboard",
+      "description": "A page that shows how a project is going: how much is done, what comes in the next two weeks, what is late and what was just finished. It only shows your tasks and changes nothing. It comes with a project list and sample tasks, and it follows them as you work.\n\nTo see it with another list of yours, open the Mini App and choose Lists and Rules in the ribbon. Dates count from the day you use the template.",
+      "category": "projects",
+      "tags": [
+        "dashboard",
+        "mini-app",
+        "progress",
+        "deadlines",
+        "overview",
+        "status"
+      ],
+      "author": "Dextronet",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "minAppVersion": "12.0.1",
+      "type": "mini_app",
+      "items": 2,
+      "tasks": 17,
+      "hasAutomations": false,
+      "hasQuestions": false,
+      "needs": [
+        "mini-apps"
+      ],
+      "edition": "pro",
+      "file": "templates/project-dashboard/template.json",
+      "size": 19927,
+      "sha256": "c500433c2e8d2ba3b0c84c6cf50add6d5d3961b803deb0f0186b8529d0caa08a",
+      "preview": "templates/project-dashboard/preview.png"
     },
     {
       "id": "project-numbers",

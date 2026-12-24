@@ -17,7 +17,11 @@
  *
  * catalog.json says what of Swift To-Do List Pro and Team each template needs (`needs`: "formulas" for a Document's
  * calculation tables, formulas and live cell values, "live-data" for live data functions such as QUOTE and FX in any
- * formula, "automations"), and `edition`: "pro" when it needs any, else "free". The app checks the file itself too.
+ * formula, "automations", "mini-apps"), and `edition`: "pro" when it needs any, else "free". The app checks the file
+ * itself too.
+ *
+ * A Mini App's page (HTML) is checked only for how it fits its template: the lists its settings name are given to it, it
+ * loads nothing from the internet (it could not), and it is one file. People read the page itself: see CONTRIBUTING.md.
  *
  * MIT License, Copyright (c) 2026 Dextronet: see scripts/LICENSE.
  */
@@ -52,15 +56,16 @@ const VERSION_RE = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
 const FEATURE_PLACES = ['template', 'question', 'node', 'part', 'task', 'automation', 'when', 'step', 'block'];
 const MAX_DAYS = 3660;
 
-const NODE_TYPES = ['todo_list', 'list', 'memo', 'document', 'spreadsheet'];
+const NODE_TYPES = ['todo_list', 'list', 'memo', 'document', 'spreadsheet', 'mini_app'];
 const MAIN_PART = {
   todo_list: 'tasks',
   list: 'tasks',
   memo: 'memo',
   document: 'document',
   spreadsheet: 'spreadsheet',
+  mini_app: 'page',
 };
-const PART_KINDS = ['tasks', 'memo', 'document', 'spreadsheet'];
+const PART_KINDS = ['tasks', 'memo', 'document', 'spreadsheet', 'page'];
 /** The kinds of question: typed text (the default) and one of the person's lists. */
 const QUESTION_KINDS = ['text', 'list'];
 const WHEN_KINDS = ['task', 'count', 'value', 'date', 'schedule'];
@@ -91,6 +96,13 @@ const LIVE_CALL_RE = /(^|[^A-Za-z0-9_.])(FX|QUOTE|PRICE|HOLIDAY|WEATHER)\s*\(/i;
 const LOOSE_PLACEHOLDER_RE = /\{\{[^{}]{0,80}\}\}/g;
 const URL_RE = /\b(?:https?:\/\/|ftp:\/\/|mailto:|www\.)[^\s<>"'`\\)\]}]+/gi;
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
+/** A page's settings: `<script type="application/json" id="stdl">…</script>`. */
+const PAGE_SETTINGS_RE = /<script\b(?=[^>]*\bid\s*=\s*["']?stdl["'\s>])[^>]*>([\s\S]*?)<\/script>/i;
+/** What a page would load from the internet (it can't): not links, which people press. */
+const PAGE_LOADS_RE =
+  /<(?:script|img|iframe|video|audio|source|embed|object|link)\b[^>]*\b(?:src|href|data)\s*=\s*["']?(?:https?:)?\/\/|@import\b|url\(\s*["']?(?:https?:)?\/\/|\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b/i;
+/** Names in pages that look like addresses and are none (an SVG's kind of element). */
+const NAMESPACES = new Set(['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink', 'http://www.w3.org/1999/xhtml']);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SHEET_NAME_BAD = /[[\]:*?/\\]/;
 
@@ -124,6 +136,7 @@ const PATTERN_WORDS = new Map([
     '^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$',
     'must be a key of the template (lowercase letters, digits, "-" and "_"), or @list: and the key of a list question',
   ],
+  ['^[A-Za-z][A-Za-z0-9_]{0,39}$', 'must be a short name of letters, digits and "_", starting with a letter'],
   ['^[a-z][a-z0-9_]{0,39}$', 'must be a key like client_name: a lowercase letter, then letters, digits and "_"'],
   ['^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$', 'must be a version like 1.0.0'],
   ['^[^\\u0000-\\u001f\\u007f]*$', 'must be one line of text, without control characters'],
@@ -652,6 +665,35 @@ function eachBlock(x, path, fn) {
   for (const [k, v] of Object.entries(x)) if (k !== 'props' && typeof v === 'object' && v) eachBlock(v, [...path, k], fn);
 }
 
+/**
+ * A Mini App's page: every list its settings name is given to it (else it has nothing to show), with the fields it reads,
+ * and it loads nothing from the internet.
+ */
+function checkPage(part, at, report) {
+  const lists = new Map();
+  (part.lists ?? []).forEach((l, i) => {
+    if (lists.has(l.id)) report.error([...at, 'lists', i, 'id'], `the page's list "${l.id}" is given twice`);
+    else lists.set(l.id, l);
+  });
+  if (PAGE_LOADS_RE.test(part.html))
+    report.error([...at, 'html'], 'a page reaches nothing outside the app: put its pictures, styles and scripts into the file');
+  const settings = jsonIn(PAGE_SETTINGS_RE.exec(part.html)?.[1]);
+  const wants = isObj(settings) && Array.isArray(settings.lists) ? settings.lists.filter(isObj) : [];
+  for (const w of wants) {
+    const has = lists.get(w.id);
+    if (!has) {
+      report.error([...at, 'lists'], `the page's settings name the list "${w.id}": say which list of the template it is`);
+      continue;
+    }
+    for (const f of Array.isArray(w.fields) ? w.fields : [])
+      if (typeof f === 'string' && f !== 'name' && !(f in has.fields))
+        report.error([...at, 'lists'], `the page reads the field "${f}" of "${w.id}": add it to the list's "fields"`);
+  }
+  for (const id of lists.keys())
+    if (!wants.some((w) => w.id === id))
+      report.error([...at, 'lists'], `the page's settings name no list "${id}"`);
+}
+
 /** What only the whole template can say (its shape already checked by the schema). */
 function meaning(t, report) {
   /** key → { what: 'list' | 'node' | 'spreadsheet' | 'task', name, at } */
@@ -660,6 +702,10 @@ function meaning(t, report) {
   const filled = new Set();
   const fill = (path) => filled.add(pathText(path));
   const documents = [];
+  /** The lists Mini Apps' pages work with (key, path): the template's own only. */
+  const pageLists = [];
+  /** Texts whose {{…}} are their own (a page's). */
+  const verbatim = new Set();
   const fieldsWarned = new Set();
   let nodes = 0;
   let tasks = 0;
@@ -748,7 +794,14 @@ function meaning(t, report) {
         );
       if (i > 0 && part.kind === 'tasks')
         report.error(pat, 'needs a newer version of the app: format v1 has one task list per item, its main part');
+      if (i > 0 && (part.kind === 'page' || main === 'page'))
+        report.error(pat, 'a Mini App has one part, its page, and only a Mini App has a page');
       if (part.kind === 'tasks') part.tasks.forEach((task, j) => walkTask(task, [...pat, 'tasks', j], 0));
+      else if (part.kind === 'page') {
+        checkPage(part, pat, report);
+        (part.lists ?? []).forEach((l, j) => pageLists.push([l.list, [...pat, 'lists', j, 'list']]));
+        verbatim.add(pathText([...pat, 'html']));
+      }
       else if (part.kind === 'memo') fill([...pat, 'markdown']);
       else if (part.kind === 'document') {
         if ((part.markdown === undefined) === (part.blocks === undefined))
@@ -757,6 +810,7 @@ function meaning(t, report) {
         if (part.blocks) documents.push({ blocks: part.blocks, at: [...pat, 'blocks'] });
       } else if (part.kind === 'spreadsheet') checkWorkbook(part.workbook, [...pat, 'workbook'], report);
     });
+    if (main === 'page' && !node.parts?.length) report.error(at, 'a Mini App needs its page: a part of the kind "page"');
     (node.children ?? []).forEach((c, i) => walkNode(c, [...at, 'children', i], depth + 1));
   };
 
@@ -872,6 +926,10 @@ function meaning(t, report) {
       }
     });
 
+  // ---- the lists of pages (never one a question picks) ----
+  for (const [k, at] of pageLists)
+    if (keys.get(k)?.what !== 'list') report.error(at, `no list of the template has the key "${k}"`);
+
   // ---- automations ----
   (t.automations ?? []).forEach((a, i) => {
     const at = ['automations', i];
@@ -917,6 +975,7 @@ function meaning(t, report) {
 
   // ---- placeholders ----
   eachString(t, [], (s, path) => {
+    if (verbatim.has(pathText(path))) return;
     const strict = new Set();
     for (const m of s.matchAll(PLACEHOLDER_RE)) {
       strict.add(m[0]);
@@ -946,11 +1005,12 @@ function meaning(t, report) {
 /**
  * What of Swift To-Do List Pro and Team a template needs (the app's own check is the same): "formulas" (a Document's
  * calculation tables, formulas and live cell values), "live-data" (live data functions in any formula: a Document's,
- * a spreadsheet cell's, a value automation's), "automations".
+ * a spreadsheet cell's, a value automation's), "automations", "mini-apps".
  */
 function needsOf(t, documents) {
   let formulas = false;
   let live = false;
+  let app = false;
   const formula = (f) => {
     if (typeof f === 'string' && LIVE_CALL_RE.test(f)) live = true;
   };
@@ -962,6 +1022,7 @@ function needsOf(t, documents) {
       blockFormulas(b).forEach(formula);
     });
   const walk = (node) => {
+    if (node.type === 'mini_app') app = true;
     for (const p of node.parts ?? [])
       if (p.kind === 'spreadsheet' && Array.isArray(p.workbook?.sheets))
         for (const sh of p.workbook.sheets)
@@ -975,6 +1036,7 @@ function needsOf(t, documents) {
   if (formulas) out.push('formulas');
   if (live) out.push('live-data');
   if (t.automations?.length) out.push('automations');
+  if (app) out.push('mini-apps');
   return out;
 }
 
@@ -1031,7 +1093,7 @@ function checkTemplate(id, validate, categoryIds, features) {
   // links and e-mail addresses, wherever they are: for the reviewers
   eachString(raw, [], (s, path) => {
     const urls = [...s.matchAll(URL_RE)].map((m) => m[0].replace(/[.,;:!?]+$/, ''));
-    for (const u of urls) report.link(path, u);
+    for (const u of urls) if (!NAMESPACES.has(u)) report.link(path, u);
     for (const m of s.matchAll(EMAIL_RE))
       if (!urls.some((u) => u.includes(m[0])))
         report.warn(path, `an e-mail address: ${m[0]} (no personal data in a public template)`);

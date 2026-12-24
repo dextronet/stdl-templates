@@ -50,6 +50,14 @@
       "version": "12.0.0"
     },
     {
+      "id": "item-mini-app",
+      "label": "a Mini App",
+      "in": "node",
+      "field": "type",
+      "value": "mini_app",
+      "version": "12.0.1"
+    },
+    {
       "id": "part-tasks",
       "label": "a task list part",
       "in": "part",
@@ -80,6 +88,21 @@
       "field": "kind",
       "value": "spreadsheet",
       "version": "12.0.0"
+    },
+    {
+      "id": "part-page",
+      "label": "a Mini App’s page",
+      "in": "part",
+      "field": "kind",
+      "value": "page",
+      "version": "12.0.1"
+    },
+    {
+      "id": "task-percent",
+      "label": "a task’s % Done",
+      "in": "task",
+      "field": "percent",
+      "version": "12.0.1"
     },
     {
       "id": "question-text",

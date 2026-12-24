@@ -142,7 +142,7 @@
         },
         "type": {
           "type": "string",
-          "enum": ["todo_list", "list", "memo", "document", "spreadsheet"]
+          "enum": ["todo_list", "list", "memo", "document", "spreadsheet", "mini_app"]
         },
         "name": {
           "type": "string",
@@ -270,9 +270,69 @@
           },
           "required": ["kind", "workbook"],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "page"
+            },
+            "html": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000000,
+              "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+            },
+            "lists": {
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                  },
+                  "list": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                  },
+                  "see": {
+                    "type": "string",
+                    "enum": ["nothing", "own", "everything"]
+                  },
+                  "add": {
+                    "type": "boolean"
+                  },
+                  "change": {
+                    "type": "string",
+                    "enum": ["nothing", "own", "everything"]
+                  },
+                  "fields": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+                    }
+                  }
+                },
+                "required": ["id", "list", "see", "add", "change", "fields"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["kind", "html"],
+          "additionalProperties": false
         }
       ],
-      "description": "One part of an item: tasks, a memo, a Document or a spreadsheet."
+      "description": "One part of an item: tasks, a memo, a Document, a spreadsheet or a Mini App’s page."
     },
     "TemplateTask": {
       "type": "object",
@@ -325,6 +385,11 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         },
         "fields": {
           "type": "object",

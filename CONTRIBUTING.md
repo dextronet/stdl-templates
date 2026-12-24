@@ -6,7 +6,7 @@ You need Swift To-Do List to make and try the template, a GitHub account, and [N
 
 ## 1. Make the items in the app
 
-Build what the template should make: a To-Do List, a List, a memo, a Document, a spreadsheet, or a folder that holds several of them. Fill in everything a new user would want: the tasks, their notes, subtasks and due dates, the text of memos and Documents.
+Build what the template should make: a To-Do List, a List, a memo, a Document, a spreadsheet, a Mini App, or a folder that holds several of them. Fill in everything a new user would want: the tasks, their notes, subtasks and due dates, the text of memos and Documents.
 
 - Write for everyone. Use example text, never your own data: no names of real people or clients, no e-mail addresses, phone numbers or addresses.
 - Write in American English.
@@ -70,11 +70,12 @@ Dextronet reviews every pull request. A template is added when:
 - **Its name and description are clear.** They say what it makes and who it is for, and the description mentions anything a user should know, such as the questions it asks and how its dates work.
 - **It has links only where they are needed**, and each one goes where it says. No advertising, tracking or shortened links.
 - **Its automations are explained in the description.** They are added switched off, and users decide whether to turn them on.
+- **A Mini App's page does what the description says, and no more.** The reviewers read its code: keep it readable, not minified. It works with the keyboard, in light and dark mode and on a narrow screen, it shows other people's text as text (`textContent`, not `innerHTML`), and its rules allow only what it needs (see [FORMAT.md](FORMAT.md#mini-apps)).
 - **Its category fits.**
 
 The reviewers may ask for changes, or make small ones themselves.
 
-You don't mark a template for Swift To-Do List Pro and Team yourself: the catalog's check does it from what the template holds (formulas, live data, automations; see [FORMAT.md](FORMAT.md#pro-and-team)).
+You don't mark a template for Swift To-Do List Pro and Team yourself: the catalog's check does it from what the template holds (formulas, live data, automations, Mini Apps; see [FORMAT.md](FORMAT.md#pro-and-team)).
 
 ## A preview picture
 
