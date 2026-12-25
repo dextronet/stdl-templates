@@ -511,9 +511,11 @@ A template holds no one's personal data and nothing that belongs to one database
 - whether a task is done: tasks are saved without it, and archived tasks are not saved at all;
 - Rules for AI and project task keys;
 - automations that reach outside the item or ask an AI agent;
-- references to items outside the saved item: a mention becomes plain text, and a table or a live task list loses it.
+- references to items outside the saved item: a mention becomes plain text, and a table or a live task list loses it;
+- links to files on the computer, in Documents and spreadsheets: a Document keeps their text;
+- dates more than ten years away, and a date typed into a text field.
 
-A whole database saved as a file also leaves out its contacts, choices added to the built-in fields (such as a status of your own), and saved filters of anything but one priority.
+A whole database saved as a file also leaves out its contacts, choices added to the built-in fields (such as a status of your own), saved filters of anything but one priority, and the comments on spreadsheet cells. Of a field with more than 100 choices, it keeps 100, and those your tasks use come first. Without Pro or Team, it leaves out the automations too.
 
 ## "Needs a newer version of the app"
 
