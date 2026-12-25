@@ -1,0 +1,303 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "sample-database",
+  "name": "Sample Database",
+  "description": "A small, filled database to look around in: to-do lists in a tree, tasks with subtasks, due dates, priorities, notes and repeats, a plain list and a memo. Change or delete anything in it, or start your own work right there.",
+  "category": "personal",
+  "tags": [
+    "example",
+    "getting-started",
+    "tour"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {},
+  "root": {
+    "type": "list",
+    "name": "Sample Database",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Welcome! Open this task to see its details",
+                "priority": "High",
+                "notes": "This sample database shows how Swift To-Do List keeps your work: to-do lists in a tree, and tasks with subtasks, due dates, priorities, notes and repeats.\n\nThings to try:\n\n- Tick a task’s checkbox to complete it.\n- Drag a task onto another list in the tree.\n- On a computer, double-click a task to open it in its own window.\n- Look at Today and Tomorrow above the lists.\n\nThe sample is yours to change. For a fresh start with your own tasks, choose the database’s name at the top (on a phone, at the top of Lists), then New Database… to make an empty one."
+              },
+              {
+                "title": "Pay the electricity bill",
+                "due": "-1d",
+                "priority": "Highest"
+              },
+              {
+                "title": "Call the dentist to reschedule the checkup",
+                "due": "+0d",
+                "priority": "High",
+                "fields": {
+                  "Type": "Call",
+                  "Context": "Phone"
+                }
+              },
+              {
+                "title": "Pick up the dry cleaning",
+                "due": "+1d",
+                "fields": {
+                  "Type": "Errand"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Work",
+        "icon": "stdl:7",
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Submit the expense report",
+                "due": "+3d",
+                "priority": "Medium",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Context": "Office"
+                }
+              }
+            ]
+          }
+        ],
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Website Redesign",
+            "icon": "stdl:15",
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Collect feedback on the current website",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Write the content plan",
+                    "due": "+2d",
+                    "priority": "High",
+                    "status": "In progress",
+                    "estimate_minutes": 180,
+                    "percent": 60,
+                    "fields": {
+                      "Context": "Computer"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "List the pages to keep",
+                        "status": "done"
+                      },
+                      {
+                        "title": "Draft the new home page text",
+                        "status": "In progress"
+                      },
+                      {
+                        "title": "Ask the design team for product photos",
+                        "fields": {
+                          "Type": "Email"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review the design mockups",
+                    "due": "+5d",
+                    "priority": "High",
+                    "status": "Waiting",
+                    "notes": "Waiting for the second round from the designers. Check that the mockups work on phones too."
+                  },
+                  {
+                    "title": "Launch the new website",
+                    "due": "+21d",
+                    "start": "+14d",
+                    "priority": "Highest"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Meetings",
+            "icon": "stdl:1024",
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Weekly team meeting",
+                    "fields": {
+                      "Type": "Meeting"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "10:00"
+                    },
+                    "notes": "Agenda:\n\n- What we finished last week\n- Plans for this week\n- Questions"
+                  },
+                  {
+                    "title": "Prepare the quarterly review slides",
+                    "due": "+7d 14:00",
+                    "priority": "Medium",
+                    "estimate_minutes": 120
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Personal",
+        "icon": "stdl:94",
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ],
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Home",
+            "icon": "stdl:38",
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Water the plants",
+                    "due": "+0d 09:00",
+                    "fields": {
+                      "Context": "Home"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "interval": 3,
+                      "time": "09:00"
+                    }
+                  },
+                  {
+                    "title": "Fix the leaking kitchen faucet",
+                    "priority": "Medium",
+                    "fields": {
+                      "Context": "Home"
+                    }
+                  },
+                  {
+                    "title": "Clean out the garage",
+                    "priority": "Low",
+                    "estimate_minutes": 240
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Summer Vacation",
+            "icon": "stdl:103",
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Book the flights",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Reserve the hotel",
+                    "due": "+10d",
+                    "priority": "High",
+                    "fields": {
+                      "Type": "Call"
+                    }
+                  },
+                  {
+                    "title": "Pack the suitcase",
+                    "due": "+30d",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Passport",
+                        "status": "done"
+                      },
+                      {
+                        "title": "Sunscreen"
+                      },
+                      {
+                        "title": "Phone charger"
+                      },
+                      {
+                        "title": "Swimsuit"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Gift Ideas",
+        "icon": "stdl:209",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Cookbook for Dad"
+              },
+              {
+                "title": "Concert tickets for Sam"
+              },
+              {
+                "title": "Warm scarf for Grandma"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "A memo keeps free text in the tree, without tasks.\n\nWeekend ideas:\n\n- A bike ride along the river\n- Try the new Italian place downtown\n- The farmers market on Saturday morning\n"
+          }
+        ]
+      }
+    ]
+  }
+}

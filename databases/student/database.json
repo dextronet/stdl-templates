@@ -1,0 +1,670 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "student",
+  "name": "Student",
+  "description": "A semester under control: a folder for each course with assignments and notes, exams with a study plan, a weekly routine, group projects, money and what is left to do for the degree. A spreadsheet works out your average.\n\nThe courses and grades are examples; rename the first course and copy it for the others.",
+  "category": "education",
+  "tags": [
+    "school",
+    "college",
+    "study",
+    "exams",
+    "assignments"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "due",
+    "fields": [
+      {
+        "name": "Course",
+        "type": "select",
+        "options": [
+          {
+            "name": "Biology",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Math",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "History",
+            "color": "#E8590C"
+          },
+          {
+            "name": "English",
+            "color": "#7048E8"
+          }
+        ]
+      },
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "Assignment",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Reading",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Exam",
+            "color": "#E03131"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Student",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "key": "due",
+        "type": "todo_list",
+        "name": "Due Soon",
+        "icon": "stdl:1189",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Biology: lab report",
+                "due": "+3d",
+                "priority": "High",
+                "estimate_minutes": 180,
+                "fields": {
+                  "Course": "Biology",
+                  "Kind": "Assignment"
+                }
+              },
+              {
+                "title": "History: read chapters 4 and 5",
+                "due": "+2d",
+                "estimate_minutes": 90,
+                "fields": {
+                  "Course": "History",
+                  "Kind": "Reading"
+                }
+              },
+              {
+                "title": "Math: problem set 6",
+                "due": "+5d",
+                "priority": "Medium",
+                "estimate_minutes": 120,
+                "fields": {
+                  "Course": "Math",
+                  "Kind": "Assignment"
+                }
+              },
+              {
+                "title": "English: outline of the essay",
+                "due": "+7d",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Course": "English",
+                  "Kind": "Assignment"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Exams",
+        "icon": "stdl:159",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Biology midterm",
+                "due": "+21d 10:00",
+                "priority": "Highest",
+                "fields": {
+                  "Course": "Biology",
+                  "Kind": "Exam"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Sort the notes, find the gaps",
+                    "due": "+7d"
+                  },
+                  {
+                    "title": "Chapters 1–3",
+                    "due": "+10d"
+                  },
+                  {
+                    "title": "Chapters 4–6",
+                    "due": "+14d"
+                  },
+                  {
+                    "title": "Old exam, with a clock",
+                    "due": "+17d"
+                  },
+                  {
+                    "title": "Only the weak spots",
+                    "due": "+20d"
+                  }
+                ]
+              },
+              {
+                "title": "Math midterm",
+                "due": "+26d 14:00",
+                "priority": "High",
+                "fields": {
+                  "Course": "Math",
+                  "Kind": "Exam"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Redo the problem sets",
+                    "due": "+19d"
+                  },
+                  {
+                    "title": "Formula sheet",
+                    "due": "+22d"
+                  },
+                  {
+                    "title": "Old exam, with a clock",
+                    "due": "+24d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Courses",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "list",
+            "name": "Biology",
+            "icon": "stdl:169",
+            "children": [
+              {
+                "type": "todo_list",
+                "name": "Assignments",
+                "icon": "stdl:1006",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Lab safety quiz",
+                        "status": "done"
+                      },
+                      {
+                        "title": "Presentation: photosynthesis",
+                        "due": "+16d",
+                        "fields": {
+                          "Course": "Biology"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "document",
+                "name": "Notes",
+                "icon": "stdl:154",
+                "parts": [
+                  {
+                    "kind": "document",
+                    "markdown": "# Biology\n\n**Lectures:** Monday and Wednesday, 9:00. **Lab:** Thursday, 13:00.\n\n## Cells\n\n- All living things are made of cells.\n- Plant cells have a wall and chloroplasts, animal cells don’t.\n\n## Photosynthesis\n\nLight, water and carbon dioxide become sugar and oxygen.\n\n## Ask in class\n\n- [ ] What exactly happens at night?\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Math",
+            "icon": "stdl:80",
+            "children": [
+              {
+                "type": "todo_list",
+                "name": "Assignments",
+                "icon": "stdl:1006",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Problem set 7",
+                        "due": "+12d",
+                        "fields": {
+                          "Course": "Math"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "document",
+                "name": "Notes",
+                "icon": "stdl:154",
+                "parts": [
+                  {
+                    "kind": "document",
+                    "markdown": "# Math\n\n## Derivatives\n\n- The slope of a curve at one point.\n- Product, quotient and chain rule: write three examples of each.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "History",
+            "icon": "stdl:256",
+            "children": [
+              {
+                "type": "todo_list",
+                "name": "Assignments",
+                "icon": "stdl:1006",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Choose a topic for the paper",
+                        "due": "+9d",
+                        "fields": {
+                          "Course": "History"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "document",
+                "name": "Notes",
+                "icon": "stdl:154",
+                "parts": [
+                  {
+                    "kind": "document",
+                    "markdown": "# History\n\n| Year | What happened |\n| --- | --- |\n| 1789 | French Revolution begins |\n| 1848 | Revolutions across Europe |\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Weekly Routine",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Plan the week and check every deadline",
+                "priority": "High",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Review the notes of the day",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "17:30"
+                }
+              },
+              {
+                "title": "Study group",
+                "fields": {
+                  "Type": "Meeting"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    3
+                  ],
+                  "time": "16:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Group Project: English",
+        "icon": "stdl:34",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Split the parts",
+                "due": "+1d"
+              },
+              {
+                "title": "First draft of my part",
+                "due": "+8d",
+                "estimate_minutes": 150
+              },
+              {
+                "title": "Put it together",
+                "due": "+13d"
+              },
+              {
+                "title": "Practice the talk twice",
+                "due": "+15d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Grades",
+        "icon": "stdl:58",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "This semester",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Course",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Credits",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Grade",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Credits × grade",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Biology",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0.88,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B2*C2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Math",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0.81,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B3*C3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "History",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0.92,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B4*C4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "English",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0.85,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B5*C5",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Average",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B5)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=IF(B6=0,0,SUM(D2:D5)/B6)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 130
+                    },
+                    "1": {
+                      "w": 90
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Student Life",
+        "icon": "stdl:99",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Pay the dorm rent",
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              },
+              {
+                "title": "Return the library books",
+                "due": "+10d",
+                "fields": {
+                  "Type": "Errand"
+                }
+              },
+              {
+                "title": "Apply for the scholarship",
+                "due": "+28d",
+                "priority": "High",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Grades"
+                  },
+                  {
+                    "title": "Letter of recommendation"
+                  },
+                  {
+                    "title": "One-page essay"
+                  }
+                ]
+              },
+              {
+                "title": "Look for a summer job",
+                "due": "+45d"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

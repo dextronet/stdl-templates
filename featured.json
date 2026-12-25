@@ -1,0 +1,4 @@
+{
+  "$comment": "The featured databases, first to last. Only Dextronet changes this file.",
+  "databases": ["sample-database", "swift-mind-freedom"]
+}

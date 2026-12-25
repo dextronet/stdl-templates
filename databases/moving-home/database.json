@@ -1,0 +1,676 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "moving-home",
+  "name": "Moving Home",
+  "description": "Move without forgetting anything: what to do in which week, who needs your new address, a packing list by room, movers and quotes, the first days in the new place, and a budget.\n\nThe due dates assume you move in about six weeks. Amounts are in US dollars.",
+  "category": "home",
+  "tags": [
+    "moving",
+    "new-home",
+    "packing",
+    "checklist",
+    "budget"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "before",
+    "fields": [
+      {
+        "name": "Boxes",
+        "type": "number",
+        "description": "How many boxes it needs."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Moving Home",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "key": "before",
+        "type": "todo_list",
+        "name": "Before the Move",
+        "icon": "stdl:1008",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Give notice on the old place",
+                "due": "+1d",
+                "priority": "Highest"
+              },
+              {
+                "title": "Get three quotes from movers",
+                "due": "+7d",
+                "priority": "High",
+                "fields": {
+                  "Type": "Call"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Quote 1"
+                  },
+                  {
+                    "title": "Quote 2"
+                  },
+                  {
+                    "title": "Quote 3"
+                  }
+                ]
+              },
+              {
+                "title": "Sort out what you won’t take along",
+                "due": "+14d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Give away"
+                  },
+                  {
+                    "title": "Sell"
+                  },
+                  {
+                    "title": "Recycle"
+                  }
+                ]
+              },
+              {
+                "title": "Order boxes, tape and markers",
+                "due": "+10d"
+              },
+              {
+                "title": "Sign up for electricity, water and internet",
+                "due": "+20d",
+                "priority": "High"
+              },
+              {
+                "title": "Plan where the furniture goes",
+                "due": "+25d"
+              },
+              {
+                "title": "Ask friends for help on the day",
+                "due": "+21d"
+              },
+              {
+                "title": "Defrost the fridge",
+                "due": "+40d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "New Address",
+        "icon": "stdl:60",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Post office: forward the mail",
+                "due": "+30d"
+              },
+              {
+                "title": "Bank and credit cards",
+                "due": "+30d"
+              },
+              {
+                "title": "Employer",
+                "due": "+30d"
+              },
+              {
+                "title": "Doctor and dentist",
+                "due": "+30d"
+              },
+              {
+                "title": "Insurance",
+                "due": "+30d"
+              },
+              {
+                "title": "Driver’s license and car",
+                "due": "+45d"
+              },
+              {
+                "title": "Subscriptions and online stores",
+                "due": "+45d"
+              },
+              {
+                "title": "Friends and family",
+                "due": "+45d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Packing",
+        "icon": "stdl:56",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Kitchen",
+            "icon": "stdl:97",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Plates and glasses",
+                    "fields": {
+                      "Boxes": 3
+                    },
+                    "notes": "Wrap each one in paper and mark the box “Fragile”."
+                  },
+                  {
+                    "title": "Pots and pans",
+                    "fields": {
+                      "Boxes": 2
+                    }
+                  },
+                  {
+                    "title": "Food that keeps",
+                    "fields": {
+                      "Boxes": 1
+                    }
+                  },
+                  {
+                    "title": "Small machines",
+                    "fields": {
+                      "Boxes": 2
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Living Room",
+            "icon": "stdl:1249",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Books: small boxes only",
+                    "fields": {
+                      "Boxes": 6
+                    }
+                  },
+                  {
+                    "title": "Pictures and mirrors",
+                    "fields": {
+                      "Boxes": 2
+                    }
+                  },
+                  {
+                    "title": "TV and cables: photograph the back first",
+                    "fields": {
+                      "Boxes": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Bedroom",
+            "icon": "stdl:1250",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Clothes",
+                    "fields": {
+                      "Boxes": 5
+                    }
+                  },
+                  {
+                    "title": "Bedding",
+                    "fields": {
+                      "Boxes": 2
+                    }
+                  },
+                  {
+                    "title": "Bed: keep the screws in a labeled bag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Bathroom",
+            "icon": "stdl:1251",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Towels",
+                    "fields": {
+                      "Boxes": 1
+                    }
+                  },
+                  {
+                    "title": "Medicine: takes a separate bag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "First-Night Box",
+            "icon": "stdl:93",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Phone chargers"
+                  },
+                  {
+                    "title": "Toilet paper and soap"
+                  },
+                  {
+                    "title": "A set of clothes"
+                  },
+                  {
+                    "title": "Bedding"
+                  },
+                  {
+                    "title": "Coffee, cups, snacks"
+                  },
+                  {
+                    "title": "Tools and a lamp"
+                  },
+                  {
+                    "title": "Important papers"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Moving Day",
+        "icon": "stdl:109",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Keys, papers and valuables stay with you"
+              },
+              {
+                "title": "Photograph the empty rooms"
+              },
+              {
+                "title": "Write down the meters"
+              },
+              {
+                "title": "Turn off water, light and heating"
+              },
+              {
+                "title": "Hand over the old keys"
+              },
+              {
+                "title": "Check the boxes against the list"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "In the New Place",
+        "icon": "stdl:38",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Change the locks",
+                "due": "+43d",
+                "priority": "High"
+              },
+              {
+                "title": "Test the smoke alarms",
+                "due": "+43d"
+              },
+              {
+                "title": "Find the fuse box and the water valve",
+                "due": "+43d"
+              },
+              {
+                "title": "Say hello to the neighbors",
+                "due": "+46d"
+              },
+              {
+                "title": "Unpack one room a day",
+                "due": "+52d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Kitchen"
+                  },
+                  {
+                    "title": "Bedroom"
+                  },
+                  {
+                    "title": "Bathroom"
+                  },
+                  {
+                    "title": "Living room"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Moving costs",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "What",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Planned (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Actual (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Left (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Movers or van",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Boxes and packing",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 120,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Deposit",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Paint and repairs",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "New furniture",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Food for helpers",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 80,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B7)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C7)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=B8-C8",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 180
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Room Sizes",
+        "icon": "stdl:80",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Measure once, look here ten times.\n\n| Room | Length | Width | Notes |\n| --- | --- | --- | --- |\n| Living room | | | |\n| Bedroom | | | |\n| Kitchen | | | |\n\n**Doors and stairs:** will the sofa fit through?\n"
+          }
+        ]
+      }
+    ]
+  }
+}

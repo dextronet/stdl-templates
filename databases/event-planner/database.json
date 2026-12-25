@@ -1,0 +1,622 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "event-planner",
+  "name": "Event Planner",
+  "description": "Plan one event from the first idea to the thank-you notes: a timeline that counts back from the day, guests with their answers, vendors, a budget that adds itself up, and a plan for the day by the hour. It asks for the event’s name.\n\nThe dates assume the event is about two months away. Amounts are in US dollars.",
+  "category": "events",
+  "tags": [
+    "event",
+    "party",
+    "wedding",
+    "conference",
+    "budget",
+    "guests"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "questions": [
+    {
+      "key": "event",
+      "label": "What are you planning?",
+      "default": "Our Event",
+      "help": "The name of the event, such as Anna’s wedding or Summer conference."
+    }
+  ],
+  "database": {
+    "start": "event",
+    "fields": [
+      {
+        "name": "Answer",
+        "type": "select",
+        "options": [
+          {
+            "name": "Coming",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "No answer yet",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Can’t come",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "People",
+        "type": "number"
+      },
+      {
+        "name": "Notes for the kitchen",
+        "type": "text"
+      },
+      {
+        "name": "Amount",
+        "type": "currency"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Event Planner",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "key": "event",
+        "type": "memo",
+        "name": "{{event}}",
+        "icon": "stdl:1038",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Date:**\n\n**Place:**\n\n**Guests:** about 60\n\n**Why we do it:** one sentence that helps you decide everything else.\n\n| When | What |\n| --- | --- |\n| 15:00 | Doors open |\n| 15:30 | Welcome |\n| 16:00 | Program |\n| 18:00 | Dinner |\n| 20:00 | Music |\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Timeline",
+        "icon": "stdl:1008",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Two months before",
+                "due": "+7d",
+                "priority": "High",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Agree on the budget",
+                    "due": "+2d"
+                  },
+                  {
+                    "title": "Book the place",
+                    "due": "+5d",
+                    "fields": {
+                      "Type": "Call"
+                    }
+                  },
+                  {
+                    "title": "Make the guest list",
+                    "due": "+7d"
+                  }
+                ]
+              },
+              {
+                "title": "Six weeks before",
+                "due": "+20d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Send the invitations",
+                    "due": "+16d",
+                    "fields": {
+                      "Type": "Email"
+                    }
+                  },
+                  {
+                    "title": "Book the food",
+                    "due": "+18d"
+                  },
+                  {
+                    "title": "Book music and a photographer",
+                    "due": "+20d"
+                  }
+                ]
+              },
+              {
+                "title": "One month before",
+                "due": "+32d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Write the program"
+                  },
+                  {
+                    "title": "Order decorations"
+                  },
+                  {
+                    "title": "Arrange parking and transport"
+                  },
+                  {
+                    "title": "Check who hasn’t answered"
+                  }
+                ]
+              },
+              {
+                "title": "One week before",
+                "due": "+53d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Give the final number to the caterer"
+                  },
+                  {
+                    "title": "Print the name tags and the program"
+                  },
+                  {
+                    "title": "Confirm every vendor by phone"
+                  },
+                  {
+                    "title": "Pack a box: tape, scissors, chargers, first aid"
+                  }
+                ]
+              },
+              {
+                "title": "The day after",
+                "due": "+61d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Return what was rented"
+                  },
+                  {
+                    "title": "Thank-you notes"
+                  },
+                  {
+                    "title": "Pay the last invoices"
+                  },
+                  {
+                    "title": "Collect the photos"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Guests",
+        "icon": "stdl:34",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Jordan and family",
+                "fields": {
+                  "Answer": "Coming",
+                  "People": 4,
+                  "Notes for the kitchen": "One vegetarian"
+                }
+              },
+              {
+                "title": "Taylor",
+                "fields": {
+                  "Answer": "Coming",
+                  "People": 1
+                }
+              },
+              {
+                "title": "Morgan and guest",
+                "fields": {
+                  "Answer": "No answer yet",
+                  "People": 2
+                }
+              },
+              {
+                "title": "Casey",
+                "fields": {
+                  "Answer": "Can’t come",
+                  "People": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Vendors",
+        "icon": "stdl:35",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Caterer: compare three offers",
+                "due": "+12d",
+                "priority": "High",
+                "fields": {
+                  "Amount": 2100
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Offer 1"
+                  },
+                  {
+                    "title": "Offer 2"
+                  },
+                  {
+                    "title": "Offer 3"
+                  }
+                ]
+              },
+              {
+                "title": "Photographer: sign the contract",
+                "due": "+19d",
+                "fields": {
+                  "Amount": 600
+                }
+              },
+              {
+                "title": "Band: send the song wishes",
+                "due": "+40d",
+                "fields": {
+                  "Amount": 800
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Budget",
+                  "dims": {
+                    "rows": 9,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "What",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Planned (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Actual (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Left (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Place",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 1500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Food and drinks",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Music",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Photographer",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 600,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Decorations",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 350,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Invitations and printing",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 150,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 60,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Everything else",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B8-C8",
+                        "s": 2
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B8)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C8)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=B9-C9",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 170
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "On the Day",
+        "icon": "stdl:1187",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "12:00 Meet the vendors and check the room"
+              },
+              {
+                "title": "13:00 Sound and light test"
+              },
+              {
+                "title": "14:00 Decorations and name tags"
+              },
+              {
+                "title": "14:45 Short briefing for the helpers"
+              },
+              {
+                "title": "15:00 Doors open"
+              },
+              {
+                "title": "18:00 Dinner"
+              },
+              {
+                "title": "22:30 Clean up and lock the door"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "A photo wall"
+              },
+              {
+                "title": "A corner for the kids"
+              },
+              {
+                "title": "A small gift with a handwritten card"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

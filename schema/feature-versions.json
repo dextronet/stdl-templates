@@ -105,6 +105,20 @@
       "version": "12.0.1"
     },
     {
+      "id": "task-repeat",
+      "label": "a task that repeats",
+      "in": "task",
+      "field": "repeat",
+      "version": "12.0.2"
+    },
+    {
+      "id": "database",
+      "label": "a whole database",
+      "in": "template",
+      "field": "database",
+      "version": "12.0.2"
+    },
+    {
       "id": "question-text",
       "label": "a question answered with text",
       "in": "question",

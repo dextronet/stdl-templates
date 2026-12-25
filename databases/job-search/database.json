@@ -1,0 +1,320 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "job-search",
+  "name": "Job Search",
+  "description": "Look for a new job without losing track: every application with its stage, company and next step, interview preparation, your documents, people to talk to and a weekly routine.\n\nThe companies and people are made up.",
+  "category": "personal",
+  "tags": [
+    "job",
+    "career",
+    "applications",
+    "interview"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "applications",
+    "fields": [
+      {
+        "name": "Company",
+        "type": "text"
+      },
+      {
+        "name": "Stage",
+        "type": "select",
+        "options": [
+          {
+            "name": "To apply",
+            "color": "#868E96"
+          },
+          {
+            "name": "Applied",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Interview",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Offer",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Rejected",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Salary",
+        "type": "currency",
+        "description": "A year, before taxes."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Job Search",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "key": "applications",
+        "type": "todo_list",
+        "name": "Applications",
+        "icon": "stdl:7",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Marketing manager at Brightwater",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Company": "Brightwater",
+                  "Stage": "Interview",
+                  "Salary": 68000
+                },
+                "notes": "Second interview with the head of marketing. Prepare two examples of campaigns.",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Send the application",
+                    "status": "done"
+                  },
+                  {
+                    "title": "First interview",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Prepare for the second interview"
+                  },
+                  {
+                    "title": "Send a thank-you note"
+                  }
+                ]
+              },
+              {
+                "title": "Campaign specialist at Fernhill",
+                "due": "+3d",
+                "fields": {
+                  "Company": "Fernhill",
+                  "Stage": "Applied",
+                  "Salary": 59000
+                },
+                "notes": "Ask about the state of the application if there is no answer by then."
+              },
+              {
+                "title": "Content lead at Paper Kite",
+                "due": "+2d",
+                "priority": "Medium",
+                "fields": {
+                  "Company": "Paper Kite",
+                  "Stage": "To apply"
+                }
+              },
+              {
+                "title": "Brand manager at Stonebridge",
+                "fields": {
+                  "Company": "Stonebridge",
+                  "Stage": "Rejected"
+                },
+                "status": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Weekly Routine",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Look at new openings",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    3,
+                    5
+                  ],
+                  "time": "09:00"
+                }
+              },
+              {
+                "title": "Apply for three jobs that really fit",
+                "priority": "High",
+                "estimate_minutes": 120,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    4
+                  ]
+                }
+              },
+              {
+                "title": "Write to two people you know",
+                "fields": {
+                  "Type": "Email"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2
+                  ]
+                }
+              },
+              {
+                "title": "Look back: what worked, what didn’t",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Get Ready",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Bring the résumé up to date",
+                "due": "+1d",
+                "priority": "High",
+                "estimate_minutes": 90,
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "One page, two at most"
+                  },
+                  {
+                    "title": "Numbers instead of adjectives"
+                  },
+                  {
+                    "title": "A version for each kind of job"
+                  }
+                ]
+              },
+              {
+                "title": "Write a basic cover letter to adapt",
+                "due": "+2d",
+                "estimate_minutes": 60
+              },
+              {
+                "title": "Update the online profile and the photo",
+                "due": "+4d"
+              },
+              {
+                "title": "Ask two people for a reference",
+                "due": "+5d",
+                "fields": {
+                  "Type": "Call"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Interview Preparation",
+        "icon": "stdl:1033",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Interview Preparation\n\n## Questions that almost always come\n\n- Tell us about yourself. *(One minute: now, before, why here.)*\n- Why do you want to work here?\n- What went wrong, and what did you do about it?\n- What salary do you expect?\n\n## My stories\n\nWrite each one down in four sentences: the situation, the task, what I did, what came out of it.\n\n1.\n2.\n3.\n\n## Questions to ask them\n\n- What would a good first half-year look like?\n- How does the team decide?\n- What happens next, and when?\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "People to Talk To",
+        "icon": "stdl:1196",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "A former colleague at Fernhill"
+              },
+              {
+                "title": "The recruiter from the career fair"
+              },
+              {
+                "title": "A friend who changed fields last year"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Companies I Like",
+        "icon": "stdl:36",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Brightwater"
+              },
+              {
+                "title": "Paper Kite"
+              },
+              {
+                "title": "Maple & Rowe"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

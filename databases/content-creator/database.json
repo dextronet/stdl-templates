@@ -1,0 +1,645 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "content-creator",
+  "name": "Content Creator",
+  "description": "Plan, make and publish: an idea list, a pipeline for videos, posts and newsletters with channels and stages, checklists you reuse, sponsors, and a spreadsheet with the numbers that matter.",
+  "category": "work",
+  "tags": [
+    "content",
+    "video",
+    "social-media",
+    "newsletter",
+    "publishing"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "production",
+    "fields": [
+      {
+        "name": "Channel",
+        "type": "multi_select",
+        "options": [
+          {
+            "name": "Video",
+            "color": "#E03131"
+          },
+          {
+            "name": "Newsletter",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Blog",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Social",
+            "color": "#7048E8"
+          }
+        ]
+      },
+      {
+        "name": "Stage",
+        "type": "select",
+        "options": [
+          {
+            "name": "Idea",
+            "color": "#868E96"
+          },
+          {
+            "name": "Writing",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Recording",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Editing",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Published",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Fee",
+        "type": "currency"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Content Creator",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "My five favorite tools",
+                "fields": {
+                  "Channel": [
+                    "Video",
+                    "Newsletter"
+                  ]
+                }
+              },
+              {
+                "title": "A day behind the scenes",
+                "fields": {
+                  "Channel": [
+                    "Video"
+                  ]
+                }
+              },
+              {
+                "title": "Mistakes I made in the first year",
+                "fields": {
+                  "Channel": [
+                    "Blog",
+                    "Newsletter"
+                  ]
+                }
+              },
+              {
+                "title": "Answers to reader questions",
+                "fields": {
+                  "Channel": [
+                    "Newsletter"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "production",
+        "type": "todo_list",
+        "name": "In Production",
+        "icon": "stdl:1294",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Video: how I plan a week",
+                "due": "+4d",
+                "priority": "High",
+                "status": "In progress",
+                "fields": {
+                  "Channel": [
+                    "Video"
+                  ],
+                  "Stage": "Recording"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Outline",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Script",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Record"
+                  },
+                  {
+                    "title": "Edit"
+                  },
+                  {
+                    "title": "Thumbnail"
+                  },
+                  {
+                    "title": "Description and tags"
+                  },
+                  {
+                    "title": "Schedule"
+                  }
+                ]
+              },
+              {
+                "title": "Newsletter: three lessons from a small project",
+                "due": "+2d",
+                "priority": "Medium",
+                "fields": {
+                  "Channel": [
+                    "Newsletter"
+                  ],
+                  "Stage": "Writing"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Write"
+                  },
+                  {
+                    "title": "Read it aloud and shorten"
+                  },
+                  {
+                    "title": "Subject line"
+                  },
+                  {
+                    "title": "Send a test to yourself"
+                  },
+                  {
+                    "title": "Schedule"
+                  }
+                ]
+              },
+              {
+                "title": "Blog post: my desk setup",
+                "due": "+9d",
+                "fields": {
+                  "Channel": [
+                    "Blog"
+                  ],
+                  "Stage": "Idea"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Publishing Calendar",
+        "icon": "stdl:1009",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Publish a video",
+                "fields": {
+                  "Channel": [
+                    "Video"
+                  ]
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2
+                  ],
+                  "time": "17:00"
+                }
+              },
+              {
+                "title": "Send the newsletter",
+                "fields": {
+                  "Channel": [
+                    "Newsletter"
+                  ]
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    4
+                  ],
+                  "time": "08:00"
+                }
+              },
+              {
+                "title": "Three short posts",
+                "fields": {
+                  "Channel": [
+                    "Social"
+                  ]
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    3,
+                    5
+                  ],
+                  "time": "12:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Sponsors",
+        "icon": "stdl:35",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Reply to the notebook company",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Type": "Email",
+                  "Fee": 400
+                }
+              },
+              {
+                "title": "Send the invoice for the last video",
+                "due": "+3d",
+                "fields": {
+                  "Fee": 650
+                }
+              },
+              {
+                "title": "Update the media kit",
+                "due": "+20d",
+                "estimate_minutes": 60
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Checklists",
+        "icon": "stdl:1006",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Before Recording",
+            "icon": "stdl:67",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Charge the batteries"
+                  },
+                  {
+                    "title": "Empty the memory card"
+                  },
+                  {
+                    "title": "Clean the lens"
+                  },
+                  {
+                    "title": "Test the microphone"
+                  },
+                  {
+                    "title": "Close noisy apps and windows"
+                  },
+                  {
+                    "title": "Water, script, good light"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Before Publishing",
+            "icon": "stdl:1182",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Title says what the viewer gets"
+                  },
+                  {
+                    "title": "Links work"
+                  },
+                  {
+                    "title": "Captions are on"
+                  },
+                  {
+                    "title": "Sponsor is named"
+                  },
+                  {
+                    "title": "First comment is ready"
+                  },
+                  {
+                    "title": "Shared on other channels"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Numbers",
+        "icon": "stdl:1111",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Channels",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Channel",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Last month",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "This month",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Change",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Growth",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Video",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1200,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1290,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2-B2",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=IF(B2=0,0,D2/B2)",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Newsletter",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 430,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 465,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3-B3",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=IF(B3=0,0,D3/B3)",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Blog",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2100,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 2060,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4-B4",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=IF(B4=0,0,D4/B4)",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Social",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 890,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 940,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C5-B5",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=IF(B5=0,0,D5/B5)",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B5)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C5)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=C6-B6",
+                        "s": 7
+                      },
+                      "4": {
+                        "f": "=IF(B6=0,0,D6/B6)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 130
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 110
+                    },
+                    "4": {
+                      "w": 90
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Style & Voice",
+        "icon": "stdl:79",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Style & Voice\n\n## Who it is for\n\nPeople who start something of their own in the evenings and have two free hours a day.\n\n## How it sounds\n\n- Like a friend who has done it before.\n- Short sentences. One idea per paragraph.\n- Honest about what did not work.\n\n## Never\n\n- Titles that promise more than the content gives.\n- Advice I haven’t tried myself.\n"
+          }
+        ]
+      }
+    ]
+  }
+}

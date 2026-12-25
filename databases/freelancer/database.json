@@ -1,0 +1,650 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "freelancer",
+  "name": "Freelancer",
+  "description": "For people who work for themselves: a pipeline from the first email to the paid invoice, a folder for every client, your own marketing and learning, and a spreadsheet of hours and rates.\n\nClient names, rates (US dollars) and dates are examples.",
+  "category": "work",
+  "tags": [
+    "freelance",
+    "clients",
+    "invoices",
+    "hours",
+    "self-employed"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "pipeline",
+    "fields": [
+      {
+        "name": "Stage",
+        "type": "select",
+        "options": [
+          {
+            "name": "First contact",
+            "color": "#868E96"
+          },
+          {
+            "name": "Talking",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Proposal sent",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Won",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Lost",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Value",
+        "type": "currency",
+        "description": "What the work is worth, in US dollars."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Freelancer",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Rename “Client: Harbor Studio” to your first client",
+                "due": "+0d",
+                "priority": "High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "This Week",
+        "icon": "stdl:1016",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Plan the week: three things that must get done",
+                "priority": "High",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1
+                  ],
+                  "time": "09:00"
+                }
+              },
+              {
+                "title": "Close the week: hours, invoices, next steps",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:30"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "pipeline",
+        "type": "todo_list",
+        "name": "Pipeline",
+        "icon": "stdl:1195",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Lakeside Hotel: new website",
+                "due": "+2d",
+                "priority": "High",
+                "fields": {
+                  "Stage": "Proposal sent",
+                  "Value": 5200
+                },
+                "notes": "They decide after the board meeting. Call if there is no answer."
+              },
+              {
+                "title": "Pine & Co.: product photos",
+                "due": "+4d",
+                "fields": {
+                  "Stage": "First contact",
+                  "Value": 900
+                }
+              },
+              {
+                "title": "Old Town Museum: audio guide",
+                "due": "+9d",
+                "fields": {
+                  "Stage": "Talking",
+                  "Value": 3100
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Clients",
+        "icon": "stdl:26",
+        "children": [
+          {
+            "type": "list",
+            "name": "Client: Harbor Studio",
+            "icon": "stdl:6",
+            "children": [
+              {
+                "type": "todo_list",
+                "name": "Work",
+                "icon": "stdl:1006",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Agree on the scope and the price",
+                        "status": "done"
+                      },
+                      {
+                        "title": "Draft of the brochure",
+                        "due": "+5d",
+                        "priority": "High",
+                        "status": "In progress",
+                        "estimate_minutes": 360,
+                        "percent": 40
+                      },
+                      {
+                        "title": "Send the draft for comments",
+                        "due": "+6d",
+                        "fields": {
+                          "Type": "Email"
+                        }
+                      },
+                      {
+                        "title": "Corrections",
+                        "due": "+11d",
+                        "estimate_minutes": 120
+                      },
+                      {
+                        "title": "Deliver the final files",
+                        "due": "+14d",
+                        "priority": "High"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "memo",
+                "name": "Notes",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Contact:** the marketing manager, best by email in the morning.\n\n**Agreed**\n\n- Two rounds of corrections are included.\n- Files as PDF and in the original format.\n- Half is paid at the start, half on delivery.\n"
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "name": "Questions for the Client",
+                "icon": "stdl:117",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Is there a style guide?"
+                      },
+                      {
+                        "title": "Who approves the final version?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Client template (copy me)",
+            "icon": "stdl:1011",
+            "children": [
+              {
+                "type": "todo_list",
+                "name": "Work",
+                "icon": "stdl:1006",
+                "options": {
+                  "task_order": "manual"
+                },
+                "parts": [
+                  {
+                    "kind": "tasks",
+                    "tasks": [
+                      {
+                        "title": "Agree on the scope and the price"
+                      },
+                      {
+                        "title": "First draft"
+                      },
+                      {
+                        "title": "Corrections"
+                      },
+                      {
+                        "title": "Deliver"
+                      },
+                      {
+                        "title": "Ask for a recommendation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "memo",
+                "name": "Notes",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Contact:**\n\n**Agreed**\n\n-\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Money",
+        "icon": "stdl:1026",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Invoices",
+            "icon": "stdl:1025",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Harbor Studio: second half",
+                    "due": "+15d",
+                    "fields": {
+                      "Value": 1800
+                    }
+                  },
+                  {
+                    "title": "Check which invoices are paid",
+                    "estimate_minutes": 15,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        4
+                      ]
+                    }
+                  },
+                  {
+                    "title": "Put money aside for taxes",
+                    "repeat": {
+                      "every": "month",
+                      "day": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spreadsheet",
+            "name": "Hours & Rates",
+            "icon": "stdl:1040",
+            "parts": [
+              {
+                "kind": "spreadsheet",
+                "workbook": {
+                  "v": 1,
+                  "sheets": [
+                    {
+                      "id": "s1",
+                      "name": "Hours",
+                      "dims": {
+                        "rows": 9,
+                        "cols": 6
+                      },
+                      "cells": {
+                        "0": {
+                          "0": {
+                            "v": "Date",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "v": "Client",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "2": {
+                            "v": "What",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "3": {
+                            "v": "Hours",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "4": {
+                            "v": "Rate",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "5": {
+                            "v": "Amount",
+                            "t": "s",
+                            "s": 1
+                          }
+                        },
+                        "1": {
+                          "0": {
+                            "v": "Monday",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": "Harbor Studio",
+                            "t": "s"
+                          },
+                          "2": {
+                            "v": "Kick-off and research",
+                            "t": "s"
+                          },
+                          "3": {
+                            "v": 2,
+                            "t": "n",
+                            "s": 6
+                          },
+                          "4": {
+                            "v": 60,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "5": {
+                            "f": "=D2*E2",
+                            "s": 2
+                          }
+                        },
+                        "2": {
+                          "0": {
+                            "v": "Tuesday",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": "Harbor Studio",
+                            "t": "s"
+                          },
+                          "2": {
+                            "v": "Draft of the brochure",
+                            "t": "s"
+                          },
+                          "3": {
+                            "v": 4,
+                            "t": "n",
+                            "s": 6
+                          },
+                          "4": {
+                            "v": 60,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "5": {
+                            "f": "=D3*E3",
+                            "s": 2
+                          }
+                        },
+                        "3": {
+                          "0": {
+                            "v": "Wednesday",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": "Pine & Co.",
+                            "t": "s"
+                          },
+                          "2": {
+                            "v": "Offer",
+                            "t": "s"
+                          },
+                          "3": {
+                            "v": 1,
+                            "t": "n",
+                            "s": 6
+                          },
+                          "4": {
+                            "v": 60,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "5": {
+                            "f": "=D4*E4",
+                            "s": 2
+                          }
+                        },
+                        "4": {},
+                        "5": {},
+                        "6": {},
+                        "7": {},
+                        "8": {
+                          "0": {
+                            "v": "Total",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "3": {
+                            "f": "=SUM(D2:D8)",
+                            "s": 7
+                          },
+                          "5": {
+                            "f": "=SUM(F2:F8)",
+                            "s": 3
+                          }
+                        }
+                      },
+                      "cols": {
+                        "0": {
+                          "w": 110
+                        },
+                        "1": {
+                          "w": 170
+                        },
+                        "2": {
+                          "w": 220
+                        },
+                        "3": {
+                          "w": 80
+                        },
+                        "4": {
+                          "w": 90
+                        },
+                        "5": {
+                          "w": 110
+                        }
+                      }
+                    }
+                  ],
+                  "active": 0,
+                  "styles": [
+                    {},
+                    {
+                      "font": {
+                        "b": true
+                      }
+                    },
+                    {
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "numFmt": "0%"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0%"
+                    },
+                    {
+                      "numFmt": "0"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Marketing",
+        "icon": "stdl:1027",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Add the last project to the portfolio",
+                "due": "+10d",
+                "estimate_minutes": 90
+              },
+              {
+                "title": "Write one post about your work",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    3
+                  ]
+                }
+              },
+              {
+                "title": "Say hello to three past clients",
+                "fields": {
+                  "Type": "Email"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 15
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "A package with a fixed price"
+              },
+              {
+                "title": "A small workshop for beginners"
+              },
+              {
+                "title": "Ask Lakeside Hotel about photos too"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Learning",
+        "icon": "stdl:1033",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Finish the course on pricing",
+                "due": "+21d",
+                "estimate_minutes": 300
+              },
+              {
+                "title": "Read one book about negotiation",
+                "priority": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

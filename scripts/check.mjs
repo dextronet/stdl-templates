@@ -2,8 +2,8 @@
 /**
  * Checks the template catalog and writes its index.
  *
- *   npm run check     checks categories.json and every templates/<id>/ folder
- *   npm run catalog   checks, then writes catalog.json (only when something in it changed)
+ *   npm run check     checks categories.json and every templates/<id>/ and databases/<id>/ folder
+ *   npm run catalog   checks, then writes catalog.json and databases.json (each only when something in it changed)
  *
  * Each templates/<id>/template.json is checked against schema/stdl-template.schema.json (JSON Schema draft 2020-12),
  * then for what a schema cannot say: the folder's name is the id, the category exists, keys are unique and every
@@ -23,6 +23,10 @@
  * A Mini App's page (HTML) is checked only for how it fits its template: the lists its settings name are given to it, it
  * loads nothing from the internet (it could not), and it is one file. People read the page itself: see CONTRIBUTING.md.
  *
+ * databases/<id>/database.json is a whole database: a template with a "database" section (its custom fields, the names
+ * of its priorities, saved filters, the item it opens on). It has its own index, databases.json. Which databases are
+ * featured is featured.json: Dextronet's choice alone, never a database's own file's.
+ *
  * MIT License, Copyright (c) 2026 Dextronet: see scripts/LICENSE.
  */
 import { createHash } from 'node:crypto';
@@ -40,15 +44,25 @@ const SCHEMA_FILE = 'schema/stdl-template.schema.json';
 const FEATURES_FILE = 'schema/feature-versions.json';
 const CATEGORIES_FILE = 'categories.json';
 const CATALOG_FILE = 'catalog.json';
-const TEMPLATES_DIR = 'templates';
-const TEMPLATE_FILE = 'template.json';
+const DATABASES_FILE = 'databases.json';
+const FEATURED_FILE = 'featured.json';
+/** The two kinds of folder: a tree item's template, and a whole database. */
+const TEMPLATES = { dir: 'templates', file: 'template.json', word: 'template' };
+const DATABASES = { dir: 'databases', file: 'database.json', word: 'database' };
 
 /** The format's limits (format v1). */
 const LIMITS = { bytes: 5_000_000, jsonDepth: 120, nodeDepth: 10, taskDepth: 10, nodes: 500, tasks: 5_000 };
 /** The catalog's preview picture. */
 const PREVIEW = { file: 'preview.png', width: 1200, height: 750, bytes: 300_000 };
+/**
+ * What dextronet.com/databases shows of a database: its items, tasks and texts, ready to draw. Dextronet makes it from
+ * database.json with the app's own engine when a database is accepted or changed; a contributor does not need it.
+ */
+const PAGE_FILE = 'page.json';
 /** The catalog's license. */
 const LICENSE = 'CC-BY-4.0';
+/** Databases of Dextronet's own whose content is not free to pass on, by their id: their license. */
+const OWN_LICENSES = { 'swift-mind-freedom': 'LicenseRef-Dextronet-All-Rights-Reserved' };
 /** Templates came with this app version. */
 const FIRST_APP_VERSION = '12.0.0';
 const VERSION_RE = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
@@ -82,6 +96,11 @@ const NEW_DATABASE = {
   statusKeys: ['created', 'in_progress', 'waiting', 'on_hold', 'cancelled', 'done', 'question', 'blocked'],
   /** Fields a template may set that a new database has (by name). */
   fields: ['Type', 'Context'],
+  /** Their choices. */
+  choices: {
+    type: ['Call', 'Email', 'Errand', 'Meeting', 'Other'],
+    context: ['Computer', 'Home', 'Office', 'Phone', 'Other'],
+  },
 };
 
 const RELATIVE_DATE_RE = /^([+-])(\d{1,4})d(?: ([01]\d|2[0-3]):([0-5]\d))?$/;
@@ -695,7 +714,42 @@ function checkPage(part, at, report) {
 }
 
 /** What only the whole template can say (its shape already checked by the schema). */
+/** What makes a file a whole database: its root a plain folder, its names used once, what it names there. */
+function checkDatabase(t, keys, priorities, report) {
+  const d = t.database;
+  const r = t.root;
+  if (r.type !== 'list' || r.parts?.length || !r.children?.length)
+    report.error(['root'], 'a database\'s root is a folder: "type": "list", no parts, with the database\'s items as its children');
+  if (r.key !== undefined) report.error(['root', 'key'], 'a database\'s root has no key: a new database has only what is in it');
+  if (t.questions?.some((q) => q.kind === 'list'))
+    report.error(['questions'], 'a database asks for no list of the person\'s: a new one has none yet');
+  if (d.start !== undefined && (!keys.has(d.start) || keys.get(d.start).what === 'task'))
+    report.error(['database', 'start'], `no item of the database has the key "${d.start}"`);
+  const twice = (names, at) => {
+    const seen = new Set();
+    for (const n of names) {
+      if (seen.has(fold(n))) report.error(at, `the name "${n}" is used twice`);
+      seen.add(fold(n));
+    }
+  };
+  twice((d.fields ?? []).map((f) => f.name), ['database', 'fields']);
+  (d.fields ?? []).forEach((f, i) => {
+    const choices = ['select', 'multi_select', 'tags'].includes(f.type);
+    if (choices) twice((f.options ?? []).map((o) => o.name), ['database', 'fields', i, 'options']);
+    else if (f.options) report.error(['database', 'fields', i, 'options'], 'only a field with choices has options');
+  });
+  if (d.priorities) twice(priorities, ['database', 'priorities']);
+  twice((d.filters ?? []).map((f) => f.name), ['database', 'filters']);
+  (d.filters ?? []).forEach((f, i) => {
+    if (![...priorities, ...(d.priorities ? [] : NEW_DATABASE.priority)].some((p) => fold(p) === fold(f.priority)))
+      report.error(['database', 'filters', i, 'priority'], `the database has no priority "${f.priority}"`);
+  });
+}
+
 function meaning(t, report) {
+  /** What a new database made from this one has: its own names of priorities, and its custom fields. */
+  const priorities = t.database?.priorities?.map((p) => p.name) ?? NEW_DATABASE.priority;
+  const ownFields = (t.database?.fields ?? []).map((f) => f.name);
   /** key → { what: 'list' | 'node' | 'spreadsheet' | 'task', name, at } */
   const keys = new Map();
   /** Where placeholders are filled in (paths as text). */
@@ -739,7 +793,7 @@ function meaning(t, report) {
     }
     const p = relativeProblem(task.hide_until, false);
     if (p) report.error([...at, 'hide_until'], p);
-    if (task.priority !== undefined && !known(NEW_DATABASE.priority, NEW_DATABASE.priority.map(fold), task.priority))
+    if (task.priority !== undefined && !known(priorities, NEW_DATABASE.priority.map(fold), task.priority))
       report.warn([...at, 'priority'], `a new database has no priority "${task.priority}": it is left out there`);
     if (task.status !== undefined && !known(NEW_DATABASE.status, NEW_DATABASE.statusKeys, task.status))
       report.warn([...at, 'status'], `a new database has no status "${task.status}": it is left out there`);
@@ -759,7 +813,17 @@ function meaning(t, report) {
           const q = relativeProblem(value[end], true);
           if (q) report.error([...fat, end], q);
         }
-      if (!NEW_DATABASE.fields.some((f) => fold(f) === fold(name)) && !fieldsWarned.has(fold(name))) {
+      const own = (t.database?.fields ?? []).find((f) => fold(f.name) === fold(name));
+      if (own?.options)
+        for (const v of Array.isArray(value) ? value : [value])
+          if (!own.options.some((o) => fold(o.name) === fold(String(v))))
+            report.error(fat, `"${v}" is not a choice of the database's field "${own.name}"`);
+      const builtIn = NEW_DATABASE.choices[fold(name)];
+      if (!own && builtIn && typeof value === 'string' && !known(builtIn, [], value))
+        report.warn(fat, `a new database's ${name} has no choice "${value}": it is left out there`);
+      if (t.database && !own && !builtIn) {
+        report.error(fat, `the database has no field "${name}": add it to database.fields`);
+      } else if (![...NEW_DATABASE.fields, ...ownFields].some((f) => fold(f) === fold(name)) && !fieldsWarned.has(fold(name))) {
         fieldsWarned.add(fold(name));
         report.warn(
           fat,
@@ -815,6 +879,7 @@ function meaning(t, report) {
   };
 
   walkNode(t.root, ['root'], 0);
+  if (t.database) checkDatabase(t, keys, priorities, report);
   if (nodes > LIMITS.nodes) report.error(null, `a template holds at most ${LIMITS.nodes} items (this one ${nodes})`);
   if (tasks > LIMITS.tasks) report.error(null, `a template holds at most ${LIMITS.tasks} tasks (this one ${tasks})`);
 
@@ -1047,19 +1112,25 @@ function pngSize(bytes) {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
-function checkTemplate(id, validate, categoryIds, features) {
+function checkTemplate(id, validate, categoryIds, features, kind) {
+  const { dir: TEMPLATES_DIR, file: TEMPLATE_FILE } = kind;
   const dir = join(ROOT, TEMPLATES_DIR, id);
   const rel = `${TEMPLATES_DIR}/${id}/${TEMPLATE_FILE}`;
   const report = new Report(rel);
   const entry = { id, report, template: null, bytes: null, counts: null, preview: null };
 
-  // the folder: template.json and an optional preview.png
+  // the folder: template.json and an optional preview.png (a database of a license of its own: its LICENSE too)
   const files = readdirSync(dir).filter((f) => !SYSTEM_FILES.has(f));
   for (const f of files)
-    if (f !== TEMPLATE_FILE && f !== PREVIEW.file)
+    if (
+      f !== TEMPLATE_FILE &&
+      f !== PREVIEW.file &&
+      !(f === PAGE_FILE && kind === DATABASES) &&
+      !(f === 'LICENSE' && kind === DATABASES && OWN_LICENSES[id])
+    )
       report.error(
         null,
-        `${TEMPLATES_DIR}/${id}/${f}: only ${TEMPLATE_FILE} and ${PREVIEW.file} belong in a template's folder`,
+        `${TEMPLATES_DIR}/${id}/${f}: only ${TEMPLATE_FILE} and ${PREVIEW.file} belong in a ${kind.word}'s folder`,
       );
   if (!files.includes(TEMPLATE_FILE)) {
     report.error(null, `${TEMPLATE_FILE} is missing`);
@@ -1099,6 +1170,20 @@ function checkTemplate(id, validate, categoryIds, features) {
         report.warn(path, `an e-mail address: ${m[0]} (no personal data in a public template)`);
   });
 
+  // the website's page: made from this very file
+  if (kind === DATABASES) {
+    let page = null;
+    try {
+      page = JSON.parse(readFileSync(join(dir, PAGE_FILE), 'utf8'));
+    } catch {
+      // none, or not JSON
+    }
+    if (page?.format !== 'stdl-database-page' || page.id !== id)
+      report.warn(null, `${TEMPLATES_DIR}/${id}/${PAGE_FILE} is missing: Dextronet adds it (dextronet.com/databases)`);
+    else if (page.sha256 !== createHash('sha256').update(bytes).digest('hex'))
+      report.warn(null, `${TEMPLATES_DIR}/${id}/${PAGE_FILE} is of another version: Dextronet makes it again`);
+  }
+
   if (newerThings(raw, report)) return entry;
   const shaped = validate(raw);
   if (!shaped) for (const line of schemaErrors(validate.errors ?? [])) report.errors.push(line);
@@ -1111,8 +1196,13 @@ function checkTemplate(id, validate, categoryIds, features) {
       ['category'],
       `"${raw.category}" is not a category of ${CATEGORIES_FILE} (${[...categoryIds].join(', ')}); suggest a new one in the pull request`,
     );
-  if (typeof raw.license === 'string' && raw.license !== LICENSE)
-    report.error(['license'], `templates of this catalog are ${LICENSE}`);
+  const license = (kind === DATABASES && OWN_LICENSES[id]) || LICENSE;
+  if (typeof raw.license === 'string' && raw.license !== license)
+    report.error(['license'], `${kind.word}s of this catalog are ${license}`);
+  if (kind === DATABASES && raw.database === undefined)
+    report.error(['database'], 'is missing: a file here is a whole database ("database": {} at the least)');
+  if (kind === TEMPLATES && raw.database !== undefined)
+    report.error(['database'], 'a whole database belongs in databases/<id>/database.json');
   const needed = checkAppVersion(raw, features, report);
 
   // the preview picture
@@ -1121,6 +1211,8 @@ function checkTemplate(id, validate, categoryIds, features) {
     report.error(['preview'], `the catalog's preview is a PNG named "${PREVIEW.file}"`);
   else if (raw.preview !== undefined && !hasPreview)
     report.error(['preview'], `${TEMPLATES_DIR}/${id}/${PREVIEW.file} is missing`);
+  else if (raw.preview === undefined && !hasPreview && kind === DATABASES)
+    report.error(['preview'], `a database needs a picture: ${TEMPLATES_DIR}/${id}/${PREVIEW.file} (CONTRIBUTING.md)`);
   else if (raw.preview === undefined && hasPreview)
     report.error(null, `${TEMPLATES_DIR}/${id}/${PREVIEW.file} is there: add "preview": "${PREVIEW.file}" to the template`);
   if (hasPreview) {
@@ -1152,7 +1244,7 @@ function checkTemplate(id, validate, categoryIds, features) {
 
 // ---- the catalog ----------------------------------------------------------------------------------------------------
 
-function catalogOf(entries, categories) {
+function catalogOf(entries, categories, kind, featured) {
   const templates = entries
     .map(({ template: t, bytes, counts, preview, id }) => ({
       id: t.id,
@@ -1171,7 +1263,7 @@ function catalogOf(entries, categories) {
       hasQuestions: (t.questions?.length ?? 0) > 0,
       needs: counts.needs,
       edition: counts.needs.length ? 'pro' : 'free',
-      file: `${TEMPLATES_DIR}/${id}/${TEMPLATE_FILE}`,
+      file: `${kind.dir}/${id}/${kind.file}`,
       size: bytes.length,
       sha256: createHash('sha256').update(bytes).digest('hex'),
       preview,
@@ -1182,17 +1274,39 @@ function catalogOf(entries, categories) {
       return x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
   return {
-    format: 'stdl-template-catalog',
+    format: `stdl-${kind.word}-catalog`,
     schema: 1,
     generated: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     categories: categories.map((c) => ({ id: c.id, name: c.name, description: c.description })),
-    templates,
+    ...(featured ? { featured } : {}),
+    [kind.dir]: templates,
   };
 }
 
-/** Writes catalog.json when anything but `generated` changed; true when it wrote. */
-function writeCatalog(catalog) {
-  const file = join(ROOT, CATALOG_FILE);
+/** featured.json: the ids of the featured databases, in their order (Dextronet's choice). */
+function readFeatured(report, ids) {
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync(join(ROOT, FEATURED_FILE), 'utf8'));
+  } catch (e) {
+    report.error(null, `cannot be read: ${e.message}`);
+    return [];
+  }
+  const list = isObj(raw) ? raw.databases : null;
+  if (!Array.isArray(list) || !list.every((x) => typeof x === 'string')) {
+    report.error(['databases'], 'must be a list of database ids');
+    return [];
+  }
+  list.forEach((id, i) => {
+    if (!ids.includes(id)) report.error(['databases', i], `there is no databases/${id}/`);
+    if (list.indexOf(id) !== i) report.error(['databases', i], `"${id}" is there twice`);
+  });
+  return list;
+}
+
+/** Writes an index when anything but `generated` changed; true when it wrote. */
+function writeCatalog(name, catalog) {
+  const file = join(ROOT, name);
   const without = (c) => JSON.stringify({ ...c, generated: undefined });
   if (existsSync(file)) {
     try {
@@ -1237,22 +1351,33 @@ function main() {
   const features = readFeatures(featuresReport);
   const validate = loadValidator();
 
-  const folder = join(ROOT, TEMPLATES_DIR);
-  const loose = new Report(`${TEMPLATES_DIR}/`);
-  const ids = [];
-  if (existsSync(folder))
-    for (const f of readdirSync(folder).sort()) {
-      if (SYSTEM_FILES.has(f)) continue;
-      if (statSync(join(folder, f)).isDirectory()) ids.push(f);
-      else loose.error(null, `${TEMPLATES_DIR}/${f}: only template folders belong here (templates/<id>/${TEMPLATE_FILE})`);
-    }
-
-  console.log(`Checking ${ids.length} template${ids.length === 1 ? '' : 's'} against ${SCHEMA_FILE}\n`);
-  const entries = ids.map((id) => checkTemplate(id, validate, categoryIds, features));
+  const looseReports = [];
+  /** The folders of a kind, checked. */
+  const read = (kind) => {
+    const folder = join(ROOT, kind.dir);
+    const loose = new Report(`${kind.dir}/`);
+    const ids = [];
+    if (existsSync(folder))
+      for (const f of readdirSync(folder).sort()) {
+        if (SYSTEM_FILES.has(f)) continue;
+        if (statSync(join(folder, f)).isDirectory()) ids.push(f);
+        else loose.error(null, `${kind.dir}/${f}: only ${kind.word} folders belong here (${kind.dir}/<id>/${kind.file})`);
+      }
+    if (loose.errors.length) looseReports.push(loose);
+    console.log(`Checking ${ids.length} ${kind.word}${ids.length === 1 ? '' : 's'} against ${SCHEMA_FILE}`);
+    return ids.map((id) => checkTemplate(id, validate, categoryIds, features, kind));
+  };
+  const templates = read(TEMPLATES);
+  const databases = read(DATABASES);
+  console.log('');
+  const entries = [...templates, ...databases];
+  const featuredReport = new Report(FEATURED_FILE);
+  const featured = readFeatured(featuredReport, databases.map((e) => e.id));
   const reports = [
     categoriesReport,
     featuresReport,
-    ...(loose.errors.length ? [loose] : []),
+    featuredReport,
+    ...looseReports,
     ...entries.map((e) => e.report),
   ];
   for (const r of reports) print(r);
@@ -1262,18 +1387,21 @@ function main() {
   const links = reports.reduce((n, r) => n + r.links.length, 0);
   const bad = entries.filter((e) => e.report.errors.length).length;
   console.log(
-    `${entries.length - bad} template${entries.length - bad === 1 ? '' : 's'} ok, ${bad} with errors; ` +
+    `${entries.length - bad} files ok, ${bad} with errors; ` +
       `${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'}, ` +
       `${links} link${links === 1 ? '' : 's'} to review.`,
   );
   if (errors) {
-    if (catalogMode) console.log(`${CATALOG_FILE} was not written: fix the errors first.`);
+    if (catalogMode) console.log(`${CATALOG_FILE} and ${DATABASES_FILE} were not written: fix the errors first.`);
     process.exitCode = 1;
     return;
   }
   if (catalogMode) {
-    const wrote = writeCatalog(catalogOf(entries, categories));
-    console.log(wrote ? `Wrote ${CATALOG_FILE}.` : `${CATALOG_FILE} is up to date.`);
+    for (const [name, catalog] of [
+      [CATALOG_FILE, catalogOf(templates, categories, TEMPLATES)],
+      [DATABASES_FILE, catalogOf(databases, categories, DATABASES, featured)],
+    ])
+      console.log(writeCatalog(name, catalog) ? `Wrote ${name}.` : `${name} is up to date.`);
   }
 }
 

@@ -1,0 +1,502 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "home-and-family",
+  "name": "Home & Family",
+  "description": "Everything a household has to remember: chores that repeat, groceries, meals, bills, school, birthdays and gifts, car and home maintenance, and the papers you search for once a year.\n\nNames, dates and amounts are examples.",
+  "category": "home",
+  "tags": [
+    "family",
+    "household",
+    "chores",
+    "groceries",
+    "bills"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "fields": [
+      {
+        "name": "Who",
+        "type": "select",
+        "options": [
+          {
+            "name": "Alex",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Sam",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Kids",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Everyone",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Amount",
+        "type": "currency"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Home & Family",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Chores",
+        "icon": "stdl:1245",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Take out the trash",
+                "fields": {
+                  "Who": "Alex"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2
+                  ],
+                  "time": "19:00"
+                }
+              },
+              {
+                "title": "Laundry",
+                "fields": {
+                  "Who": "Everyone"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    3,
+                    6
+                  ]
+                }
+              },
+              {
+                "title": "Vacuum the living room",
+                "fields": {
+                  "Who": "Sam"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "10:00"
+                }
+              },
+              {
+                "title": "Water the plants",
+                "fields": {
+                  "Who": "Kids"
+                },
+                "repeat": {
+                  "every": "day",
+                  "interval": 3
+                }
+              },
+              {
+                "title": "Clean the fridge",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Who": "Alex"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Groceries",
+        "icon": "stdl:1034",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Fruit and vegetables",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Apples"
+                  },
+                  {
+                    "title": "Bananas"
+                  },
+                  {
+                    "title": "Tomatoes"
+                  },
+                  {
+                    "title": "Carrots"
+                  },
+                  {
+                    "title": "Salad"
+                  }
+                ]
+              },
+              {
+                "title": "Milk and eggs"
+              },
+              {
+                "title": "Bread"
+              },
+              {
+                "title": "Pasta and rice"
+              },
+              {
+                "title": "Something for Friday’s dinner"
+              },
+              {
+                "title": "Cat food"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Meals",
+        "icon": "stdl:97",
+        "children": [
+          {
+            "type": "memo",
+            "name": "This Week’s Menu",
+            "icon": "stdl:1009",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "| Day | Dinner |\n| --- | --- |\n| Monday | Pasta with tomato sauce |\n| Tuesday | Soup and bread |\n| Wednesday | Chicken with rice |\n| Thursday | Leftovers |\n| Friday | Homemade pizza |\n| Saturday | Out, or something new |\n| Sunday | Roast vegetables |\n"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Family Favorites",
+            "icon": "stdl:93",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Homemade pizza"
+                  },
+                  {
+                    "title": "Pancakes"
+                  },
+                  {
+                    "title": "Chicken soup"
+                  },
+                  {
+                    "title": "Tacos"
+                  },
+                  {
+                    "title": "Vegetable curry"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Bills",
+        "icon": "stdl:40",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Rent or mortgage",
+                "priority": "Highest",
+                "fields": {
+                  "Amount": 1250
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              },
+              {
+                "title": "Electricity",
+                "fields": {
+                  "Amount": 85
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 10
+                }
+              },
+              {
+                "title": "Internet and phones",
+                "fields": {
+                  "Amount": 70
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 15
+                }
+              },
+              {
+                "title": "Car insurance",
+                "due": "+40d",
+                "fields": {
+                  "Amount": 420
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "School & Activities",
+        "icon": "stdl:32",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sign the permission slip for the field trip",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Who": "Alex"
+                }
+              },
+              {
+                "title": "Parents’ evening",
+                "due": "+8d 18:00",
+                "fields": {
+                  "Who": "Everyone",
+                  "Type": "Meeting"
+                }
+              },
+              {
+                "title": "Swimming lesson",
+                "fields": {
+                  "Who": "Kids"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    4
+                  ],
+                  "time": "16:30"
+                }
+              },
+              {
+                "title": "New sneakers for gym class",
+                "due": "+6d",
+                "fields": {
+                  "Type": "Errand"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Birthdays & Gifts",
+        "icon": "stdl:1038",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Birthdays",
+            "icon": "stdl:1038",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Grandma’s birthday: call and send flowers",
+                    "due": "+18d",
+                    "fields": {
+                      "Type": "Call"
+                    }
+                  },
+                  {
+                    "title": "Plan the kids’ party",
+                    "due": "+30d",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Guest list"
+                      },
+                      {
+                        "title": "Invitations"
+                      },
+                      {
+                        "title": "Cake"
+                      },
+                      {
+                        "title": "Games"
+                      },
+                      {
+                        "title": "Small gifts to take home"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Gift Ideas",
+            "icon": "stdl:209",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "A photo book for Grandma"
+                  },
+                  {
+                    "title": "A board game for the cousins"
+                  },
+                  {
+                    "title": "Concert tickets"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "House & Car",
+        "icon": "stdl:77",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Change the furnace filter",
+                "fields": {
+                  "Who": "Sam"
+                },
+                "repeat": {
+                  "every": "month",
+                  "interval": 3,
+                  "day": 1
+                }
+              },
+              {
+                "title": "Test the smoke alarms",
+                "repeat": {
+                  "every": "month",
+                  "interval": 6,
+                  "day": 1
+                }
+              },
+              {
+                "title": "Car service",
+                "due": "+25d",
+                "fields": {
+                  "Type": "Call"
+                }
+              },
+              {
+                "title": "Fix the squeaky door",
+                "priority": "Low"
+              },
+              {
+                "title": "Clean the gutters",
+                "due": "+35d",
+                "estimate_minutes": 120
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Papers",
+        "icon": "stdl:54",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Where Things Are",
+            "icon": "stdl:54",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- **Passports and birth certificates:** top drawer of the desk\n- **Warranties and manuals:** green folder in the hallway\n- **Spare keys:** with the neighbors\n- **Water shut-off valve:** in the basement, behind the shelf\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Emergency Numbers",
+            "icon": "stdl:114",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "| Who | Number |\n| --- | --- |\n| Family doctor | 555-0110 |\n| Dentist | 555-0121 |\n| Vet | 555-0137 |\n| Plumber | 555-0149 |\n| Neighbors | 555-0155 |\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

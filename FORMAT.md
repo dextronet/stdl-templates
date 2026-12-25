@@ -1,11 +1,12 @@
 # The template format, v1
 
-A template is one JSON file, `template.json`. It holds one tree item (a To-Do List, a List, a memo, a Document, a spreadsheet or a Mini App) with everything in it: its tasks, its text, its sub-items to any depth, and the automations that work on them. The app makes all of it again, in the user's database, when they use the template.
+A template is one JSON file, `template.json` (a [whole database](#a-whole-database): `database.json`). It holds one tree item (a To-Do List, a List, a memo, a Document, a spreadsheet or a Mini App) with everything in it: its tasks, its text, its sub-items to any depth, and the automations that work on them. The app makes all of it again, in the user's database, when they use the template.
 
 The exact rules are in the JSON Schema, [`schema/stdl-template.schema.json`](schema/stdl-template.schema.json). This page explains them for people who write or edit templates. The easiest way to make a template is in the app (see [CONTRIBUTING.md](CONTRIBUTING.md)). You can also write the file by hand, or fix one, with this page.
 
 - [A small example](#a-small-example)
 - [The top level](#the-top-level)
+- [A whole database](#a-whole-database)
 - [Items](#items)
 - [Parts](#parts)
 - [Tasks](#tasks)
@@ -81,10 +82,46 @@ Two kinds of text appear below:
 | `minAppVersion` | yes | The oldest app version that makes it whole, like `12.0.0`. The app writes it for you: see [Versions](#versions). |
 | `preview` | no | The file name of a picture beside the template (`.png`, `.jpg`, `.jpeg` or `.webp`). In this catalog: `preview.png`. |
 | `questions` | no | Up to 10 [questions](#questions-and-placeholders) asked before the template is used. |
+| `database` | no | Makes the file a [whole database](#a-whole-database). Needs app version `12.0.2`. |
 | `root` | yes | The top [item](#items). |
 | `automations` | no | Up to 50 [automations](#automations). |
 
 No other fields are allowed, at the top or anywhere else.
+
+## A whole database
+
+A file with a `database` section is a whole database. **New Database…** makes a new database of it: everything inside the `root` goes to the top of the new database's tree, and the root itself is left out. **Add to This Database** makes the root as a folder in the open database, with everything in it and with its custom fields.
+
+```json
+"database": {
+  "start": "pipeline",
+  "fields": [
+    { "name": "Client", "type": "text", "description": "Who the work is for" },
+    { "name": "Stage", "type": "select", "options": [{ "name": "Offer", "color": "#1976D2" }, { "name": "Won" }] }
+  ],
+  "priorities": [
+    { "name": "Urgent", "color": "#D32F2F" }, { "name": "High", "color": "#F57C00" },
+    { "name": "Normal" }, { "name": "Low" }, { "name": "Someday" }
+  ],
+  "filters": [{ "name": "Urgent only", "priority": "Urgent" }]
+},
+"root": { "type": "list", "name": "Freelancer", "children": [ … ] }
+```
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `start` | no | The [key](#keys-and-references) of the item a new database opens with. Without it: the first one. |
+| `fields` | no | The custom fields its tasks use, in their order: up to 30, each with a `name` of its own, a `type`, an optional `description` and, for a field with choices, up to 100 `options` with a `name` and an optional `color`. |
+| `priorities` | no | The five priorities by name, the highest first, each with an optional `color`. All five or none. Without it: Highest, High, Medium, Low, Lowest. |
+| `filters` | no | Up to 20 saved filters: each shows the tasks of one `priority`. |
+
+The types of fields: `text`, `long_text`, `number`, `percent`, `currency`, `rating`, `checkbox`, `email`, `phone`, `url`, `date`, `datetime`, `date_range`, `duration`, `select`, `multi_select`, `tags` and `location`. Colors are written `#RRGGBB`.
+
+- The `root` is a folder: a `list` without `parts` and without a `key`, with at least one item in `children`.
+- Every new database has a To-Do List **Inbox**. A To-Do List named `Inbox` right under the root becomes that one, with its tasks.
+- `start`, `priorities` and `filters` are for a new database only. In **Add to This Database**, priorities are [matched by name](#priorities-statuses-and-fields-matched-by-name), as in any template.
+- A database can ask questions, but not for [one of the user's lists](#a-question-that-picks-a-list): a new database has none yet.
+- `database` may be empty (`{}`), when the tasks need nothing of their own.
 
 ## Items
 
@@ -144,10 +181,25 @@ A folder (a List with children and no tasks) needs no `parts`, and an empty memo
 | `estimate_minutes` | no | The time estimate in minutes, 0 to 1,000,000. |
 | `percent` | no | % Done, 0 to 100. The status Done sets 100 by itself. Needs app version `12.0.1`. |
 | `fields` | no | Other fields by name: `{ "Type": "Call" }`. Up to 50. |
+| `repeat` | no | How often it [repeats](#tasks-that-repeat). Needs app version `12.0.2`. |
 | `subtask_order` | no | `"manual"`: the subtasks stay in the order given; `"sorted"`: by the list's sort. |
 | `subtasks` | no | Its subtasks, which are tasks too. |
 
 A task without `priority` or `status` gets the database's defaults. Saving an item as a template keeps no done state and no assignees (see [What v1 does not keep](#what-v1-does-not-keep)).
+
+### Tasks that repeat
+
+`repeat` makes a task come back after it is done:
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `every` | yes | `"day"`, `"week"` or `"month"`. |
+| `interval` | no | Every so many days, weeks or months, 1 to 365. Without it: 1. |
+| `weekdays` | no | Only with `"week"`: the days, `1` for Monday to `7` for Sunday. |
+| `day` | no | Only with `"month"`: the day of the month, 1 to 31. |
+| `time` | no | The time of day it is due, like `09:00`. |
+
+`{ "every": "week", "weekdays": [1, 4] }` is every Monday and Thursday; `{ "every": "month", "day": 1 }` is the first of every month. Leave `due` out: the task is due the first time it comes round, counted from the day the template is used.
 
 ## Priorities, statuses and fields: matched by name
 
@@ -437,6 +489,8 @@ An automation's `due` and `start` are always relative, like every date in a temp
 | Parts of an item | 20 |
 | Fields of a task | 50 |
 | Questions | 10 |
+| Custom fields of a database | 30, each with up to 100 choices |
+| Saved filters of a database | 20 |
 | Automations | 50, each with up to 10 steps |
 | A memo's or a Document's Markdown | 1,000,000 characters |
 | A Document's blocks | 20,000 |
@@ -452,11 +506,14 @@ A template holds no one's personal data and nothing that belongs to one database
 - people: assignees and people fields;
 - comments and discussions;
 - attachments, and pictures and files in notes, memos, Documents and spreadsheets;
-- reminders and recurrences;
+- reminders;
+- a repeat with an end or with rules of its own (a plain one is kept: [Tasks that repeat](#tasks-that-repeat));
 - whether a task is done: tasks are saved without it, and archived tasks are not saved at all;
 - Rules for AI and project task keys;
 - automations that reach outside the item or ask an AI agent;
 - references to items outside the saved item: a mention becomes plain text, and a table or a live task list loses it.
+
+A whole database saved as a file also leaves out its contacts, choices added to the built-in fields (such as a status of your own), and saved filters of anything but one priority.
 
 ## "Needs a newer version of the app"
 
@@ -474,7 +531,7 @@ Besides its own `version`, a template has two version fields:
 - `schema` is the version of the format: `1`, the format on this page. It goes up only if the format changes so much that older apps can't read it at all.
 - `minAppVersion` is the oldest version of Swift To-Do List that makes the template whole. New kinds of items, questions, automations and fields come with new app versions, within format `1`. An app older than `minAppVersion` says the template needs a newer version of the app, instead of calling it broken.
 
-You don't have to work `minAppVersion` out. When you save or export a template, the app writes the oldest version that has everything the template uses, not its own version, so a template that uses nothing new still works in older apps. The catalog's check does the same with [`schema/feature-versions.json`](schema/feature-versions.json), the list of the app version that first reads each thing a template may hold. It refuses a template whose `minAppVersion` is too low, naming what needs a later version and the version to set, and warns when `minAppVersion` is higher than needed. Today, [Mini Apps](#mini-apps) and a task's `percent` need `12.0.1`; everything else on this page needs `12.0.0`.
+You don't have to work `minAppVersion` out. When you save or export a template, the app writes the oldest version that has everything the template uses, not its own version, so a template that uses nothing new still works in older apps. The catalog's check does the same with [`schema/feature-versions.json`](schema/feature-versions.json), the list of the app version that first reads each thing a template may hold. It refuses a template whose `minAppVersion` is too low, naming what needs a later version and the version to set, and warns when `minAppVersion` is higher than needed. Today, a [whole database](#a-whole-database) and a task's `repeat` need `12.0.2`, [Mini Apps](#mini-apps) and a task's `percent` need `12.0.1`, and everything else on this page needs `12.0.0`.
 
 ## Text is data
 
@@ -491,20 +548,22 @@ Some things a template can hold work only in Swift To-Do List Pro and Team:
 
 A template that holds any of them is marked **Pro and Team** in the app. In the free edition, the app asks the user to upgrade when they use it; keeping it among their own templates is fine. Spreadsheets with ordinary formulas, tasks, memos and Documents of text are for every edition.
 
-The catalog's check writes this into `catalog.json` for each template: `needs`, the list of what it holds (`["formulas", "live-data", "automations", "mini-apps"]`), and `edition`, `"pro"` when it needs any of them, else `"free"`. The app checks the template file itself too.
+The catalog's check writes this into `catalog.json` (a database's into `databases.json`) for each template: `needs`, the list of what it holds (`["formulas", "live-data", "automations", "mini-apps"]`), and `edition`, `"pro"` when it needs any of them, else `"free"`. The app checks the template file itself too.
 
 ## The catalog's own rules
 
 `npm run check` checks everything on this page that the app checks, and a little more for this catalog:
 
-- the folder's name is the template's `id`, and the folder holds only `template.json` and `preview.png`;
-- the `category` is in `categories.json`, and the `license` is `CC-BY-4.0`;
+- the folder's name is the template's `id`, and the folder holds only `template.json` (a whole database: `database.json`) and `preview.png` (a database's folder also `page.json`, which Dextronet makes from it for the website);
+- a whole database is in `databases/`, everything else in `templates/`;
+- the `category` is in `categories.json`, and the `license` is `CC-BY-4.0` (Dextronet's own Swift Mind Freedom keeps all rights);
 - every reference names a key of the right kind, including a Document's, and every `@list:<key>` a list question;
 - every `{{placeholder}}` has a question;
 - `minAppVersion` is at least the app version of everything the template uses ([Versions](#versions));
 - automations use relative dates only;
 - no pictures in Documents or spreadsheets;
 - a Mini App's page loads nothing from the internet, and every list and field its settings name is in its `lists`;
-- the preview is a PNG of 1200 × 750 pixels, at most 300 KB.
+- the preview is a PNG of 1200 × 750 pixels, at most 300 KB; a whole database needs one;
+- every id in `featured.json` is a database of this catalog, and a suggestion doesn't change that file.
 
-It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers. `npm run catalog` writes each template's [Pro and Team](#pro-and-team) marks into `catalog.json`.
+It also warns about priorities, statuses and fields that a new database does not have, and lists every link and e-mail address it finds, for the reviewers. `npm run catalog` writes each template's [Pro and Team](#pro-and-team) marks into `catalog.json`, and each database's into `databases.json`.

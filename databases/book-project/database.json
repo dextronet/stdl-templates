@@ -1,0 +1,600 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "book-project",
+  "name": "Book Project",
+  "description": "Write a book, chapter by chapter: an outline with word counts, characters and places or sources, a writing habit, research, and the way from the first draft to a printed book.\n\nIt fits a novel best; for non-fiction, use Characters for the people you interview.",
+  "category": "projects",
+  "tags": [
+    "writing",
+    "book",
+    "novel",
+    "author",
+    "manuscript"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "chapters",
+    "fields": [
+      {
+        "name": "Draft",
+        "type": "select",
+        "options": [
+          {
+            "name": "Outline",
+            "color": "#868E96"
+          },
+          {
+            "name": "First",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Second",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Final",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Words",
+        "type": "number"
+      },
+      {
+        "name": "Place in the story",
+        "type": "select",
+        "options": [
+          {
+            "name": "Beginning",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Middle",
+            "color": "#E8590C"
+          },
+          {
+            "name": "End",
+            "color": "#E03131"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Book Project",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Writing Habit",
+        "icon": "stdl:274",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Write 500 words",
+                "priority": "High",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "07:00"
+                }
+              },
+              {
+                "title": "Count the words and update the outline",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "chapters",
+        "type": "todo_list",
+        "name": "Chapters",
+        "icon": "stdl:19",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "1. The letter",
+                "status": "Done",
+                "percent": 100,
+                "fields": {
+                  "Draft": "Second",
+                  "Words": 3200,
+                  "Place in the story": "Beginning"
+                },
+                "notes": "Nora finds a letter that was never sent."
+              },
+              {
+                "title": "2. The harbor",
+                "due": "+6d",
+                "status": "In progress",
+                "percent": 70,
+                "fields": {
+                  "Draft": "First",
+                  "Words": 2100,
+                  "Place in the story": "Beginning"
+                },
+                "notes": "She looks for the sender. First meeting with Elias."
+              },
+              {
+                "title": "3. The wrong name",
+                "due": "+16d",
+                "fields": {
+                  "Draft": "Outline",
+                  "Words": 0,
+                  "Place in the story": "Beginning"
+                }
+              },
+              {
+                "title": "4. The storm",
+                "due": "+26d",
+                "fields": {
+                  "Draft": "Outline",
+                  "Words": 0,
+                  "Place in the story": "Middle"
+                }
+              },
+              {
+                "title": "5. What Elias knew",
+                "due": "+36d",
+                "fields": {
+                  "Draft": "Outline",
+                  "Words": 0,
+                  "Place in the story": "Middle"
+                }
+              },
+              {
+                "title": "6. The last ferry",
+                "due": "+46d",
+                "fields": {
+                  "Draft": "Outline",
+                  "Words": 0,
+                  "Place in the story": "End"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Outline",
+        "icon": "stdl:1004",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Outline\n\n**In one sentence:** a woman finds an unsent letter and learns that her family’s story is not the one she was told.\n\n## Beginning\n\nNora’s ordinary life, the letter, the decision to look for its writer.\n\n## Middle\n\nThe island, the storm, a wrong suspicion.\n\n## End\n\nThe truth, and what she does with it.\n\n## Open questions\n\n- [ ] Why was the letter never sent?\n- [ ] What does Elias want?\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Characters",
+        "icon": "stdl:1258",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Nora",
+            "icon": "stdl:31",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Age:** 34\n\n**Wants:** to know the truth.\n\n**Needs:** to forgive.\n\n**Habit:** makes lists and loses them.\n\n**Voice:** short sentences, dry humor.\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Elias",
+            "icon": "stdl:30",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Age:** 61\n\n**Wants:** to be left alone.\n\n**Secret:** he knew the writer of the letter.\n\n**Habit:** repairs things nobody asked him to.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Places",
+        "icon": "stdl:266",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "- **The harbor:** gulls, diesel, a café with six tables\n- **The island:** one road, two families that don’t speak\n- **Nora’s kitchen:** yellow light, the drawer that sticks\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Research",
+        "icon": "stdl:1296",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "How long did mail to the island take in 1974?",
+                "due": "+5d"
+              },
+              {
+                "title": "Talk to someone who worked on a ferry",
+                "due": "+12d",
+                "fields": {
+                  "Type": "Call"
+                }
+              },
+              {
+                "title": "Visit the harbor early in the morning",
+                "priority": "Low"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Word Count",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Progress",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Chapter",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Goal",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Written",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Done",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "1. The letter",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 3200,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B2=0,0,C2/B2)",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "2. The harbor",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 2100,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B3=0,0,C3/B3)",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "3. The wrong name",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3500,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B4=0,0,C4/B4)",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "4. The storm",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B5=0,0,C5/B5)",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "5. What Elias knew",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3500,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B6=0,0,C6/B6)",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "6. The last ferry",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B7=0,0,C7/B7)",
+                        "s": 4
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B7)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C7)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=IF(B8=0,0,C8/B8)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 170
+                    },
+                    "1": {
+                      "w": 100
+                    },
+                    "2": {
+                      "w": 100
+                    },
+                    "3": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "To the Printed Book",
+        "icon": "stdl:1008",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Finish the first draft",
+                "due": "+60d",
+                "priority": "High"
+              },
+              {
+                "title": "Let it rest for two weeks",
+                "due": "+74d",
+                "start": "+60d"
+              },
+              {
+                "title": "Second draft",
+                "due": "+110d"
+              },
+              {
+                "title": "Three test readers",
+                "due": "+130d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Someone who reads this kind of book"
+                  },
+                  {
+                    "title": "Someone who never does"
+                  },
+                  {
+                    "title": "Someone who tells you the truth"
+                  }
+                ]
+              },
+              {
+                "title": "Editor",
+                "due": "+160d"
+              },
+              {
+                "title": "Cover and back text",
+                "due": "+170d"
+              },
+              {
+                "title": "Send it to publishers, or publish it yourself",
+                "due": "+190d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Lines & Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "“You can’t return a letter to someone who never sent it.”"
+              },
+              {
+                "title": "A lighthouse that is a library now"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

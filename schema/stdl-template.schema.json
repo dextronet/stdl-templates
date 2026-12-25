@@ -87,7 +87,10 @@
               },
               "kind": {
                 "type": "string",
-                "enum": ["text", "list"]
+                "enum": [
+                  "text",
+                  "list"
+                ]
               },
               "default": {
                 "type": "string",
@@ -100,9 +103,15 @@
                 "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
               }
             },
-            "required": ["key", "label"],
+            "required": [
+              "key",
+              "label"
+            ],
             "additionalProperties": false
           }
+        },
+        "database": {
+          "$ref": "#/$defs/TemplateDatabase"
         },
         "root": {
           "$ref": "#/$defs/TemplateNode"
@@ -133,6 +142,138 @@
       "title": "Swift To-Do List template",
       "description": "A tree item with everything it holds, made again from a template (format v1)."
     },
+    "TemplateDatabase": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "fields": {
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "long_text",
+                  "number",
+                  "percent",
+                  "currency",
+                  "rating",
+                  "checkbox",
+                  "email",
+                  "phone",
+                  "url",
+                  "date",
+                  "datetime",
+                  "date_range",
+                  "duration",
+                  "select",
+                  "multi_select",
+                  "tags",
+                  "location"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+              },
+              "options": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9A-Fa-f]{6}$"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "priorities": {
+          "minItems": 5,
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "filters": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+              },
+              "priority": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+              }
+            },
+            "required": [
+              "name",
+              "priority"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Makes the template a whole database: a new database gets the sub-items of the root (a folder without anything of its own) at the top of its tree. Holds the custom fields its tasks use and, for a new database only, the names of the five priorities, saved filters and the item shown first."
+    },
     "TemplateNode": {
       "type": "object",
       "properties": {
@@ -142,7 +283,14 @@
         },
         "type": {
           "type": "string",
-          "enum": ["todo_list", "list", "memo", "document", "spreadsheet", "mini_app"]
+          "enum": [
+            "todo_list",
+            "list",
+            "memo",
+            "document",
+            "spreadsheet",
+            "mini_app"
+          ]
         },
         "name": {
           "type": "string",
@@ -166,7 +314,10 @@
             },
             "task_order": {
               "type": "string",
-              "enum": ["sorted", "manual"]
+              "enum": [
+                "sorted",
+                "manual"
+              ]
             }
           },
           "additionalProperties": false
@@ -186,7 +337,10 @@
           }
         }
       },
-      "required": ["type", "name"],
+      "required": [
+        "type",
+        "name"
+      ],
       "additionalProperties": false,
       "description": "A tree item with its parts and its sub-items."
     },
@@ -207,7 +361,10 @@
               }
             }
           },
-          "required": ["kind", "tasks"],
+          "required": [
+            "kind",
+            "tasks"
+          ],
           "additionalProperties": false
         },
         {
@@ -223,7 +380,10 @@
               "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
             }
           },
-          "required": ["kind", "markdown"],
+          "required": [
+            "kind",
+            "markdown"
+          ],
           "additionalProperties": false
         },
         {
@@ -250,7 +410,9 @@
               }
             }
           },
-          "required": ["kind"],
+          "required": [
+            "kind"
+          ],
           "additionalProperties": false
         },
         {
@@ -268,7 +430,10 @@
               "additionalProperties": {}
             }
           },
-          "required": ["kind", "workbook"],
+          "required": [
+            "kind",
+            "workbook"
+          ],
           "additionalProperties": false
         },
         {
@@ -300,14 +465,22 @@
                   },
                   "see": {
                     "type": "string",
-                    "enum": ["nothing", "own", "everything"]
+                    "enum": [
+                      "nothing",
+                      "own",
+                      "everything"
+                    ]
                   },
                   "add": {
                     "type": "boolean"
                   },
                   "change": {
                     "type": "string",
-                    "enum": ["nothing", "own", "everything"]
+                    "enum": [
+                      "nothing",
+                      "own",
+                      "everything"
+                    ]
                   },
                   "fields": {
                     "type": "object",
@@ -323,12 +496,22 @@
                     }
                   }
                 },
-                "required": ["id", "list", "see", "add", "change", "fields"],
+                "required": [
+                  "id",
+                  "list",
+                  "see",
+                  "add",
+                  "change",
+                  "fields"
+                ],
                 "additionalProperties": false
               }
             }
           },
-          "required": ["kind", "html"],
+          "required": [
+            "kind",
+            "html"
+          ],
           "additionalProperties": false
         }
       ],
@@ -434,7 +617,10 @@
                     "pattern": "^([+-])(\\d{1,4})d(?: ([01]\\d|2[0-3]):([0-5]\\d))?$"
                   }
                 },
-                "required": ["from", "to"],
+                "required": [
+                  "from",
+                  "to"
+                ],
                 "additionalProperties": false
               }
             ]
@@ -442,7 +628,51 @@
         },
         "subtask_order": {
           "type": "string",
-          "enum": ["sorted", "manual"]
+          "enum": [
+            "sorted",
+            "manual"
+          ]
+        },
+        "repeat": {
+          "type": "object",
+          "properties": {
+            "every": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month"
+              ]
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "weekdays": {
+              "minItems": 1,
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7
+              }
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            }
+          },
+          "required": [
+            "every"
+          ],
+          "additionalProperties": false
         },
         "subtasks": {
           "maxItems": 5000,
@@ -452,7 +682,9 @@
           }
         }
       },
-      "required": ["title"],
+      "required": [
+        "title"
+      ],
       "additionalProperties": false,
       "description": "A task with its subtasks."
     },
@@ -476,7 +708,12 @@
                 },
                 "event": {
                   "type": "string",
-                  "enum": ["created", "completed", "changed", "moved"]
+                  "enum": [
+                    "created",
+                    "completed",
+                    "changed",
+                    "moved"
+                  ]
                 },
                 "lists": {
                   "maxItems": 50,
@@ -504,7 +741,10 @@
                   }
                 }
               },
-              "required": ["kind", "event"],
+              "required": [
+                "kind",
+                "event"
+              ],
               "additionalProperties": false
             },
             {
@@ -520,11 +760,20 @@
                 },
                 "which": {
                   "type": "string",
-                  "enum": ["open", "done", "all", "overdue", "today"]
+                  "enum": [
+                    "open",
+                    "done",
+                    "all",
+                    "overdue",
+                    "today"
+                  ]
                 },
                 "op": {
                   "type": "string",
-                  "enum": ["above", "below"]
+                  "enum": [
+                    "above",
+                    "below"
+                  ]
                 },
                 "value": {
                   "type": "integer",
@@ -532,7 +781,13 @@
                   "maximum": 1000000
                 }
               },
-              "required": ["kind", "list", "which", "op", "value"],
+              "required": [
+                "kind",
+                "list",
+                "which",
+                "op",
+                "value"
+              ],
               "additionalProperties": false
             },
             {
@@ -549,7 +804,11 @@
                 },
                 "op": {
                   "type": "string",
-                  "enum": ["above", "below", "changes"]
+                  "enum": [
+                    "above",
+                    "below",
+                    "changes"
+                  ]
                 },
                 "value": {
                   "type": "number"
@@ -598,11 +857,19 @@
                       ]
                     }
                   },
-                  "required": ["node_id", "sheet_id", "a1"],
+                  "required": [
+                    "node_id",
+                    "sheet_id",
+                    "a1"
+                  ],
                   "additionalProperties": false
                 }
               },
-              "required": ["kind", "formula", "op"],
+              "required": [
+                "kind",
+                "formula",
+                "op"
+              ],
               "additionalProperties": false
             },
             {
@@ -614,7 +881,10 @@
                 },
                 "field": {
                   "type": "string",
-                  "enum": ["due", "start"]
+                  "enum": [
+                    "due",
+                    "start"
+                  ]
                 },
                 "daysBefore": {
                   "type": "integer",
@@ -642,7 +912,12 @@
                   }
                 }
               },
-              "required": ["kind", "field", "daysBefore", "at"],
+              "required": [
+                "kind",
+                "field",
+                "daysBefore",
+                "at"
+              ],
               "additionalProperties": false
             },
             {
@@ -654,7 +929,11 @@
                 },
                 "every": {
                   "type": "string",
-                  "enum": ["day", "week", "month"]
+                  "enum": [
+                    "day",
+                    "week",
+                    "month"
+                  ]
                 },
                 "at": {
                   "type": "string",
@@ -671,7 +950,11 @@
                   "maximum": 31
                 }
               },
-              "required": ["kind", "every", "at"],
+              "required": [
+                "kind",
+                "every",
+                "at"
+              ],
               "additionalProperties": false
             }
           ]
@@ -725,7 +1008,11 @@
                     "pattern": "^[0-2]\\d:[0-5]\\d$"
                   }
                 },
-                "required": ["do", "list", "title"],
+                "required": [
+                  "do",
+                  "list",
+                  "title"
+                ],
                 "additionalProperties": false
               },
               {
@@ -778,7 +1065,9 @@
                     "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
-                "required": ["do"],
+                "required": [
+                  "do"
+                ],
                 "additionalProperties": false
               },
               {
@@ -798,7 +1087,10 @@
                     "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
-                "required": ["do", "text"],
+                "required": [
+                  "do",
+                  "text"
+                ],
                 "additionalProperties": false
               },
               {
@@ -814,7 +1106,10 @@
                     "maxLength": 1000
                   }
                 },
-                "required": ["do", "text"],
+                "required": [
+                  "do",
+                  "text"
+                ],
                 "additionalProperties": false
               },
               {
@@ -838,7 +1133,11 @@
                     "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}|@list:[a-z][a-z0-9_]{0,39})$"
                   }
                 },
-                "required": ["do", "agent", "text"],
+                "required": [
+                  "do",
+                  "agent",
+                  "text"
+                ],
                 "additionalProperties": false
               }
             ]
@@ -850,7 +1149,11 @@
           "maximum": 200
         }
       },
-      "required": ["name", "when", "then"],
+      "required": [
+        "name",
+        "when",
+        "then"
+      ],
       "additionalProperties": false,
       "description": "An automation of the template (no AI agent steps): its lists, tasks and spreadsheets are keys of the template (a list may be @list:<key>, the list a list question picks), the fields a \"changed\" trigger watches are names, its dates count from the day it runs (+1d). Made switched off."
     }

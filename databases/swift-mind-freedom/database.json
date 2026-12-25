@@ -1,0 +1,186 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "swift-mind-freedom",
+  "name": "Swift Mind Freedom",
+  "description": "The database of the Swift Mind Freedom system: a Work and a Personal area, each with a to-do list, an idea list and notes, five priorities of its own (Urgent, Current Focus, Do Soon, Do Later, Info/Maybe) and a saved filter for each. “About Swift Mind Freedom” explains how to use it.",
+  "category": "planning",
+  "tags": [
+    "productivity",
+    "system",
+    "priorities",
+    "focus"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "LicenseRef-Dextronet-All-Rights-Reserved",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "about",
+    "priorities": [
+      {
+        "name": "Urgent",
+        "color": "#FF8282"
+      },
+      {
+        "name": "Current Focus",
+        "color": "#FFFF00"
+      },
+      {
+        "name": "Do Soon",
+        "color": "#E6FF82"
+      },
+      {
+        "name": "Do Later",
+        "color": "#CDE6CD"
+      },
+      {
+        "name": "Info/Maybe",
+        "color": "#BEBEBE"
+      }
+    ],
+    "filters": [
+      {
+        "name": "Priority: Urgent",
+        "priority": "Urgent"
+      },
+      {
+        "name": "Priority: Current Focus",
+        "priority": "Current Focus"
+      },
+      {
+        "name": "Priority: Do Soon",
+        "priority": "Do Soon"
+      },
+      {
+        "name": "Priority: Do Later",
+        "priority": "Do Later"
+      },
+      {
+        "name": "Priority: Info/Maybe",
+        "priority": "Info/Maybe"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Swift Mind Freedom",
+    "children": [
+      {
+        "type": "memo",
+        "name": "Work",
+        "icon": "stdl:7",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "This is a \"Work\" memo.\n\nIn the tree, its sub-items are:\n\n- **To-Do List** for tasks (actions)\n- **Idea List** for non-tasks (everything non-actionable, such as ideas or misc. information)\n- **Notes** for storing information and reference material\n\nFeel free to edit this memo. For example, you can list your...\n\n**Current Top 3 Work Projects/Goals**:\n\n- My Project 1\n- My Project 2\n- My Project 3\n"
+          }
+        ],
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "To-Do List",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": []
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Idea List",
+            "icon": "stdl:10",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": []
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Notes",
+            "icon": "stdl:2",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Personal",
+        "icon": "stdl:30",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "This is a \"Personal\" memo.\n\nIn the tree, its sub-items are:\n\n- **To-Do List** for tasks (actions)\n- **Idea List** for non-tasks (everything non-actionable, such as ideas or misc. information)\n- **Notes** for storing information and reference material\n\nFeel free to edit this memo. For example, you can list your...\n\n**Current Top 3 Personal Projects/Goals**:\n\n- My Project 1\n- My Project 2\n- My Project 3\n"
+          }
+        ],
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "To-Do List",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": []
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Idea List",
+            "icon": "stdl:10",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": []
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Notes",
+            "icon": "stdl:2",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "about",
+        "type": "memo",
+        "name": "About Swift Mind Freedom",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "# Swift Mind Freedom\n\nSwift Mind Freedom is a method of using Swift To-Do List.\n\n- It helps you to **get and stay organized and stress-free**\n- It gives you **instant relief, total control and super efficiency**\n\nSwift Mind Freedom method is easy, simple, fun, and gives you **fast results**.\n\nIf you know the famous book Getting Things Done (GTD) by David Allen, you might be wondering how it compares with Swift Mind Freedom. Well, GTD is a good book, but it's also complex, tedious, and very difficult to fully implement.\n\nSwift Mind Freedom is a fresh alternative to GTD. Unlike GTD, it's easy, fun, and can be put into action very quickly.  It's also designed specifically for Swift To-Do List.\n\nYou can learn more about Swift Mind Freedom here:\n\n[**www.dextronet.com/swift-mind-freedom**](http://www.dextronet.com/swift-mind-freedom)\n\n# Meta Productivity\n\nOnce you are organized, the next step is to **increase your productivity**, **master your habits** and **eliminate procrastination**.\n\nMeta Productivity is the next level personal productivity training. Learn more at:\n\n[**www.dextronet.com/meta-productivity**](http://www.dextronet.com/meta-productivity)\n"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
-# Adding a template
+# Adding a template or a database
 
-Thank you for sharing a template! A good one saves many people the work of setting up the same lists. This page shows how to make one, check it and send it in.
+Thank you for sharing! A good template saves many people the work of setting up the same lists. This page shows how to make one, check it and send it in. For a whole database, read this page too, then [what is different](#a-whole-database).
 
 You need Swift To-Do List to make and try the template, a GitHub account, and [Node.js](https://nodejs.org/) 20 or later to run the check.
 
@@ -56,13 +56,26 @@ Try the file as someone else would get it: in a new, empty database, choose **Im
    Fix every error it shows. Read its warnings too: each one is something a user might miss. It also lists every link in your template, so that you and the reviewers can check them.
 4. Commit, push, and open a pull request. The pull request's checklist asks the same questions the reviewers do.
 
-Don't edit `catalog.json`: it is written automatically when a template is added to `main`.
+Don't edit `catalog.json` or `databases.json`: they are written automatically when something is added to `main`. Don't edit `featured.json` either: Dextronet chooses the featured databases, and the check refuses a suggestion that changes it.
 
 The menu commands in steps 2 to 4 (**Save as Template…**, **Export…** and **Import Template File…**) come with the next version of the app, which is being finished now. Until then, or whenever you prefer, you can write `template.json` by hand with [FORMAT.md](FORMAT.md) and the examples in [`templates/`](templates/).
 
+## A whole database
+
+A database is everything someone needs for one part of life or work, ready to start: lists in a tree, example tasks, notes, perhaps a spreadsheet, and the custom fields and priorities they use. It is one file, `databases/<id>/database.json`.
+
+1. **Start with a new database** in the app, so that nothing of your own is in it, and build it there. Keep it easy to understand: a short memo at the top that says how to use it helps more than many lists.
+2. **Save it**: choose **File › Save Database as Template File…**. The app says what the file doesn't keep: contacts, comments, attachments, pictures, reminders, statuses of your own, and saved filters of anything but one priority.
+3. **Rename the file** to `database.json` and check its top fields as in [step 3](#3-export-the-file) above.
+4. **Try it**: **File › New Database… › Open Database File…**, then **Create Database**. Try **Add to This Database** too.
+5. **Add a picture**: `preview.png` beside the file, as described in [A preview picture](#a-preview-picture). A database needs one. (`page.json`, what the website shows of the database, is made by Dextronet when it is accepted.)
+6. **Send it in** as `databases/<id>/database.json`, as in [step 5](#5-send-it-in).
+
+[FORMAT.md](FORMAT.md#a-whole-database) describes the file. The reviewers check the same points as for a template (below).
+
 ## What the reviewers check
 
-Dextronet reviews every pull request. A template is added when:
+Dextronet reviews every pull request. A template or database is added when:
 
 - **It is useful and general.** It helps many people, not only one person, team or company.
 - **It holds no personal data.** No real names, e-mail addresses, phone numbers, addresses, customer details or anything private, also not in notes, spreadsheets or the preview.
@@ -79,13 +92,13 @@ You don't mark a template for Swift To-Do List Pro and Team yourself: the catalo
 
 ## A preview picture
 
-A preview is optional but helps people choose. Take a screenshot of the app showing what the template makes, with its default answers:
+A preview is optional for a template and needed for a whole database. It helps people choose. Take a screenshot of the app showing what the template makes, with its default answers:
 
 - PNG, **1200 × 750** pixels, at most **300 KB**;
 - the app in **light mode**;
 - nothing personal in the picture: check the sidebar, the window title and other lists.
 
-Save it as `templates/<id>/preview.png` and add `"preview": "preview.png"` to the template.
+Save it as `preview.png` beside the file and add `"preview": "preview.png"` to the file.
 
 ## Changing a template
 
@@ -105,4 +118,4 @@ Dextronet keeps the categories. If none fits, add one to [`categories.json`](cat
 
 ## License
 
-By opening a pull request, you agree that your template is published under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0), with the `author` you set as its credit. Only send templates that you made yourself, or that you have the right to share under this license.
+By opening a pull request, you agree that your template or database is published under the [Creative Commons Attribution 4.0 International license](LICENSE) (CC BY 4.0), with the `author` you set as its credit. Only send what you made yourself, or that you have the right to share under this license.

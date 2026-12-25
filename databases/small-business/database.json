@@ -1,0 +1,959 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "small-business",
+  "name": "Small Business",
+  "description": "Run a small company from one place: customers and leads, orders and jobs, invoices to send and bills to pay, suppliers, the team and the yearly must-dos. A spreadsheet keeps the month’s income and costs.\n\nThe customers, amounts (US dollars) and dates are examples; replace them with yours. Taxes and filing dates differ from place to place, so check your own.",
+  "category": "work",
+  "tags": [
+    "business",
+    "customers",
+    "invoices",
+    "operations",
+    "small-company"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "start",
+    "fields": [
+      {
+        "name": "Customer",
+        "type": "text"
+      },
+      {
+        "name": "Amount",
+        "type": "currency",
+        "description": "In US dollars; change the currency in the field’s settings."
+      },
+      {
+        "name": "Source",
+        "type": "select",
+        "options": [
+          {
+            "name": "Referral",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Website",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Email",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Walk-in",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Phone number",
+        "type": "phone"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Small Business",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Read “Start here”, then rename or delete what you don’t need",
+                "due": "+0d",
+                "priority": "High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**One database for the whole company.** Put anything new into the Inbox and sort it once a day.\n\n- **Customers** holds a list per stage: leads, active customers and follow-ups.\n- **Jobs & Orders** has one task per job. Its subtasks are the steps, the *Customer* and *Amount* fields say for whom and how much.\n- **Money** tells you what to invoice, what to pay and how the month looks.\n- **Team** and **Office** keep the repeating work that is easy to forget.\n\nA short weekly look at *Money* and *Follow-ups* keeps most surprises away.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Customers",
+        "icon": "stdl:1023",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Leads",
+            "icon": "stdl:1195",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Oak Street Bakery: wants a price for a new counter",
+                    "due": "+1d",
+                    "priority": "High",
+                    "fields": {
+                      "Customer": "Oak Street Bakery",
+                      "Source": "Referral",
+                      "Amount": 2400
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Call back and ask about the size"
+                      },
+                      {
+                        "title": "Send the quote"
+                      },
+                      {
+                        "title": "Follow up after a week"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Riverside Yoga: asked about shelves",
+                    "due": "+3d",
+                    "fields": {
+                      "Customer": "Riverside Yoga",
+                      "Source": "Website",
+                      "Amount": 650
+                    }
+                  },
+                  {
+                    "title": "Green Valley School: request for a meeting",
+                    "due": "+5d 10:00",
+                    "priority": "Medium",
+                    "fields": {
+                      "Customer": "Green Valley School",
+                      "Source": "Email",
+                      "Type": "Meeting"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Follow-ups",
+            "icon": "stdl:1028",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Ask Blue Door Café how the new tables work out",
+                    "due": "+7d",
+                    "fields": {
+                      "Customer": "Blue Door Café",
+                      "Type": "Call"
+                    }
+                  },
+                  {
+                    "title": "Ask happy customers for a review",
+                    "estimate_minutes": 30,
+                    "repeat": {
+                      "every": "month",
+                      "day": 5
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Customer Ideas & Requests",
+            "icon": "stdl:10",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Offer a yearly maintenance visit"
+                  },
+                  {
+                    "title": "Two customers asked for evening delivery"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Jobs & Orders",
+        "icon": "stdl:1008",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Blue Door Café: six tables",
+                "due": "+6d",
+                "priority": "High",
+                "status": "In progress",
+                "percent": 50,
+                "fields": {
+                  "Customer": "Blue Door Café",
+                  "Amount": 3600
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Confirm the size and color",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Order the wood",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Build"
+                  },
+                  {
+                    "title": "Deliver and install"
+                  },
+                  {
+                    "title": "Send the invoice"
+                  }
+                ]
+              },
+              {
+                "title": "Miller family: bookcase",
+                "due": "+12d",
+                "status": "Waiting",
+                "fields": {
+                  "Customer": "Miller family",
+                  "Amount": 1150
+                },
+                "notes": "Waiting for the customer to choose the wood."
+              },
+              {
+                "title": "Repair the display case at Corner Books",
+                "due": "+4d",
+                "estimate_minutes": 120,
+                "fields": {
+                  "Customer": "Corner Books",
+                  "Amount": 280
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Money",
+        "icon": "stdl:39",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Invoices to Send",
+            "icon": "stdl:1025",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Invoice Corner Books for the repair",
+                    "due": "+5d",
+                    "fields": {
+                      "Customer": "Corner Books",
+                      "Amount": 280
+                    }
+                  },
+                  {
+                    "title": "Remind customers with unpaid invoices",
+                    "estimate_minutes": 20,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2
+                      ],
+                      "time": "09:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Bills to Pay",
+            "icon": "stdl:40",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Rent for the workshop",
+                    "priority": "Highest",
+                    "fields": {
+                      "Amount": 1400
+                    },
+                    "repeat": {
+                      "every": "month",
+                      "day": 1
+                    }
+                  },
+                  {
+                    "title": "Phone and internet",
+                    "fields": {
+                      "Amount": 95
+                    },
+                    "repeat": {
+                      "every": "month",
+                      "day": 12
+                    }
+                  },
+                  {
+                    "title": "Business insurance",
+                    "due": "+20d",
+                    "fields": {
+                      "Amount": 310
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spreadsheet",
+            "name": "Income & Costs",
+            "icon": "stdl:1005",
+            "parts": [
+              {
+                "kind": "spreadsheet",
+                "workbook": {
+                  "v": 1,
+                  "sheets": [
+                    {
+                      "id": "s1",
+                      "name": "This year",
+                      "dims": {
+                        "rows": 14,
+                        "cols": 5
+                      },
+                      "cells": {
+                        "0": {
+                          "0": {
+                            "v": "Month",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "v": "Income (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "2": {
+                            "v": "Costs (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "3": {
+                            "v": "Left (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "4": {
+                            "v": "Margin",
+                            "t": "s",
+                            "s": 1
+                          }
+                        },
+                        "1": {
+                          "0": {
+                            "v": "January",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 8200,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 5100,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B2-C2",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B2=0,0,D2/B2)",
+                            "s": 4
+                          }
+                        },
+                        "2": {
+                          "0": {
+                            "v": "February",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 7600,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 4900,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B3-C3",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B3=0,0,D3/B3)",
+                            "s": 4
+                          }
+                        },
+                        "3": {
+                          "0": {
+                            "v": "March",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 9100,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 5600,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B4-C4",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B4=0,0,D4/B4)",
+                            "s": 4
+                          }
+                        },
+                        "4": {
+                          "0": {
+                            "v": "April",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B5-C5",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B5=0,0,D5/B5)",
+                            "s": 4
+                          }
+                        },
+                        "5": {
+                          "0": {
+                            "v": "May",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B6-C6",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B6=0,0,D6/B6)",
+                            "s": 4
+                          }
+                        },
+                        "6": {
+                          "0": {
+                            "v": "June",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B7-C7",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B7=0,0,D7/B7)",
+                            "s": 4
+                          }
+                        },
+                        "7": {
+                          "0": {
+                            "v": "July",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B8-C8",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B8=0,0,D8/B8)",
+                            "s": 4
+                          }
+                        },
+                        "8": {
+                          "0": {
+                            "v": "August",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B9-C9",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B9=0,0,D9/B9)",
+                            "s": 4
+                          }
+                        },
+                        "9": {
+                          "0": {
+                            "v": "September",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B10-C10",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B10=0,0,D10/B10)",
+                            "s": 4
+                          }
+                        },
+                        "10": {
+                          "0": {
+                            "v": "October",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B11-C11",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B11=0,0,D11/B11)",
+                            "s": 4
+                          }
+                        },
+                        "11": {
+                          "0": {
+                            "v": "November",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B12-C12",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B12=0,0,D12/B12)",
+                            "s": 4
+                          }
+                        },
+                        "12": {
+                          "0": {
+                            "v": "December",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B13-C13",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=IF(B13=0,0,D13/B13)",
+                            "s": 4
+                          }
+                        },
+                        "13": {
+                          "0": {
+                            "v": "Total",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "f": "=SUM(B2:B13)",
+                            "s": 3
+                          },
+                          "2": {
+                            "f": "=SUM(C2:C13)",
+                            "s": 3
+                          },
+                          "3": {
+                            "f": "=B14-C14",
+                            "s": 3
+                          },
+                          "4": {
+                            "f": "=IF(B14=0,0,D14/B14)",
+                            "s": 5
+                          }
+                        }
+                      },
+                      "cols": {
+                        "0": {
+                          "w": 110
+                        },
+                        "1": {
+                          "w": 130
+                        },
+                        "2": {
+                          "w": 130
+                        },
+                        "3": {
+                          "w": 130
+                        },
+                        "4": {
+                          "w": 90
+                        }
+                      }
+                    }
+                  ],
+                  "active": 0,
+                  "styles": [
+                    {},
+                    {
+                      "font": {
+                        "b": true
+                      }
+                    },
+                    {
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "numFmt": "0%"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0%"
+                    },
+                    {
+                      "numFmt": "0"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Taxes",
+            "icon": "stdl:1204",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Collect receipts for the accountant",
+                    "estimate_minutes": 45,
+                    "repeat": {
+                      "every": "month",
+                      "day": 3
+                    }
+                  },
+                  {
+                    "title": "Prepare the yearly tax return",
+                    "due": "+60d",
+                    "priority": "High",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Bank statements"
+                      },
+                      {
+                        "title": "Invoices sent and paid"
+                      },
+                      {
+                        "title": "Receipts and bills"
+                      },
+                      {
+                        "title": "List of equipment bought"
+                      },
+                      {
+                        "title": "Meet the accountant"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Suppliers",
+        "icon": "stdl:1212",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Northwood Timber",
+                "fields": {
+                  "Phone number": "555-0142"
+                },
+                "notes": "Delivers on Tuesdays and Fridays. Order two days ahead."
+              },
+              {
+                "title": "City Hardware",
+                "fields": {
+                  "Phone number": "555-0178"
+                },
+                "notes": "10% off for orders over 200 USD."
+              },
+              {
+                "title": "Bright Paints",
+                "fields": {
+                  "Phone number": "555-0115"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Team",
+        "icon": "stdl:34",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Monday planning",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Type": "Meeting"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1
+                  ],
+                  "time": "08:30"
+                }
+              },
+              {
+                "title": "Plan the vacations for the summer",
+                "due": "+30d"
+              },
+              {
+                "title": "First day of a new colleague",
+                "status": "On hold",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Contract signed"
+                  },
+                  {
+                    "title": "Keys and alarm code"
+                  },
+                  {
+                    "title": "Safety instructions"
+                  },
+                  {
+                    "title": "Email and calendar"
+                  },
+                  {
+                    "title": "Lunch with the team"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Office",
+        "icon": "stdl:36",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Back up the computers",
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:00"
+                }
+              },
+              {
+                "title": "Check the fire extinguisher",
+                "due": "+45d"
+              },
+              {
+                "title": "Order printer paper and coffee",
+                "due": "+8d",
+                "priority": "Low"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Company Handbook",
+        "icon": "stdl:19",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Company Handbook\n\nWhat everyone here should know. Keep it short, and change it when something changes.\n\n## How we work\n\n- Opening hours: Monday to Friday, 8:00 to 17:00.\n- A new request gets an answer within one working day.\n- Every job is a task in **Jobs & Orders**; nothing lives only in someone’s head.\n\n## When a customer complains\n\n1. Listen, and thank them for telling us.\n2. Write it down as a task, with a date.\n3. Call back when we said we would.\n\n## Useful numbers\n\n| Who | Number |\n| --- | --- |\n| Accountant | 555-0101 |\n| Landlord | 555-0133 |\n| Computer help | 555-0164 |\n"
+          }
+        ]
+      }
+    ]
+  }
+}

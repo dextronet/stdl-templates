@@ -1,0 +1,485 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "software-team",
+  "name": "Software Team",
+  "description": "A product’s work in one place: a backlog with story points and areas, the current sprint, a bug list by severity, releases, decisions and the team’s runbook. The priorities are named for a team that ships: Blocker, High, Normal, Low, Someday.",
+  "category": "projects",
+  "tags": [
+    "software",
+    "agile",
+    "sprint",
+    "bugs",
+    "product",
+    "team"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "sprint",
+    "fields": [
+      {
+        "name": "Area",
+        "type": "select",
+        "options": [
+          {
+            "name": "Accounts",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Search",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Reports",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Interface",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Notifications",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Website",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Points",
+        "type": "number",
+        "description": "Story points: how big it is."
+      },
+      {
+        "name": "Severity",
+        "type": "select",
+        "options": [
+          {
+            "name": "Critical",
+            "color": "#E03131"
+          },
+          {
+            "name": "Major",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Minor",
+            "color": "#868E96"
+          }
+        ]
+      }
+    ],
+    "priorities": [
+      {
+        "name": "Blocker",
+        "color": "#FF8A80"
+      },
+      {
+        "name": "High",
+        "color": "#FFD180"
+      },
+      {
+        "name": "Normal",
+        "color": "#B9F6CA"
+      },
+      {
+        "name": "Low",
+        "color": "#CFD8DC"
+      },
+      {
+        "name": "Someday",
+        "color": "#E1BEE7"
+      }
+    ],
+    "filters": [
+      {
+        "name": "Blockers",
+        "priority": "Blocker"
+      },
+      {
+        "name": "High priority work",
+        "priority": "High"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Software Team",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": []
+          }
+        ]
+      },
+      {
+        "key": "sprint",
+        "type": "todo_list",
+        "name": "Current Sprint",
+        "icon": "stdl:1181",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sign in with a passkey",
+                "due": "+4d",
+                "priority": "High",
+                "status": "In progress",
+                "percent": 60,
+                "fields": {
+                  "Area": "Accounts",
+                  "Points": 5
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Server: register and check a key",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Sign-in screen"
+                  },
+                  {
+                    "title": "Fallback to email code"
+                  },
+                  {
+                    "title": "Tests on phones"
+                  }
+                ]
+              },
+              {
+                "title": "Search is slow on big accounts",
+                "due": "+2d",
+                "priority": "Blocker",
+                "status": "In progress",
+                "fields": {
+                  "Area": "Search",
+                  "Points": 3
+                },
+                "notes": "Seen with more than 50,000 records. Measure first, then add the index."
+              },
+              {
+                "title": "Export to CSV",
+                "due": "+8d",
+                "priority": "Normal",
+                "fields": {
+                  "Area": "Reports",
+                  "Points": 3
+                }
+              },
+              {
+                "title": "New empty state for the home screen",
+                "priority": "Low",
+                "status": "Waiting",
+                "fields": {
+                  "Area": "Interface",
+                  "Points": 1
+                },
+                "notes": "Waiting for the illustration."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Backlog",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Dark mode",
+                "priority": "Normal",
+                "fields": {
+                  "Area": "Interface",
+                  "Points": 8
+                }
+              },
+              {
+                "title": "Weekly summary by email",
+                "priority": "Normal",
+                "fields": {
+                  "Area": "Notifications",
+                  "Points": 5
+                }
+              },
+              {
+                "title": "Roles and permissions",
+                "priority": "High",
+                "fields": {
+                  "Area": "Accounts",
+                  "Points": 13
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "List what each role may do"
+                  },
+                  {
+                    "title": "Settings screen"
+                  },
+                  {
+                    "title": "Check on the server"
+                  },
+                  {
+                    "title": "Move existing accounts"
+                  }
+                ]
+              },
+              {
+                "title": "Import from a spreadsheet",
+                "priority": "Low",
+                "fields": {
+                  "Area": "Reports",
+                  "Points": 5
+                }
+              },
+              {
+                "title": "Keyboard shortcuts",
+                "priority": "Someday",
+                "fields": {
+                  "Area": "Interface",
+                  "Points": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Bugs",
+        "icon": "stdl:1031",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "App closes when a picture is too large",
+                "due": "+1d",
+                "priority": "Blocker",
+                "fields": {
+                  "Severity": "Critical",
+                  "Area": "Interface"
+                },
+                "notes": "**Steps**\n\n1. Open a record.\n2. Add a picture over 20 MB.\n\n**Expected:** a message that the picture is too large.\n\n**Happens:** the app closes."
+              },
+              {
+                "title": "Wrong time zone in the reminder email",
+                "priority": "High",
+                "fields": {
+                  "Severity": "Major",
+                  "Area": "Notifications"
+                }
+              },
+              {
+                "title": "Typo on the pricing page",
+                "priority": "Low",
+                "fields": {
+                  "Severity": "Minor",
+                  "Area": "Website"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Releases",
+        "icon": "stdl:197",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Next Release",
+            "icon": "stdl:1091",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Freeze the changes",
+                    "due": "+9d"
+                  },
+                  {
+                    "title": "Test on every platform",
+                    "due": "+11d",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Windows"
+                      },
+                      {
+                        "title": "Mac"
+                      },
+                      {
+                        "title": "iPhone and iPad"
+                      },
+                      {
+                        "title": "Android"
+                      },
+                      {
+                        "title": "Web"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Write the release notes",
+                    "due": "+12d",
+                    "estimate_minutes": 60
+                  },
+                  {
+                    "title": "Update the help pages",
+                    "due": "+12d"
+                  },
+                  {
+                    "title": "Release to 10% of customers",
+                    "due": "+13d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Release to everyone",
+                    "due": "+15d",
+                    "priority": "High"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Release Notes",
+            "icon": "stdl:45",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "## Next release\n\n**New**\n\n- Sign in with a passkey\n\n**Fixed**\n\n- Search is fast on big accounts\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Team",
+        "icon": "stdl:34",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Meetings",
+            "icon": "stdl:1024",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Daily stand-up",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Type": "Meeting"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      "time": "09:15"
+                    }
+                  },
+                  {
+                    "title": "Sprint planning",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Type": "Meeting"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "interval": 2,
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "10:00"
+                    }
+                  },
+                  {
+                    "title": "Sprint review and retrospective",
+                    "estimate_minutes": 90,
+                    "fields": {
+                      "Type": "Meeting"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "interval": 2,
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "14:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Decisions",
+            "icon": "stdl:173",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Decisions\n\nOne entry per decision, newest first: what, why, and what we gave up.\n\n## We keep one database per customer\n\n**Why:** a mistake in one never reaches another, and moving a customer is a file copy.\n\n**What we give up:** reports across all customers need their own job.\n\n## Dates are stored in UTC\n\n**Why:** the time zone belongs to the person who looks, not to the record.\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Runbook",
+            "icon": "stdl:1086",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Runbook\n\nWhat to do when something breaks at night.\n\n## The site is down\n\n1. Look at the status page of the hosting company.\n2. Check the last release: was there one in the past hour?\n3. If yes, go back to the version before it.\n4. Write to customers within 30 minutes, even when you don’t know the cause yet.\n\n## After it works again\n\n- Add a task to **Bugs** with what happened.\n- Write down what would have warned us earlier.\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
