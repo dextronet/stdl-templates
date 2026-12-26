@@ -1,0 +1,523 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "para-second-brain",
+  "name": "PARA Second Brain",
+  "description": "Everything you know and do in four folders: Projects, Areas, Resources and Archive. Notes sit next to the tasks they belong to, a weekly tidy-up keeps it light, and an inbox catches the rest.",
+  "category": "personal",
+  "tags": [
+    "para",
+    "second-brain",
+    "notes",
+    "knowledge-management",
+    "organization"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "bedroom"
+  },
+  "root": {
+    "type": "list",
+    "name": "PARA Second Brain",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sort the Inbox into P, A, R or A",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:00"
+                }
+              },
+              {
+                "title": "Article about better sleep"
+              },
+              {
+                "title": "Screenshot of the lamp we liked"
+              },
+              {
+                "title": "Idea: a photo book for Grandma"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Where does it go?",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Ask these questions in this order:\n\n1. Does it help a **project** I am working on now? → **1 Projects**\n2. Does it belong to a part of life I look after all the time? → **2 Areas**\n3. Is it interesting, or useful one day? → **3 Resources**\n4. None of these any more? → **4 Archive**\n\nA **project** has an end: “Repaint the bedroom”. An **area** has none: “Home”. A **resource** is a subject: “Color ideas”.\n\nSort by what you will *do* with a note, not by what it is about.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "1 Projects",
+        "icon": "stdl:1001",
+        "children": [
+          {
+            "key": "bedroom",
+            "type": "todo_list",
+            "name": "Repaint the bedroom",
+            "icon": "stdl:1255",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Choose the color",
+                    "due": "+3d",
+                    "priority": "High",
+                    "status": "In progress"
+                  },
+                  {
+                    "title": "Buy paint and tape",
+                    "due": "+6d"
+                  },
+                  {
+                    "title": "Move the furniture",
+                    "due": "+9d"
+                  },
+                  {
+                    "title": "Paint",
+                    "due": "+10d",
+                    "estimate_minutes": 360
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Notes: bedroom",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Done when:** two walls are painted and the room is back in order.\n\n- Wall: 4.2 × 2.6 meters\n- One liter covers about 10 square meters\n- Swatches: warm white, sage, clay\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Talk at the spring conference",
+            "icon": "stdl:182",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Send the title and summary",
+                    "due": "+5d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Collect three examples",
+                    "due": "+12d"
+                  },
+                  {
+                    "title": "First version of the slides",
+                    "due": "+20d",
+                    "estimate_minutes": 180
+                  },
+                  {
+                    "title": "Practice out loud",
+                    "due": "+33d",
+                    "estimate_minutes": 60
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Notes: talk",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Done when:** I have given the talk and shared the slides.\n\nMain idea: small habits beat big plans.\n\nStories to use: the broken printer, the Monday list.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "File the tax return",
+            "icon": "stdl:1204",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Collect the receipts",
+                    "due": "+14d",
+                    "estimate_minutes": 60
+                  },
+                  {
+                    "title": "Fill in the form",
+                    "due": "+21d",
+                    "estimate_minutes": 90
+                  },
+                  {
+                    "title": "Send it",
+                    "due": "+24d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "2 Areas",
+        "icon": "stdl:1004",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Health",
+            "icon": "stdl:228",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Exercise",
+                    "estimate_minutes": 45,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        4
+                      ],
+                      "time": "18:00"
+                    }
+                  },
+                  {
+                    "title": "Yearly checkup",
+                    "due": "+50d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Home",
+            "icon": "stdl:38",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Change the filters",
+                    "estimate_minutes": 15,
+                    "repeat": {
+                      "every": "month",
+                      "interval": 3,
+                      "day": 1
+                    }
+                  },
+                  {
+                    "title": "Water the plants",
+                    "repeat": {
+                      "every": "day",
+                      "interval": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Money",
+            "icon": "stdl:1026",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Look through the bank statement",
+                    "estimate_minutes": 20,
+                    "repeat": {
+                      "every": "month",
+                      "day": 2
+                    }
+                  },
+                  {
+                    "title": "Move money to savings",
+                    "repeat": {
+                      "every": "month",
+                      "day": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Career",
+            "icon": "stdl:7",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Write down what went well this month",
+                    "estimate_minutes": 15,
+                    "repeat": {
+                      "every": "month",
+                      "day": 28
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Friends and family",
+            "icon": "stdl:1258",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Call Mom",
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        7
+                      ],
+                      "time": "17:00"
+                    }
+                  },
+                  {
+                    "title": "Write to a friend I haven’t seen for long",
+                    "repeat": {
+                      "every": "month",
+                      "day": 15
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "3 Resources",
+        "icon": "stdl:1039",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Cooking",
+            "icon": "stdl:1289",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- Pizza dough: 500 g flour, 325 g water, 10 g salt, a little yeast, 24 hours in the fridge\n- Soup for cold days: carrots, ginger, coconut milk\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Writing",
+            "icon": "stdl:79",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- Begin with the end\n- One idea per paragraph\n- Read it out loud\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Travel ideas",
+            "icon": "stdl:1035",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- Slovenia: lake and mountains, best in June\n- Night train to the sea\n"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Books to read",
+            "icon": "stdl:19",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "A novel for the summer"
+                  },
+                  {
+                    "title": "Something about gardens"
+                  },
+                  {
+                    "title": "The book Eva recommended"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Color ideas",
+            "icon": "stdl:83",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Warm white goes with wood. Sage needs light. Dark blue makes a small room smaller.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "4 Archive",
+        "icon": "stdl:1012",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Moved to the new apartment",
+            "icon": "stdl:56",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Change the address",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Return the old keys",
+                    "status": "done"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Notes from the old job",
+            "icon": "stdl:50",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Finished projects and old areas rest here. Nothing is lost, and nothing is in the way.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Weekly: empty the Inbox, look at every project",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:15"
+                }
+              },
+              {
+                "title": "Monthly: move finished projects to the Archive",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Is every project still wanted?"
+                  },
+                  {
+                    "title": "Which area got no attention?"
+                  },
+                  {
+                    "title": "Which resource turned into a project?"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "teacher-planner",
+  "name": "Teacher Planner",
+  "description": "Lessons, classes and grading without piles on the kitchen table: a timetable, lesson plans as Documents, a list for each class, grading in small portions, parent talks and the dates of the school year.",
+  "category": "education",
+  "tags": [
+    "teacher",
+    "lesson-plan",
+    "classroom",
+    "grading",
+    "school"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "7b",
+    "fields": [
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "Lesson",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Material",
+            "color": "#868E96"
+          },
+          {
+            "name": "Test",
+            "color": "#E03131"
+          },
+          {
+            "name": "Grading",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Student",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Parents",
+            "color": "#7048E8"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Teacher Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Sunday is yours.** Plan the week on Friday, before you leave school.\n\n- One list per **class**: what comes next, who needs help, what is missing.\n- **Lesson plans** are Documents. After the lesson, write one line under *Next time*. In a year you’ll thank yourself.\n- **Grade in portions**: ten papers a day instead of thirty on Sunday.\n- Write down **talks with parents** the same day: date, topic, agreement.\n\nUse initials instead of full names, and follow your school’s rules for students’ data.\n"
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Timetable",
+        "icon": "stdl:1009",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Timetable",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 6
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Lesson",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Monday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Tuesday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Wednesday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Thursday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "Friday",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "1  08:00",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "7b English",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "9a English",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "7b English",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "9a English",
+                        "t": "s"
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "2  08:55",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "7b English",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "5c Geography",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "5c Geography",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "9a English",
+                        "t": "s"
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "3  10:05",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Free",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "9a English",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "7b English",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Free",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "5c Geography",
+                        "t": "s"
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "4  11:00",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "5c Geography",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "7b English",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Office hour",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "9a English",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Plan the week",
+                        "t": "s"
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "5  11:55",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Yard duty",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Staff meeting",
+                        "t": "s"
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 90
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 130
+                    },
+                    "3": {
+                      "w": 130
+                    },
+                    "4": {
+                      "w": 130
+                    },
+                    "5": {
+                      "w": 130
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Classes",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "key": "7b",
+            "type": "todo_list",
+            "name": "7b English",
+            "icon": "stdl:1041",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Prepare: past tense, part 2",
+                    "due": "+1d",
+                    "priority": "High",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Kind": "Lesson"
+                    }
+                  },
+                  {
+                    "title": "Copy worksheet 4",
+                    "due": "+1d",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Kind": "Material"
+                    }
+                  },
+                  {
+                    "title": "Vocabulary test, unit 3",
+                    "due": "+6d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Test"
+                    }
+                  },
+                  {
+                    "title": "Grade the essays: 1 to 10",
+                    "due": "+2d",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Kind": "Grading"
+                    }
+                  },
+                  {
+                    "title": "Grade the essays: 11 to 20",
+                    "due": "+3d",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Kind": "Grading"
+                    }
+                  },
+                  {
+                    "title": "Grade the essays: 21 to 27",
+                    "due": "+4d",
+                    "estimate_minutes": 45,
+                    "fields": {
+                      "Kind": "Grading"
+                    }
+                  },
+                  {
+                    "title": "L. M. needs a seat in the front",
+                    "fields": {
+                      "Kind": "Student"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "9a English",
+            "icon": "stdl:1043",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Choose the novel for spring",
+                    "due": "+9d",
+                    "fields": {
+                      "Kind": "Lesson"
+                    }
+                  },
+                  {
+                    "title": "Group presentations",
+                    "due": "+12d",
+                    "fields": {
+                      "Kind": "Test"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Topics"
+                      },
+                      {
+                        "title": "Groups"
+                      },
+                      {
+                        "title": "Sheet with criteria"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "J. K. missed two weeks: catch-up sheet",
+                    "due": "+2d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Student"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "5c Geography",
+            "icon": "stdl:1045",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Map quiz: rivers",
+                    "due": "+5d",
+                    "fields": {
+                      "Kind": "Test"
+                    }
+                  },
+                  {
+                    "title": "Permission slips for the museum: 4 missing",
+                    "due": "+3d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Material"
+                    }
+                  },
+                  {
+                    "title": "Museum trip",
+                    "due": "+16d 08:30",
+                    "fields": {
+                      "Kind": "Lesson"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Book the bus"
+                      },
+                      {
+                        "title": "Second adult"
+                      },
+                      {
+                        "title": "Lunch, water, jackets"
+                      },
+                      {
+                        "title": "Emergency numbers"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Lesson plans",
+        "icon": "stdl:154",
+        "children": [
+          {
+            "type": "document",
+            "name": "Past tense, part 2 (7b)",
+            "icon": "stdl:154",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Past tense, part 2\n\n**Class:** 7b · **Length:** 45 minutes · **Goal:** students tell a short story with irregular verbs\n\n| Time | What | Material |\n| --- | --- | --- |\n| 5 min | Warm-up: “Yesterday I …”, everyone adds a sentence | Ball |\n| 10 min | Ten irregular verbs, find the pattern | Board |\n| 15 min | In pairs: put the picture story in order and tell it | Picture cards |\n| 10 min | Three pairs tell their story, the class counts the verbs | |\n| 5 min | Exit ticket: three sentences about last weekend | Slips of paper |\n\n**For fast students:** tell the story from the dog’s point of view.\n\n**For those who need help:** list of verbs with pictures.\n\n## Next time\n\nThe picture story took 20 minutes. Fewer cards.\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Template: lesson plan",
+            "icon": "stdl:1011",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Topic\n\n**Class:** · **Length:** · **Goal:** students can …\n\n| Time | What | Material |\n| --- | --- | --- |\n| | Warm-up | |\n| | New | |\n| | Practice | |\n| | Check | |\n\n**For fast students:**\n\n**For those who need help:**\n\n## Next time\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Parents",
+        "icon": "stdl:1028",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Call the parents of J. K.",
+                "due": "+1d 15:30",
+                "priority": "High",
+                "estimate_minutes": 15,
+                "fields": {
+                  "Kind": "Parents"
+                },
+                "notes": "Topic: how to catch up. Suggest twenty minutes a day."
+              },
+              {
+                "title": "Parents’ evening",
+                "due": "+24d 18:00",
+                "estimate_minutes": 180,
+                "fields": {
+                  "Kind": "Parents"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Invitation"
+                  },
+                  {
+                    "title": "List for times"
+                  },
+                  {
+                    "title": "Three good sentences about each child"
+                  },
+                  {
+                    "title": "Water and chairs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "School year",
+        "icon": "stdl:1009",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Conference on grades",
+                "due": "+40d"
+              },
+              {
+                "title": "Report cards",
+                "due": "+48d",
+                "priority": "High",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "All grades entered"
+                  },
+                  {
+                    "title": "Comments written"
+                  },
+                  {
+                    "title": "Checked by a colleague"
+                  }
+                ]
+              },
+              {
+                "title": "Class trip",
+                "due": "+120d"
+              },
+              {
+                "title": "Return books, clean the classroom",
+                "due": "+170d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Friday: plan next week",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "13:00"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Lessons"
+                  },
+                  {
+                    "title": "Copies"
+                  },
+                  {
+                    "title": "Tests"
+                  },
+                  {
+                    "title": "Who needs a word of praise?"
+                  }
+                ]
+              },
+              {
+                "title": "Praise two students, by name",
+                "estimate_minutes": 2,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "08:00"
+                }
+              },
+              {
+                "title": "One evening without school",
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    3
+                  ],
+                  "time": "18:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas for five free minutes",
+        "icon": "stdl:95",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Vocabulary football"
+              },
+              {
+                "title": "Two truths and one lie"
+              },
+              {
+                "title": "Draw what I describe"
+              },
+              {
+                "title": "Hangman with today’s words"
+              },
+              {
+                "title": "One minute of silence, then: what did you hear?"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

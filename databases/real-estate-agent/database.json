@@ -1,0 +1,707 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "real-estate-agent",
+  "name": "Real Estate Agent",
+  "description": "Listings, buyers and closings in one place: a list for each property from the first visit to the handover of the keys, buyers with their wishes, viewings, a closing checklist, open house planning and steady contact with past clients.",
+  "category": "work",
+  "tags": [
+    "real-estate",
+    "realtor",
+    "listings",
+    "closing-checklist",
+    "open-house"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "maple",
+    "fields": [
+      {
+        "name": "Phase",
+        "type": "select",
+        "options": [
+          {
+            "name": "Preparation",
+            "color": "#868E96"
+          },
+          {
+            "name": "Marketing",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Viewing",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Closing",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Budget",
+        "type": "currency"
+      },
+      {
+        "name": "Looking for",
+        "type": "text"
+      },
+      {
+        "name": "Financing",
+        "type": "select",
+        "options": [
+          {
+            "name": "Approved",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "In progress",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Unknown",
+            "color": "#868E96"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Real Estate Agent",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Each property is a list.** Copy *Listing checklist* for a new one.\n\n- **Buyers** have their budget and their wishes in the fields, so you find out quickly who fits a new listing.\n- A **viewing** always gets a follow-up on the next day.\n- When an offer is accepted, copy the **closing checklist**, and write the dates from the contract into it first. Deadlines in contracts are the ones that cost money.\n- Stay in touch with **past clients**. Most new ones come through them.\n\nRules differ from place to place. Check what your state or country requires.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Listings",
+        "icon": "stdl:1238",
+        "children": [
+          {
+            "key": "maple",
+            "type": "todo_list",
+            "name": "12 Maple Street",
+            "icon": "stdl:38",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Photos and floor plan",
+                    "fields": {
+                      "Phase": "Preparation"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "Listing is online",
+                    "fields": {
+                      "Phase": "Marketing"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "Open house",
+                    "due": "+5d 14:00",
+                    "priority": "High",
+                    "estimate_minutes": 120,
+                    "fields": {
+                      "Phase": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Viewing with the Garcia family",
+                    "due": "+2d 17:30",
+                    "estimate_minutes": 45,
+                    "fields": {
+                      "Phase": "Viewing"
+                    }
+                  },
+                  {
+                    "title": "Call after the viewing",
+                    "due": "+3d",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Phase": "Viewing"
+                    }
+                  },
+                  {
+                    "title": "Report to the seller",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Phase": "Marketing"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "11:00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "12 Maple Street: facts",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "- 3 bedrooms, 2 baths, 1,650 sq ft, built 1987\n- New roof 2021, garden to the south\n- Asking price: 389,000 USD\n- Seller wants to move in summer. Keys: box at the side door\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Apartment 7B, River Tower",
+            "icon": "stdl:36",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Meeting with the owner: price and time",
+                    "due": "+1d 10:00",
+                    "priority": "High",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Phase": "Preparation"
+                    }
+                  },
+                  {
+                    "title": "Compare five similar sales",
+                    "due": "+1d",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Phase": "Preparation"
+                    }
+                  },
+                  {
+                    "title": "Sign the listing agreement",
+                    "due": "+6d",
+                    "fields": {
+                      "Phase": "Preparation"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Listing checklist (copy me)",
+            "icon": "stdl:1011",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "First visit, listen to the owner"
+                  },
+                  {
+                    "title": "Compare similar sales, suggest a price"
+                  },
+                  {
+                    "title": "Listing agreement signed"
+                  },
+                  {
+                    "title": "Documents: title, taxes, plans, energy"
+                  },
+                  {
+                    "title": "Repairs and cleaning"
+                  },
+                  {
+                    "title": "Photographer, floor plan"
+                  },
+                  {
+                    "title": "Text for the listing"
+                  },
+                  {
+                    "title": "Online, sign in the garden"
+                  },
+                  {
+                    "title": "Open house"
+                  },
+                  {
+                    "title": "Weekly report to the seller"
+                  },
+                  {
+                    "title": "Offers: compare price, financing, dates"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Buyers",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Active buyers",
+            "icon": "stdl:34",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Garcia family",
+                    "due": "+2d",
+                    "priority": "High",
+                    "fields": {
+                      "Budget": 400000,
+                      "Looking for": "House, 3 bedrooms, near a school",
+                      "Financing": "Approved"
+                    }
+                  },
+                  {
+                    "title": "Nora Lind",
+                    "due": "+4d",
+                    "fields": {
+                      "Budget": 260000,
+                      "Looking for": "Apartment with a balcony, elevator",
+                      "Financing": "In progress"
+                    }
+                  },
+                  {
+                    "title": "Mr. and Mrs. Okafor",
+                    "due": "+7d",
+                    "fields": {
+                      "Budget": 520000,
+                      "Looking for": "House with a garden, one floor",
+                      "Financing": "Unknown"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "First talk with a buyer",
+            "icon": "stdl:117",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- When would you like to move, and why now?\n- Which three things must it have? What would be nice?\n- Which places did you see, and what was wrong with them?\n- Have you talked to a bank?\n- Who else decides?\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Closings",
+        "icon": "stdl:35",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "45 Oak Lane: closing",
+            "icon": "stdl:1182",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Offer accepted",
+                    "fields": {
+                      "Phase": "Closing"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "Deposit paid",
+                    "due": "+3d",
+                    "priority": "High",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Home inspection",
+                    "due": "+8d 09:00",
+                    "priority": "High",
+                    "estimate_minutes": 180,
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Appraisal",
+                    "due": "+14d",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Loan approved",
+                    "due": "+24d",
+                    "priority": "High",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Title search",
+                    "due": "+26d",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Final walk-through",
+                    "due": "+34d",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Signing and keys",
+                    "due": "+35d 11:00",
+                    "priority": "Highest",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  },
+                  {
+                    "title": "Flowers and a card",
+                    "due": "+36d",
+                    "fields": {
+                      "Phase": "Closing"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Open house checklist",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Invite the neighbors a week before"
+              },
+              {
+                "title": "Signs at the corner"
+              },
+              {
+                "title": "Lights on, windows opened before"
+              },
+              {
+                "title": "Valuables put away"
+              },
+              {
+                "title": "List for visitors, with permission to contact them"
+              },
+              {
+                "title": "Water and coffee"
+              },
+              {
+                "title": "Call everyone the next day"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Call five people from my contacts",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "09:30"
+                }
+              },
+              {
+                "title": "Look through new listings and price changes",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "08:30"
+                }
+              },
+              {
+                "title": "Write to past clients",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "month",
+                  "day": 5
+                }
+              },
+              {
+                "title": "Ask happy clients for a review",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "month",
+                  "day": 20
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Commission",
+        "icon": "stdl:1200",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Commission",
+                  "dims": {
+                    "rows": 5,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Property",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Price (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Rate",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Commission (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Expected",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "12 Maple Street",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 389000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.025,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B2*C2",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": "Summer",
+                        "t": "s"
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "45 Oak Lane",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 312000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.025,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B3*C3",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": "Next month",
+                        "t": "s"
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Apartment 7B",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 245000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.025,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B4*C4",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": "Autumn",
+                        "t": "s"
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B4)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D4)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 190
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 140
+                    },
+                    "4": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

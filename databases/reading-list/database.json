@@ -1,0 +1,568 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "reading-list",
+  "name": "Reading List",
+  "description": "Every book you want to read, are reading and have read: with genre, pages and stars, notes and quotes worth keeping, a reading goal for the year, books you have lent out and questions for your book club.",
+  "category": "personal",
+  "tags": [
+    "reading-list",
+    "books",
+    "book-tracker",
+    "book-club",
+    "notes"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Author",
+        "type": "text"
+      },
+      {
+        "name": "Genre",
+        "type": "select",
+        "options": [
+          {
+            "name": "Novel",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Nonfiction",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Crime",
+            "color": "#E03131"
+          },
+          {
+            "name": "Science fiction",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Poetry",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Pages",
+        "type": "number"
+      },
+      {
+        "name": "Stars",
+        "type": "rating"
+      },
+      {
+        "name": "From",
+        "type": "text",
+        "description": "Who recommended or lent it."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Reading List",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:154",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "- Somebody recommends a book? Put it into **Want to read** and write down **who** recommended it.\n- Read **two books at a time**: one to learn, one to enjoy.\n- You may stop after fifty pages. Life is short, and the next book is waiting.\n- After the last page, write **three sentences** about it. That is all you need to remember it.\n"
+          }
+        ]
+      },
+      {
+        "key": "now",
+        "type": "todo_list",
+        "name": "Reading now",
+        "icon": "stdl:154",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Pride and Prejudice",
+                "due": "+20d",
+                "status": "In progress",
+                "percent": 45,
+                "fields": {
+                  "Author": "Jane Austen",
+                  "Genre": "Novel",
+                  "Pages": 432
+                },
+                "notes": "Jane Austen, 1813. A proud man, a quick judgment and a lot of dancing."
+              },
+              {
+                "title": "Walden",
+                "due": "+40d",
+                "status": "In progress",
+                "percent": 20,
+                "fields": {
+                  "Author": "Henry David Thoreau",
+                  "Genre": "Nonfiction",
+                  "Pages": 352
+                },
+                "notes": "Henry David Thoreau, 1854. Two years in a cabin by a pond."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Want to read",
+        "icon": "stdl:1039",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Frankenstein",
+                "priority": "High",
+                "fields": {
+                  "Author": "Mary Shelley",
+                  "Genre": "Novel",
+                  "Pages": 280,
+                  "From": "Nora"
+                }
+              },
+              {
+                "title": "The Time Machine",
+                "fields": {
+                  "Author": "H. G. Wells",
+                  "Genre": "Science fiction",
+                  "Pages": 118,
+                  "From": "Dad"
+                }
+              },
+              {
+                "title": "Meditations",
+                "fields": {
+                  "Author": "Marcus Aurelius",
+                  "Genre": "Nonfiction",
+                  "Pages": 254,
+                  "From": "A podcast"
+                }
+              },
+              {
+                "title": "The Hound of the Baskervilles",
+                "fields": {
+                  "Author": "Arthur Conan Doyle",
+                  "Genre": "Crime",
+                  "Pages": 256,
+                  "From": "Tom"
+                }
+              },
+              {
+                "title": "Leaves of Grass",
+                "priority": "Low",
+                "fields": {
+                  "Author": "Walt Whitman",
+                  "Genre": "Poetry",
+                  "Pages": 160,
+                  "From": "The library"
+                }
+              }
+            ]
+          }
+        ],
+        "key": "first"
+      },
+      {
+        "type": "todo_list",
+        "name": "Finished",
+        "icon": "stdl:101",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "A Christmas Carol",
+                "fields": {
+                  "Author": "Charles Dickens",
+                  "Genre": "Novel",
+                  "Pages": 112,
+                  "Stars": 5
+                },
+                "status": "done",
+                "notes": "**In three sentences:** A rich man meets three ghosts. He sees what he has missed. It is never too late."
+              },
+              {
+                "title": "Around the World in Eighty Days",
+                "fields": {
+                  "Author": "Jules Verne",
+                  "Genre": "Novel",
+                  "Pages": 256,
+                  "Stars": 4
+                },
+                "status": "done",
+                "notes": "**In three sentences:** A bet, a servant, every means of transport. The plan matters more than the places. The ending is a clever trick."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Stopped",
+        "icon": "stdl:128",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Ulysses: maybe in ten years",
+                "status": "Canceled",
+                "fields": {
+                  "Author": "James Joyce",
+                  "Genre": "Novel",
+                  "Pages": 736,
+                  "Stars": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Notes and quotes",
+        "icon": "stdl:50",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Quotes",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "“It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.”\n*Jane Austen, Pride and Prejudice*\n\n“Simplify, simplify.”\n*Henry David Thoreau, Walden*\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Template: book notes",
+            "icon": "stdl:1011",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Book, author, year**\n\n**In three sentences:**\n\n**The best idea:**\n\n**A quote, with the page:**\n\n**What will I do differently?**\n\n**Who should read it?**\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Lent and borrowed",
+        "icon": "stdl:35",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Lent to Nora: the cookbook",
+                "due": "+30d",
+                "fields": {
+                  "From": "Nora"
+                }
+              },
+              {
+                "title": "Library: The Time Machine",
+                "due": "+18d",
+                "priority": "High",
+                "fields": {
+                  "From": "The library"
+                },
+                "notes": "Can be extended twice."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Book club",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Meetings",
+            "icon": "stdl:1024",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Next evening: Pride and Prejudice",
+                    "due": "+24d 19:00",
+                    "estimate_minutes": 120,
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Finish the book"
+                      },
+                      {
+                        "title": "Two questions"
+                      },
+                      {
+                        "title": "Bring something to eat"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Vote for the next book",
+                    "due": "+24d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Questions for any book",
+            "icon": "stdl:117",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Which character would you like to meet?"
+                  },
+                  {
+                    "title": "Where did you stop reading, and why there?"
+                  },
+                  {
+                    "title": "What would you change about the ending?"
+                  },
+                  {
+                    "title": "What does the title mean?"
+                  },
+                  {
+                    "title": "Whom would you give this book to?"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Reading goal",
+        "icon": "stdl:126",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "This year",
+                  "dims": {
+                    "rows": 4,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "1": {
+                        "v": "Goal",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "So far",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Reached",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Books",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 24,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 2,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Pages",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 368,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Pages a day",
+                        "t": "s"
+                      },
+                      "1": {
+                        "f": "=ROUND(B3/365,0)",
+                        "s": 6
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 180
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Read twenty pages",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "day",
+                  "time": "21:30"
+                }
+              },
+              {
+                "title": "Visit the library",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "interval": 3,
+                  "weekdays": [
+                    6
+                  ]
+                }
+              },
+              {
+                "title": "What do I read next?",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

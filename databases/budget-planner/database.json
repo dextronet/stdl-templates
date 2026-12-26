@@ -1,0 +1,1315 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "budget-planner",
+  "name": "Budget Planner",
+  "description": "Know where the money goes: a monthly budget with plan and reality, bills that remind you, a plan for paying off debt, savings goals and a list of subscriptions. All sums work themselves out.",
+  "category": "finance",
+  "tags": [
+    "budget",
+    "personal-finance",
+    "bills",
+    "savings",
+    "debt"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "budget",
+    "fields": [
+      {
+        "name": "Amount",
+        "type": "currency"
+      },
+      {
+        "name": "Paid by",
+        "type": "select",
+        "options": [
+          {
+            "name": "Standing order",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Automatic",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Card",
+            "color": "#E8590C"
+          },
+          {
+            "name": "By hand",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Worth it?",
+        "type": "select",
+        "options": [
+          {
+            "name": "Yes",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Maybe",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Cancel",
+            "color": "#E03131"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Budget Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Give every dollar a job before the month begins.**\n\n1. Open **Monthly budget** and enter what comes in.\n2. Fill in the plan: first home, food and transport, then savings, then everything else. *Left to plan* should end at 0.\n3. Once a week, enter what you spent.\n4. At the end of the month, look at the difference and change the plan, not your mood.\n\nA common starting point is **50/30/20**: half for needs, 30% for wants, 20% for savings and debt. If your rent is high, your numbers will differ, and that is fine.\n\n*This is a tool for planning, not financial advice.*\n"
+          }
+        ]
+      },
+      {
+        "key": "budget",
+        "type": "spreadsheet",
+        "name": "Monthly budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "This month",
+                  "dims": {
+                    "rows": 22,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Income",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Plan (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Real (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Difference (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Salary",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 3200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=C2-B2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Side job",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 260,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=C3-B3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Total income",
+                        "t": "s"
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B3)",
+                        "s": 2
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C3)",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=C4-B4",
+                        "s": 2
+                      }
+                    },
+                    "4": {},
+                    "5": {
+                      "0": {
+                        "v": "Needs",
+                        "t": "s"
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Rent",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1100,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 1100,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Electricity, water, internet",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 210,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 196,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B8-C8",
+                        "s": 2
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "Groceries",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 480,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 512,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B9-C9",
+                        "s": 2
+                      }
+                    },
+                    "9": {
+                      "0": {
+                        "v": "Transport",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 160,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 148,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B10-C10",
+                        "s": 2
+                      }
+                    },
+                    "10": {
+                      "0": {
+                        "v": "Insurance",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 140,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 140,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B11-C11",
+                        "s": 2
+                      }
+                    },
+                    "11": {
+                      "0": {
+                        "v": "Wants",
+                        "t": "s"
+                      }
+                    },
+                    "12": {
+                      "0": {
+                        "v": "Eating out",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 150,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 182,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B13-C13",
+                        "s": 2
+                      }
+                    },
+                    "13": {
+                      "0": {
+                        "v": "Hobbies",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 120,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 90,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B14-C14",
+                        "s": 2
+                      }
+                    },
+                    "14": {
+                      "0": {
+                        "v": "Clothes",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 90,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 45,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B15-C15",
+                        "s": 2
+                      }
+                    },
+                    "15": {
+                      "0": {
+                        "v": "Presents",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 50,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 60,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B16-C16",
+                        "s": 2
+                      }
+                    },
+                    "16": {
+                      "0": {
+                        "v": "Savings and debt",
+                        "t": "s"
+                      }
+                    },
+                    "17": {
+                      "0": {
+                        "v": "Emergency fund",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B18-C18",
+                        "s": 2
+                      }
+                    },
+                    "18": {
+                      "0": {
+                        "v": "Loan",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B19-C19",
+                        "s": 2
+                      }
+                    },
+                    "19": {
+                      "0": {
+                        "v": "Vacation",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B20-C20",
+                        "s": 2
+                      }
+                    },
+                    "20": {
+                      "0": {
+                        "v": "Total spending",
+                        "t": "s"
+                      },
+                      "1": {
+                        "f": "=SUM(B7:B20)",
+                        "s": 2
+                      },
+                      "2": {
+                        "f": "=SUM(C7:C20)",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B21-C21",
+                        "s": 2
+                      }
+                    },
+                    "21": {
+                      "0": {
+                        "v": "Left to plan",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=B4-B21",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=C4-C21",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 230
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    }
+                  }
+                },
+                {
+                  "id": "s2",
+                  "name": "Year",
+                  "dims": {
+                    "rows": 14,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Month",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Income (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Spending (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Saved (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Rate",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "January",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3460,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 2773,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B2=0,0,D2/B2)",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "February",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B3=0,0,D3/B3)",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "March",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B4=0,0,D4/B4)",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "April",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B5=0,0,D5/B5)",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "May",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B6=0,0,D6/B6)",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "June",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B7=0,0,D7/B7)",
+                        "s": 4
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "July",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B8-C8",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B8=0,0,D8/B8)",
+                        "s": 4
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "August",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B9-C9",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B9=0,0,D9/B9)",
+                        "s": 4
+                      }
+                    },
+                    "9": {
+                      "0": {
+                        "v": "September",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B10-C10",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B10=0,0,D10/B10)",
+                        "s": 4
+                      }
+                    },
+                    "10": {
+                      "0": {
+                        "v": "October",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B11-C11",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B11=0,0,D11/B11)",
+                        "s": 4
+                      }
+                    },
+                    "11": {
+                      "0": {
+                        "v": "November",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B12-C12",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B12=0,0,D12/B12)",
+                        "s": 4
+                      }
+                    },
+                    "12": {
+                      "0": {
+                        "v": "December",
+                        "t": "s"
+                      },
+                      "3": {
+                        "f": "=B13-C13",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=IF(B13=0,0,D13/B13)",
+                        "s": 4
+                      }
+                    },
+                    "13": {
+                      "0": {
+                        "v": "Year",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B13)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C13)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D13)",
+                        "s": 3
+                      },
+                      "4": {
+                        "f": "=IF(B14=0,0,D14/B14)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 130
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    },
+                    "4": {
+                      "w": 90
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Bills",
+        "icon": "stdl:1025",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Rent",
+                "priority": "Highest",
+                "fields": {
+                  "Amount": 1100,
+                  "Paid by": "Standing order"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              },
+              {
+                "title": "Electricity",
+                "priority": "High",
+                "fields": {
+                  "Amount": 85,
+                  "Paid by": "Automatic"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 10
+                }
+              },
+              {
+                "title": "Internet and phone",
+                "fields": {
+                  "Amount": 75,
+                  "Paid by": "Automatic"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 15
+                }
+              },
+              {
+                "title": "Water",
+                "fields": {
+                  "Amount": 90,
+                  "Paid by": "By hand"
+                },
+                "repeat": {
+                  "every": "month",
+                  "interval": 3,
+                  "day": 20
+                }
+              },
+              {
+                "title": "Car insurance",
+                "due": "+70d",
+                "priority": "High",
+                "fields": {
+                  "Amount": 420,
+                  "Paid by": "By hand"
+                },
+                "notes": "Compare prices a month before."
+              },
+              {
+                "title": "Loan",
+                "priority": "High",
+                "fields": {
+                  "Amount": 300,
+                  "Paid by": "Standing order"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Subscriptions",
+        "icon": "stdl:1202",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Music",
+                "fields": {
+                  "Amount": 11,
+                  "Paid by": "Card",
+                  "Worth it?": "Yes"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 8
+                }
+              },
+              {
+                "title": "Movies and series",
+                "fields": {
+                  "Amount": 16,
+                  "Paid by": "Card",
+                  "Worth it?": "Maybe"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 12
+                }
+              },
+              {
+                "title": "Gym",
+                "fields": {
+                  "Amount": 35,
+                  "Paid by": "Automatic",
+                  "Worth it?": "Cancel"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 3
+                }
+              },
+              {
+                "title": "Cloud storage",
+                "fields": {
+                  "Amount": 3,
+                  "Paid by": "Card",
+                  "Worth it?": "Yes"
+                },
+                "repeat": {
+                  "every": "month",
+                  "day": 22
+                }
+              },
+              {
+                "title": "Cancel the gym",
+                "due": "+3d",
+                "priority": "High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Goals",
+        "icon": "stdl:1239",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Emergency fund: 3,000 USD",
+            "icon": "stdl:1239",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "First 1,000 USD",
+                    "status": "done"
+                  },
+                  {
+                    "title": "2,000 USD",
+                    "due": "+75d",
+                    "percent": 60
+                  },
+                  {
+                    "title": "3,000 USD: about three months of basics",
+                    "due": "+150d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Vacation: 1,800 USD",
+            "icon": "stdl:106",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Put 300 USD aside",
+                    "fields": {
+                      "Amount": 300
+                    },
+                    "repeat": {
+                      "every": "month",
+                      "day": 2
+                    }
+                  },
+                  {
+                    "title": "Book the train",
+                    "due": "+100d",
+                    "fields": {
+                      "Amount": 240
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spreadsheet",
+            "name": "Paying off debt",
+            "icon": "stdl:1208",
+            "parts": [
+              {
+                "kind": "spreadsheet",
+                "workbook": {
+                  "v": 1,
+                  "sheets": [
+                    {
+                      "id": "s1",
+                      "name": "Debt",
+                      "dims": {
+                        "rows": 5,
+                        "cols": 5
+                      },
+                      "cells": {
+                        "0": {
+                          "0": {
+                            "v": "Debt",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "v": "Owed (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "2": {
+                            "v": "Interest",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "3": {
+                            "v": "Paid a month (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "4": {
+                            "v": "Months, about",
+                            "t": "s",
+                            "s": 1
+                          }
+                        },
+                        "1": {
+                          "0": {
+                            "v": "Credit card",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 850,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0.19,
+                            "t": "n",
+                            "s": 4
+                          },
+                          "3": {
+                            "v": 150,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=ROUND(NPER(C2/12,-D2,B2),0)",
+                            "s": 6
+                          }
+                        },
+                        "2": {
+                          "0": {
+                            "v": "Family loan",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 600,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 4
+                          },
+                          "3": {
+                            "v": 50,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=ROUND(B3/D3,0)",
+                            "s": 6
+                          }
+                        },
+                        "3": {
+                          "0": {
+                            "v": "Car loan",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 4800,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0.06,
+                            "t": "n",
+                            "s": 4
+                          },
+                          "3": {
+                            "v": 300,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "4": {
+                            "f": "=ROUND(NPER(C4/12,-D4,B4),0)",
+                            "s": 6
+                          }
+                        },
+                        "4": {
+                          "0": {
+                            "v": "Total",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "f": "=SUM(B2:B4)",
+                            "s": 3
+                          },
+                          "3": {
+                            "f": "=SUM(D2:D4)",
+                            "s": 3
+                          }
+                        }
+                      },
+                      "cols": {
+                        "0": {
+                          "w": 180
+                        },
+                        "1": {
+                          "w": 120
+                        },
+                        "2": {
+                          "w": 100
+                        },
+                        "3": {
+                          "w": 140
+                        },
+                        "4": {
+                          "w": 150
+                        }
+                      }
+                    }
+                  ],
+                  "active": 0,
+                  "styles": [
+                    {},
+                    {
+                      "font": {
+                        "b": true
+                      }
+                    },
+                    {
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "numFmt": "0%"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0%"
+                    },
+                    {
+                      "numFmt": "0"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Snowball or avalanche?",
+            "icon": "stdl:1208",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Snowball:** pay off the smallest debt first, then put its payment on the next one. You see results quickly.\n\n**Avalanche:** pay off the debt with the highest interest first. You pay less in the end.\n\nBoth work, as long as you pay the minimum on everything else and don’t add new debt.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Money dates",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Enter what I spent this week",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Month end: compare plan and reality",
+                "estimate_minutes": 40,
+                "repeat": {
+                  "every": "month",
+                  "day": 1,
+                  "time": "18:00"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Copy the sheet for the new month"
+                  },
+                  {
+                    "title": "Which line was wrong?"
+                  },
+                  {
+                    "title": "Known costs of the new month"
+                  },
+                  {
+                    "title": "Move the savings first"
+                  }
+                ]
+              },
+              {
+                "title": "Look at contracts and insurance: is there something cheaper?",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "month",
+                  "interval": 6,
+                  "day": 10
+                }
+              },
+              {
+                "title": "File the tax return",
+                "due": "+95d",
+                "priority": "High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "30 ideas for spending less: start with these",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Shop with a list, and not hungry"
+              },
+              {
+                "title": "Wait two days before buying anything over 50 USD"
+              },
+              {
+                "title": "Cook double, freeze half"
+              },
+              {
+                "title": "Cancel one subscription"
+              },
+              {
+                "title": "Compare phone plans once a year"
+              },
+              {
+                "title": "Borrow tools instead of buying them"
+              },
+              {
+                "title": "One weekend a month without spending"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

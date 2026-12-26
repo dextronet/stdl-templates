@@ -1,0 +1,646 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "marketing-plan",
+  "name": "Marketing Plan",
+  "description": "From goals to campaigns: who you want to reach, what you say, which channels you use, campaigns with their tasks, a content calendar, an SEO checklist, a budget with cost per lead and a monthly review.",
+  "category": "work",
+  "tags": [
+    "marketing",
+    "campaign",
+    "content-calendar",
+    "seo",
+    "social-media"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "campaign",
+    "fields": [
+      {
+        "name": "Channel",
+        "type": "select",
+        "options": [
+          {
+            "name": "Website",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Newsletter",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Social media",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Ads",
+            "color": "#E03131"
+          },
+          {
+            "name": "Events",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "All",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Stage",
+        "type": "select",
+        "options": [
+          {
+            "name": "Idea",
+            "color": "#868E96"
+          },
+          {
+            "name": "In work",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Planned",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Published",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Marketing Plan",
+    "children": [
+      {
+        "key": "plan",
+        "type": "document",
+        "name": "The plan on one page",
+        "icon": "stdl:1027",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Marketing plan\n\n## Goal for this quarter\n\n120 new leads, at no more than 25 USD each.\n\n## Who we want to reach\n\n| | Busy owner | Careful office manager |\n| --- | --- | --- |\n| Problem | No time for paperwork | Fear of forgetting a deadline |\n| Looks for | Something that works today | Proof, references |\n| Finds us through | Recommendations, search | Search, newsletters |\n\n## What we say\n\n- **Promise:** your day fits on one page.\n- **Proof:** three customer stories, a free trial.\n- **Tone:** friendly, short, no jargon.\n\n## Channels\n\nSearch, newsletter, one social network, two events. We do few things, and do them every week.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Campaigns",
+        "icon": "stdl:1112",
+        "children": [
+          {
+            "key": "campaign",
+            "type": "todo_list",
+            "name": "Spring campaign",
+            "icon": "stdl:1272",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Goal and offer decided",
+                    "fields": {
+                      "Channel": "All",
+                      "Stage": "Idea"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "Landing page",
+                    "due": "+6d",
+                    "priority": "High",
+                    "status": "In progress",
+                    "estimate_minutes": 240,
+                    "fields": {
+                      "Channel": "Website",
+                      "Stage": "In work"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Headline"
+                      },
+                      {
+                        "title": "Three benefits"
+                      },
+                      {
+                        "title": "Customer quote"
+                      },
+                      {
+                        "title": "Form"
+                      },
+                      {
+                        "title": "Test on the phone"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Three emails",
+                    "due": "+9d",
+                    "estimate_minutes": 180,
+                    "fields": {
+                      "Channel": "Newsletter",
+                      "Stage": "In work"
+                    }
+                  },
+                  {
+                    "title": "Six posts with pictures",
+                    "due": "+11d",
+                    "estimate_minutes": 180,
+                    "fields": {
+                      "Channel": "Social media",
+                      "Stage": "Idea"
+                    }
+                  },
+                  {
+                    "title": "Search ads: two variants",
+                    "due": "+12d",
+                    "fields": {
+                      "Channel": "Ads",
+                      "Stage": "Idea"
+                    }
+                  },
+                  {
+                    "title": "Start",
+                    "due": "+15d",
+                    "priority": "Highest",
+                    "fields": {
+                      "Channel": "All",
+                      "Stage": "Planned"
+                    }
+                  },
+                  {
+                    "title": "What did it bring? Numbers after four weeks",
+                    "due": "+43d",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Channel": "All",
+                      "Stage": "Planned"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Campaign checklist (copy me)",
+            "icon": "stdl:1011",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Goal as a number"
+                  },
+                  {
+                    "title": "Audience and offer"
+                  },
+                  {
+                    "title": "Landing page"
+                  },
+                  {
+                    "title": "Tracking links"
+                  },
+                  {
+                    "title": "Texts and pictures"
+                  },
+                  {
+                    "title": "Someone else has read it"
+                  },
+                  {
+                    "title": "Start"
+                  },
+                  {
+                    "title": "Results after 7 and 28 days"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Content calendar",
+        "icon": "stdl:1009",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Article: seven signs you need a better system",
+                "due": "+3d",
+                "estimate_minutes": 180,
+                "fields": {
+                  "Channel": "Website",
+                  "Stage": "In work"
+                }
+              },
+              {
+                "title": "Newsletter: spring issue",
+                "due": "+8d",
+                "estimate_minutes": 90,
+                "fields": {
+                  "Channel": "Newsletter",
+                  "Stage": "Idea"
+                }
+              },
+              {
+                "title": "Customer story: Oak Bakery",
+                "due": "+13d",
+                "estimate_minutes": 150,
+                "fields": {
+                  "Channel": "Website",
+                  "Stage": "Idea"
+                }
+              },
+              {
+                "title": "Short video: how it works in 60 seconds",
+                "due": "+18d",
+                "estimate_minutes": 240,
+                "fields": {
+                  "Channel": "Social media",
+                  "Stage": "Idea"
+                }
+              },
+              {
+                "title": "Post on social media",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Channel": "Social media",
+                  "Stage": "Planned"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2,
+                    4
+                  ],
+                  "time": "11:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "SEO checklist",
+        "icon": "stdl:1113",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "List 20 questions customers type into a search engine",
+                "due": "+5d",
+                "estimate_minutes": 60
+              },
+              {
+                "title": "One page per question or subject",
+                "due": "+20d"
+              },
+              {
+                "title": "Title and description for the ten most visited pages",
+                "due": "+10d",
+                "estimate_minutes": 90
+              },
+              {
+                "title": "Link related pages with each other",
+                "due": "+14d"
+              },
+              {
+                "title": "Pictures: small files, good names, alt texts",
+                "due": "+17d"
+              },
+              {
+                "title": "Page speed on the phone",
+                "due": "+17d"
+              },
+              {
+                "title": "Look at the search queries",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "month",
+                  "day": 6
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "A calculator on the website"
+              },
+              {
+                "title": "A webinar with a partner"
+              },
+              {
+                "title": "Printed cards in the shop"
+              },
+              {
+                "title": "Interview with the oldest customer"
+              },
+              {
+                "title": "A “before and after” series"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget & Results",
+        "icon": "stdl:1111",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Channels",
+                  "dims": {
+                    "rows": 7,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Channel",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Spent (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Leads",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Cost per lead (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Website & search",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 600,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 34,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(C2=0,0,B2/C2)",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Newsletter",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 120,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 18,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(C3=0,0,B3/C3)",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Social media",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 9,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(C4=0,0,B4/C4)",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Ads",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 31,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(C5=0,0,B5/C5)",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Events",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 12,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(C6=0,0,B6/C6)",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B6)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C6)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=IF(C7=0,0,B7/C7)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 170
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 150
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Weekly look at the numbers",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1
+                  ],
+                  "time": "09:30"
+                }
+              },
+              {
+                "title": "Monthly review: more of what works, stop what doesn’t",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "month",
+                  "day": 3
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Fill in the sheet"
+                  },
+                  {
+                    "title": "Best and worst channel"
+                  },
+                  {
+                    "title": "One experiment for next month"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

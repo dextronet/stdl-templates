@@ -1,0 +1,713 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "gtd",
+  "name": "GTD System",
+  "description": "The whole GTD workflow, ready to use: an Inbox to capture everything, next actions by context, projects with their support material, Waiting For, Someday/Maybe, a tickler for later dates, the horizons of focus and a guided weekly review.\n\nThe tasks are examples. Do the mind sweep first, then replace them with your own.",
+  "category": "planning",
+  "tags": [
+    "gtd",
+    "getting-things-done",
+    "productivity",
+    "next-actions",
+    "weekly-review"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "computer",
+    "fields": [
+      {
+        "name": "Energy",
+        "type": "select",
+        "description": "How fresh you need to be.",
+        "options": [
+          {
+            "name": "High",
+            "color": "#E03131"
+          },
+          {
+            "name": "Normal",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Low",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Since",
+        "type": "date",
+        "description": "When you asked for it."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "GTD System",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Do the mind sweep: open the trigger list and write down everything on your mind",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 45
+              },
+              {
+                "title": "Call back about the car insurance"
+              },
+              {
+                "title": "Idea: a shelf above the desk"
+              },
+              {
+                "title": "Ticket for the conference?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "How this works",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Capture, clarify, organize, reflect, engage.** These are the five steps of Getting Things Done, and each has its place here.\n\n1. **Capture** everything that has your attention into the **Inbox**.\n2. **Clarify** one thing at a time: is there something to do? If it takes less than two minutes, do it now.\n3. **Organize** what is left. A single step goes to **Next Actions**, under the place or tool it needs. Anything with more than one step is a **Project**. What someone else does goes to **Waiting For**. What must happen on a day gets a due date.\n4. **Reflect** once a week with the **Weekly Review**.\n5. **Engage**: choose by where you are, the time you have, your energy, and what matters most.\n\nWrite a next action so that you could start at once: “Call Ann about the date”, not “Birthday”.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Next Actions",
+        "icon": "stdl:127",
+        "children": [
+          {
+            "key": "computer",
+            "type": "todo_list",
+            "name": "@Computer",
+            "icon": "stdl:15",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Back up the photos from the phone",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Unsubscribe from five newsletters",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Compare three quotes for the new website",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Energy": "High"
+                    }
+                  },
+                  {
+                    "title": "Send Peter the signed form",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Write the first paragraph of the report",
+                    "priority": "High",
+                    "estimate_minutes": 25,
+                    "fields": {
+                      "Energy": "High"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "@Calls",
+            "icon": "stdl:1028",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Call the dentist for an appointment",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Call Ann about the date of the party",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Energy": "Normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "@Errands",
+            "icon": "stdl:43",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Return the library books",
+                    "due": "+4d",
+                    "estimate_minutes": 20,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Buy light bulbs",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "@Home",
+            "icon": "stdl:38",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Measure the wall above the desk",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Energy": "Low"
+                    }
+                  },
+                  {
+                    "title": "Sort the papers in the top drawer",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Energy": "Normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "@Agendas",
+            "icon": "stdl:1024",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Boss: ask about the training budget"
+                  },
+                  {
+                    "title": "Partner: choose the week for the vacation"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Projects",
+        "icon": "stdl:1001",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "New website is online",
+            "icon": "stdl:15",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Compare three quotes",
+                    "priority": "High",
+                    "status": "In progress"
+                  },
+                  {
+                    "title": "Choose the agency"
+                  },
+                  {
+                    "title": "Collect texts and photos"
+                  },
+                  {
+                    "title": "Check the first design"
+                  },
+                  {
+                    "title": "Go live",
+                    "due": "+45d"
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Support: website",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "Outcome: a site where customers can book by themselves.\n\n- Budget: up to 3,000 USD\n- Must have: booking, opening hours, map\n- Examples we like: a clean front page, few colors\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Mom’s birthday party is planned",
+            "icon": "stdl:209",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Call Ann about the date"
+                  },
+                  {
+                    "title": "Book a table for ten"
+                  },
+                  {
+                    "title": "Order the cake",
+                    "due": "+18d"
+                  },
+                  {
+                    "title": "Send the invitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Desk corner is tidy",
+            "icon": "stdl:161",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Measure the wall"
+                  },
+                  {
+                    "title": "Buy a shelf"
+                  },
+                  {
+                    "title": "Put it up"
+                  },
+                  {
+                    "title": "Sort the papers"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Waiting For",
+        "icon": "stdl:64",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Peter: answer about the contract",
+                "due": "+3d",
+                "status": "Waiting",
+                "fields": {
+                  "Since": "-4d"
+                }
+              },
+              {
+                "title": "Garage: price for the repair",
+                "due": "+2d",
+                "status": "Waiting",
+                "fields": {
+                  "Since": "-1d"
+                }
+              },
+              {
+                "title": "Online shop: refund for the shoes",
+                "due": "+9d",
+                "status": "Waiting",
+                "fields": {
+                  "Since": "-6d"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Someday/Maybe",
+        "icon": "stdl:160",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Learn to play the guitar"
+              },
+              {
+                "title": "A week of hiking in the mountains"
+              },
+              {
+                "title": "Write down the family stories"
+              },
+              {
+                "title": "Turn the attic into a study"
+              },
+              {
+                "title": "A course in photography"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Tickler",
+        "icon": "stdl:1018",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Later this month",
+            "icon": "stdl:1016",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Think about it again: gym membership",
+                    "due": "+14d",
+                    "hide_until": "+14d"
+                  },
+                  {
+                    "title": "Look at the train prices for spring",
+                    "due": "+20d",
+                    "hide_until": "+20d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Later this year",
+            "icon": "stdl:1009",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Renew the passport?",
+                    "due": "+90d",
+                    "hide_until": "+90d"
+                  },
+                  {
+                    "title": "Start planning the summer vacation",
+                    "due": "+60d",
+                    "hide_until": "+60d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Horizons of Focus",
+        "icon": "stdl:1277",
+        "children": [
+          {
+            "type": "document",
+            "name": "Purpose and principles",
+            "icon": "stdl:197",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Purpose and principles\n\nWhy you do what you do, and how. A few sentences are enough; read them twice a year.\n\n- What do I want to be there for?\n- What would I never trade away?\n- When am I at my best?\n"
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Vision (3 to 5 years)",
+            "icon": "stdl:1296",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Work four days a week"
+                  },
+                  {
+                    "title": "Live closer to the sea"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Goals (1 to 2 years)",
+            "icon": "stdl:126",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Finish the certificate"
+                  },
+                  {
+                    "title": "Save three months of expenses"
+                  },
+                  {
+                    "title": "Run ten kilometers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Areas of focus",
+            "icon": "stdl:1004",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Health"
+                  },
+                  {
+                    "title": "Family and friends"
+                  },
+                  {
+                    "title": "Work: clients"
+                  },
+                  {
+                    "title": "Work: team"
+                  },
+                  {
+                    "title": "Home"
+                  },
+                  {
+                    "title": "Money"
+                  },
+                  {
+                    "title": "Learning"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Weekly Review",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Weekly review",
+                "priority": "High",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "15:00"
+                },
+                "notes": "Take an hour, always on the same day.\n\n**Get clear:** empty your pockets, your bag and the Inbox.\n\n**Get current:** go through your lists, last week’s calendar and the next two weeks.\n\n**Get creative:** read Someday/Maybe. Is it time for something new?",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Collect loose papers and notes"
+                  },
+                  {
+                    "title": "Empty the Inbox"
+                  },
+                  {
+                    "title": "Look at Next Actions, tick off what is done"
+                  },
+                  {
+                    "title": "Every project has a next action"
+                  },
+                  {
+                    "title": "Look at Waiting For and ask where needed"
+                  },
+                  {
+                    "title": "Look at last week and the next two weeks in the calendar"
+                  },
+                  {
+                    "title": "Read Someday/Maybe"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Reference",
+        "icon": "stdl:54",
+        "children": [
+          {
+            "type": "list",
+            "name": "Mind sweep trigger list",
+            "icon": "stdl:10",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Projects started, not finished"
+                  },
+                  {
+                    "title": "Promises to others"
+                  },
+                  {
+                    "title": "Emails and calls to answer"
+                  },
+                  {
+                    "title": "Things to repair or replace at home"
+                  },
+                  {
+                    "title": "Money: bills, taxes, insurance"
+                  },
+                  {
+                    "title": "Health: checkups, exercise"
+                  },
+                  {
+                    "title": "Family: birthdays, school, visits"
+                  },
+                  {
+                    "title": "Work: reports, meetings, people to talk to"
+                  },
+                  {
+                    "title": "Things to buy"
+                  },
+                  {
+                    "title": "Places to go, things to learn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Notes",
+            "icon": "stdl:50",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Facts you want to find again, without anything to do about them.\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

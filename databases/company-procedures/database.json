@@ -1,0 +1,455 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "company-procedures",
+  "name": "Company Procedures",
+  "description": "Write down how things are done, once, so that anyone can do them. Standard operating procedures as short Documents, checklists that come back daily, weekly and monthly, and a plan to keep them up to date.",
+  "category": "work",
+  "tags": [
+    "sop",
+    "procedures",
+    "checklists",
+    "operations",
+    "handbook"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Role",
+        "type": "select",
+        "options": [
+          {
+            "name": "Store manager",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Early shift",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Late shift",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Office",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Company Procedures",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "How to write a procedure",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Write it while you do it.** Next time you do a job, open a Document and note each step.\n\n- One procedure, one job, one page\n- Begin each step with a verb: open, check, send\n- Say how you can tell that it worked\n- Let someone else try it. Where they stop, a sentence is missing\n\nStart with what would hurt most if one person were ill for two weeks.\n"
+          }
+        ]
+      },
+      {
+        "key": "sops",
+        "type": "list",
+        "name": "Procedures",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "document",
+            "name": "How we open the shop",
+            "icon": "stdl:1023",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# How we open the shop\n\n| | |\n| --- | --- |\n| **Who** | Early shift |\n| **When** | Every working day, 8:30 |\n| **How long** | 25 minutes |\n| **Last checked** | January |\n\n## Steps\n\n1. Switch off the alarm within 30 seconds. The code is with the manager.\n2. Turn on the lights, the heating and the music.\n3. Count the cash drawer. It must be **200 USD**. If not, write it into the cash book and tell the manager.\n4. Walk through the shop: floor clean, shelves full, prices visible?\n5. Check yesterday’s online orders and print them.\n6. Open the door at 9:00 and turn the sign.\n\n## If something goes wrong\n\n- **The alarm doesn’t stop:** call the security company, number at the door.\n- **The card terminal doesn’t start:** unplug it, wait ten seconds, plug it in.\n"
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "document",
+            "name": "How we handle a complaint",
+            "icon": "stdl:1114",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# How we handle a complaint\n\n**Goal:** the customer has a solution, or knows when it comes, within one working day.\n\n## Steps\n\n1. **Listen.** Let them finish. Take notes.\n2. **Say sorry** for the trouble, and repeat the problem in your own words.\n3. **Solve it.** You may give a refund or a replacement of up to 50 USD without asking.\n4. More than 50 USD: ask the manager the same day.\n5. **Write it down** in the list *Improvements* if it could happen again.\n6. **Call two days later** and ask whether everything is fine.\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "How we send an invoice",
+            "icon": "stdl:1025",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# How we send an invoice\n\n**When:** on the day of delivery\n\n## Steps\n\n1. Take the next number from the invoice list.\n2. Check name, address and tax number of the customer.\n3. List what was delivered, with date and price.\n4. Payment term: 14 days.\n5. A second person looks at amounts over 1,000 USD.\n6. Send it as a PDF and tick it off in *Monthly*.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Checklists",
+        "icon": "stdl:1006",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Daily",
+            "icon": "stdl:94",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Open the shop",
+                    "estimate_minutes": 25,
+                    "fields": {
+                      "Role": "Early shift"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      "time": "08:30"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Alarm, lights, heating"
+                      },
+                      {
+                        "title": "Count the cash"
+                      },
+                      {
+                        "title": "Shelves and floor"
+                      },
+                      {
+                        "title": "Print online orders"
+                      },
+                      {
+                        "title": "Open the door"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Close the shop",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Role": "Late shift"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                      ],
+                      "time": "18:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Count the cash"
+                      },
+                      {
+                        "title": "Empty the trash"
+                      },
+                      {
+                        "title": "Windows, back door"
+                      },
+                      {
+                        "title": "Lights, alarm"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Weekly",
+            "icon": "stdl:1016",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Order supplies",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Role": "Store manager"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        3
+                      ],
+                      "time": "11:00"
+                    }
+                  },
+                  {
+                    "title": "Clean the coffee machine",
+                    "estimate_minutes": 20,
+                    "fields": {
+                      "Role": "Late shift"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "16:00"
+                    }
+                  },
+                  {
+                    "title": "Check the backup",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Role": "Office"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "10:00"
+                    },
+                    "notes": "Open one file from the backup. Only then do you know that it works."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Monthly",
+            "icon": "stdl:1009",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Close the month",
+                    "estimate_minutes": 120,
+                    "fields": {
+                      "Role": "Office"
+                    },
+                    "repeat": {
+                      "every": "month",
+                      "day": 3
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "All invoices sent"
+                      },
+                      {
+                        "title": "Receipts complete"
+                      },
+                      {
+                        "title": "Open payments: send reminders"
+                      },
+                      {
+                        "title": "File to the accountant"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "First-aid kit and fire extinguisher",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Role": "Store manager"
+                    },
+                    "repeat": {
+                      "every": "month",
+                      "day": 15
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Yearly",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Inventory",
+                    "due": "+150d",
+                    "fields": {
+                      "Role": "Store manager"
+                    }
+                  },
+                  {
+                    "title": "Safety training",
+                    "due": "+90d",
+                    "fields": {
+                      "Role": "Store manager"
+                    }
+                  },
+                  {
+                    "title": "Look at contracts and insurance",
+                    "due": "+120d",
+                    "fields": {
+                      "Role": "Office"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Procedures to write",
+        "icon": "stdl:51",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "How we take a return",
+                "due": "+7d",
+                "priority": "High",
+                "fields": {
+                  "Role": "Store manager"
+                }
+              },
+              {
+                "title": "How we post on social media",
+                "due": "+20d",
+                "fields": {
+                  "Role": "Office"
+                }
+              },
+              {
+                "title": "What to do when the power fails",
+                "due": "+12d",
+                "priority": "High",
+                "fields": {
+                  "Role": "Store manager"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Improvements",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Customers don’t find the entrance: sign?",
+                "fields": {
+                  "Role": "Store manager"
+                }
+              },
+              {
+                "title": "Two people ordered the same supplies: who does it?",
+                "fields": {
+                  "Role": "Office"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Keep it up to date",
+        "icon": "stdl:1021",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Read one procedure: is it still true?",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "interval": 2,
+                  "weekdays": [
+                    4
+                  ]
+                }
+              },
+              {
+                "title": "Every procedure has an owner and a date",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "month",
+                  "interval": 6,
+                  "day": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Who is who",
+        "icon": "stdl:34",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "| Role | Person | Cover |\n| --- | --- | --- |\n| Store manager | | |\n| Early shift | | |\n| Late shift | | |\n| Office | | |\n\n**Emergency numbers:** fire, police, doctor, electrician, landlord\n"
+          }
+        ]
+      }
+    ]
+  }
+}

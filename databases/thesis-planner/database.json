@@ -1,0 +1,792 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "thesis-planner",
+  "name": "Thesis Planner",
+  "description": "From the first idea to the bound copy: a schedule by chapter with word counts, a list of sources with their status, reading notes, meetings with your supervisor, and a checklist before you hand in.",
+  "category": "education",
+  "tags": [
+    "thesis",
+    "dissertation",
+    "research",
+    "academic-writing",
+    "literature-review"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "questions": [
+    {
+      "key": "city",
+      "label": "Which city or place is your research about?",
+      "default": "my city",
+      "help": "Only for the example question. You will write your own."
+    }
+  ],
+  "database": {
+    "start": "lit",
+    "fields": [
+      {
+        "name": "Phase",
+        "type": "select",
+        "options": [
+          {
+            "name": "Plan",
+            "color": "#868E96"
+          },
+          {
+            "name": "Read",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Research",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Draft",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Revise",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Author",
+        "type": "text"
+      },
+      {
+        "name": "Year",
+        "type": "number"
+      },
+      {
+        "name": "Use",
+        "type": "select",
+        "options": [
+          {
+            "name": "Introduction",
+            "color": "#868E96"
+          },
+          {
+            "name": "Theory",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Method",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Results",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Discussion",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Thesis Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**A thesis is written in small pieces.** 300 words a day are a chapter a month.\n\n1. Get your **research question** into one sentence. Read it before every work session.\n2. Write from the first week on, badly. You can only improve what exists.\n3. Read with a question, and take notes in your own words with the page number.\n4. Make a **backup** every day, in two places.\n5. Stop in the middle of a sentence. Tomorrow you’ll know how to begin.\n\nThe dates plan about **six months**. Move them to fit your deadline, counting back from the day you hand in.\n"
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Research question & outline",
+        "icon": "stdl:154",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Working title\n\n**Question:** How do small shops in {{city}} win back customers after a long construction site in front of their door?\n\n**Why it matters:** …\n\n**What I expect:** …\n\n## Outline\n\n1. Introduction (1,500 words)\n2. Theory and literature (4,000 words)\n3. Method (2,000 words)\n4. Results (4,000 words)\n5. Discussion (3,000 words)\n6. Conclusion (1,500 words)\n\n## What I leave out\n\n- Online shops\n- Other cities\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Chapters",
+        "icon": "stdl:51",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "1 Introduction",
+            "icon": "stdl:1041",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "First draft",
+                    "due": "+140d",
+                    "estimate_minutes": 300,
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  },
+                  {
+                    "title": "Final version, after everything else",
+                    "due": "+155d",
+                    "fields": {
+                      "Phase": "Revise"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "lit",
+            "type": "todo_list",
+            "name": "2 Theory and literature",
+            "icon": "stdl:1042",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Read the 15 most important sources",
+                    "due": "+20d",
+                    "priority": "High",
+                    "status": "In progress",
+                    "estimate_minutes": 1800,
+                    "percent": 40,
+                    "fields": {
+                      "Phase": "Read"
+                    }
+                  },
+                  {
+                    "title": "Structure of the chapter",
+                    "due": "+24d",
+                    "fields": {
+                      "Phase": "Plan"
+                    }
+                  },
+                  {
+                    "title": "First draft",
+                    "due": "+45d",
+                    "estimate_minutes": 1200,
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  },
+                  {
+                    "title": "Revise",
+                    "due": "+60d",
+                    "fields": {
+                      "Phase": "Revise"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 Method",
+            "icon": "stdl:1043",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Interview guide with ten questions",
+                    "due": "+30d",
+                    "priority": "High",
+                    "fields": {
+                      "Phase": "Plan"
+                    }
+                  },
+                  {
+                    "title": "Consent form and data protection",
+                    "due": "+30d",
+                    "priority": "High",
+                    "fields": {
+                      "Phase": "Plan"
+                    }
+                  },
+                  {
+                    "title": "Eight interviews",
+                    "due": "+70d",
+                    "fields": {
+                      "Phase": "Research"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Contact twelve shops"
+                      },
+                      {
+                        "title": "Dates"
+                      },
+                      {
+                        "title": "Record, with permission"
+                      },
+                      {
+                        "title": "Write them down"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "First draft",
+                    "due": "+80d",
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "4 Results",
+            "icon": "stdl:1044",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Sort the answers into themes",
+                    "due": "+90d",
+                    "fields": {
+                      "Phase": "Research"
+                    }
+                  },
+                  {
+                    "title": "Tables and figures",
+                    "due": "+97d",
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  },
+                  {
+                    "title": "First draft",
+                    "due": "+108d",
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "5 Discussion and 6 Conclusion",
+            "icon": "stdl:1045",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "What do the results mean?",
+                    "due": "+118d",
+                    "fields": {
+                      "Phase": "Plan"
+                    }
+                  },
+                  {
+                    "title": "First draft",
+                    "due": "+132d",
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  },
+                  {
+                    "title": "What are the limits of my work?",
+                    "due": "+134d",
+                    "fields": {
+                      "Phase": "Draft"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Sources",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Reading list",
+            "icon": "stdl:1039",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Example: “Shops and streets”",
+                    "priority": "High",
+                    "status": "In progress",
+                    "fields": {
+                      "Author": "A. Author",
+                      "Year": 2019,
+                      "Use": "Theory"
+                    }
+                  },
+                  {
+                    "title": "Example: “How customers return”",
+                    "fields": {
+                      "Author": "B. Writer",
+                      "Year": 2021,
+                      "Use": "Results"
+                    }
+                  },
+                  {
+                    "title": "Example: “Interviews made simple”",
+                    "fields": {
+                      "Author": "C. Scholar",
+                      "Year": 2016,
+                      "Use": "Method"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "City report on the construction site",
+                    "fields": {
+                      "Author": "City council",
+                      "Year": 2024,
+                      "Use": "Introduction"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Notes: how customers return",
+            "icon": "stdl:50",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Source:** B. Writer (2021), pp. 45–60\n\n**Main idea in my words:** habits break after about a month; people need a reason to come back.\n\n**Quote, word for word, with page:** “…” (p. 52)\n\n**What I think:** fits question 4 of my interviews.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Word count",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Words",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Chapter",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Goal",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Written",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Done",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "1 Introduction",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1500,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "2 Theory",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1350,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "3 Method",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 400,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4/B4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "4 Results",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C5/B5",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "5 Discussion",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C6/B6",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "6 Conclusion",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1500,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C7/B7",
+                        "s": 4
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B7)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C7)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=C8/B8",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 210
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Supervisor",
+        "icon": "stdl:1024",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Next meeting",
+                "due": "+8d 14:00",
+                "priority": "High",
+                "estimate_minutes": 45,
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Send two pages three days before"
+                  },
+                  {
+                    "title": "Is the question narrow enough?"
+                  },
+                  {
+                    "title": "Is eight interviews enough?"
+                  },
+                  {
+                    "title": "Write down what we agreed"
+                  }
+                ]
+              },
+              {
+                "title": "Send chapter 2",
+                "due": "+46d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Writing rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Write 300 words",
+                "estimate_minutes": 90,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "08:30"
+                }
+              },
+              {
+                "title": "Backup in two places",
+                "priority": "High",
+                "estimate_minutes": 3,
+                "repeat": {
+                  "every": "day",
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Friday: update the word count, plan next week",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Before I hand in",
+        "icon": "stdl:1182",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "All sources in the text are in the list, and the other way around",
+                "due": "+160d"
+              },
+              {
+                "title": "Format: margins, font, page numbers",
+                "due": "+162d"
+              },
+              {
+                "title": "Two people read it",
+                "due": "+163d",
+                "priority": "High"
+              },
+              {
+                "title": "Declaration signed",
+                "due": "+170d"
+              },
+              {
+                "title": "Print and bind",
+                "due": "+172d",
+                "notes": "Ask the copy shop how long it takes."
+              },
+              {
+                "title": "Hand in",
+                "due": "+175d",
+                "priority": "Highest"
+              },
+              {
+                "title": "Prepare the defense",
+                "due": "+190d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Ten slides"
+                  },
+                  {
+                    "title": "Five likely questions"
+                  },
+                  {
+                    "title": "Practice with friends"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

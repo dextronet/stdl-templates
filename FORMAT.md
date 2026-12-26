@@ -556,7 +556,7 @@ The catalog's check writes this into `catalog.json` (a database's into `database
 
 `npm run check` checks everything on this page that the app checks, and a little more for this catalog:
 
-- the folder's name is the template's `id`, and the folder holds only `template.json` (a whole database: `database.json`) and `preview.png` (a database's folder also `page.json`, which Dextronet makes from it for the website);
+- the folder's name is the template's `id`, and the folder holds only `template.json` (a whole database: `database.json`) and `preview.png` (a database's folder also `about.md`, the text of its page on the website, if it has one, and `page.json`, which Dextronet makes from both for the website);
 - a whole database is in `databases/`, everything else in `templates/`;
 - the `category` is in `categories.json`, and the `license` is `CC-BY-4.0` (Dextronet's own Swift Mind Freedom keeps all rights);
 - every reference names a key of the right kind, including a Document's, and every `@list:<key>` a list question;

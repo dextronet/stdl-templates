@@ -1,0 +1,957 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "wedding-planner",
+  "name": "Wedding Planner",
+  "description": "From “yes” to the thank-you cards: a checklist by month, guests with answers and tables, vendors with prices and deposits, a budget that adds itself up and a schedule for the big day.",
+  "category": "events",
+  "tags": [
+    "wedding",
+    "wedding-checklist",
+    "guest-list",
+    "wedding-budget",
+    "seating"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Side",
+        "type": "select",
+        "options": [
+          {
+            "name": "Partner 1",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Partner 2",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Friends",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Answer",
+        "type": "select",
+        "options": [
+          {
+            "name": "Yes",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Waiting",
+            "color": "#E8590C"
+          },
+          {
+            "name": "No",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Guests",
+        "type": "number"
+      },
+      {
+        "name": "Table",
+        "type": "number"
+      },
+      {
+        "name": "Food",
+        "type": "select",
+        "options": [
+          {
+            "name": "Normal",
+            "color": "#868E96"
+          },
+          {
+            "name": "Vegetarian",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Vegan",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Gluten-free",
+            "color": "#F2B705"
+          }
+        ]
+      },
+      {
+        "name": "Price",
+        "type": "currency"
+      },
+      {
+        "name": "Deposit",
+        "type": "currency"
+      },
+      {
+        "name": "Booked",
+        "type": "checkbox"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Wedding Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:194",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Congratulations!\n\n1. Agree on three things that matter most to you both. Spend time and money there, and be relaxed about the rest.\n2. Write the first **guest list**. The number of guests decides almost everything else.\n3. Set the **budget** before you look at places.\n4. Book **date, place and photographer** first. They are gone first.\n\nThe dates count to a wedding in about **twelve months**. If yours is sooner, start with the tasks of high priority.\n\nOnce a week, talk about the wedding for half an hour. And on the other days about something else.\n"
+          }
+        ]
+      },
+      {
+        "key": "check",
+        "type": "list",
+        "name": "Checklist by month",
+        "icon": "stdl:1006",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "12 to 10 months before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Three things that matter most",
+                    "due": "+3d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "First guest list",
+                    "due": "+10d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Set the budget",
+                    "due": "+14d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Visit three places",
+                    "due": "+30d",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Room for everyone?"
+                      },
+                      {
+                        "title": "What if it rains?"
+                      },
+                      {
+                        "title": "How long may we stay?"
+                      },
+                      {
+                        "title": "What is included?"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Book the place and the date",
+                    "due": "+45d",
+                    "priority": "Highest"
+                  },
+                  {
+                    "title": "Photographer",
+                    "due": "+55d",
+                    "priority": "High"
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "9 to 7 months before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Save-the-date messages",
+                    "due": "+80d"
+                  },
+                  {
+                    "title": "Catering or menu",
+                    "due": "+95d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Music: band or DJ",
+                    "due": "+100d"
+                  },
+                  {
+                    "title": "Dress and suit: start looking",
+                    "due": "+110d"
+                  },
+                  {
+                    "title": "Ask the witnesses and helpers",
+                    "due": "+90d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "6 to 4 months before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Papers for the registry office",
+                    "due": "+180d",
+                    "priority": "Highest"
+                  },
+                  {
+                    "title": "Rings",
+                    "due": "+200d"
+                  },
+                  {
+                    "title": "Send the invitations",
+                    "due": "+215d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Flowers and decoration",
+                    "due": "+210d"
+                  },
+                  {
+                    "title": "Hotel rooms for guests",
+                    "due": "+190d"
+                  },
+                  {
+                    "title": "Honeymoon",
+                    "due": "+185d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 to 1 months before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Who hasn’t answered? Call them",
+                    "due": "+290d"
+                  },
+                  {
+                    "title": "Seating plan",
+                    "due": "+320d"
+                  },
+                  {
+                    "title": "Trial for hair and makeup",
+                    "due": "+300d"
+                  },
+                  {
+                    "title": "Write the vows",
+                    "due": "+325d"
+                  },
+                  {
+                    "title": "Final number of guests to the caterer",
+                    "due": "+335d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Schedule for everyone who helps",
+                    "due": "+338d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "The last week",
+            "icon": "stdl:1189",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Pick up dress, suit and rings",
+                    "due": "+358d",
+                    "priority": "Highest"
+                  },
+                  {
+                    "title": "Envelopes with the last payments",
+                    "due": "+361d"
+                  },
+                  {
+                    "title": "Emergency bag: plasters, needle, tissues, snacks",
+                    "due": "+362d"
+                  },
+                  {
+                    "title": "An evening off, just the two of you",
+                    "due": "+363d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Afterwards",
+            "icon": "stdl:92",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Return what was borrowed",
+                    "due": "+369d"
+                  },
+                  {
+                    "title": "Thank-you cards",
+                    "due": "+395d"
+                  },
+                  {
+                    "title": "Choose pictures for the album",
+                    "due": "+410d"
+                  },
+                  {
+                    "title": "Change names on papers, if you do",
+                    "due": "+400d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Guests",
+        "icon": "stdl:34",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Guest list",
+            "icon": "stdl:1196",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Grandma Rose",
+                    "fields": {
+                      "Side": "Partner 1",
+                      "Answer": "Yes",
+                      "Guests": 1,
+                      "Table": 1,
+                      "Food": "Normal"
+                    }
+                  },
+                  {
+                    "title": "Uncle Ben and Clara",
+                    "fields": {
+                      "Side": "Partner 1",
+                      "Answer": "Yes",
+                      "Guests": 2,
+                      "Table": 1,
+                      "Food": "Vegetarian"
+                    }
+                  },
+                  {
+                    "title": "Family Novak",
+                    "fields": {
+                      "Side": "Partner 2",
+                      "Answer": "Waiting",
+                      "Guests": 4,
+                      "Food": "Normal"
+                    }
+                  },
+                  {
+                    "title": "Priya and Tom",
+                    "fields": {
+                      "Side": "Friends",
+                      "Answer": "Yes",
+                      "Guests": 2,
+                      "Table": 3,
+                      "Food": "Vegan"
+                    }
+                  },
+                  {
+                    "title": "Coach Miller",
+                    "fields": {
+                      "Side": "Friends",
+                      "Answer": "No",
+                      "Guests": 0
+                    }
+                  },
+                  {
+                    "title": "Aunt Eva",
+                    "fields": {
+                      "Side": "Partner 2",
+                      "Answer": "Waiting",
+                      "Guests": 1,
+                      "Food": "Gluten-free"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Tables",
+            "icon": "stdl:161",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Table 1**: grandparents, parents, siblings\n\n**Table 2**: family Novak, Aunt Eva\n\n**Table 3**: friends from university\n\n*Tip:* seat people so that each knows at least two others at the table.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Vendors",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Offers and bookings",
+            "icon": "stdl:35",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Old Mill: place",
+                    "due": "+20d",
+                    "status": "In progress",
+                    "fields": {
+                      "Price": 3800,
+                      "Deposit": 1000,
+                      "Booked": false
+                    },
+                    "notes": "Garden for 80 people, open until 2:00. Ask about chairs."
+                  },
+                  {
+                    "title": "Anna Light: photographer",
+                    "due": "+25d",
+                    "fields": {
+                      "Price": 1900,
+                      "Deposit": 500,
+                      "Booked": false
+                    }
+                  },
+                  {
+                    "title": "Green Table: catering",
+                    "due": "+60d",
+                    "fields": {
+                      "Price": 4200,
+                      "Deposit": 800,
+                      "Booked": false
+                    }
+                  },
+                  {
+                    "title": "DJ Marco",
+                    "due": "+70d",
+                    "fields": {
+                      "Price": 700,
+                      "Deposit": 150,
+                      "Booked": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Questions for every vendor",
+            "icon": "stdl:117",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- Are you free on our date?\n- What exactly is included, what costs extra?\n- How long are you there?\n- What happens if you are ill, or if we have to move the date?\n- When is the deposit due, when the rest?\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Budget",
+                  "dims": {
+                    "rows": 11,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "What",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Plan (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Real (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Paid (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Still to pay (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Place",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 3800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 1000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C2-D2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Food and drinks",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 4500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C3-D3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Photographer",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 1900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C4-D4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Dress and suit",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C5-D5",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Rings",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C6-D6",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Music",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 700,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 700,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 150,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C7-D7",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Flowers and decoration",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 800,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C8-D8",
+                        "s": 2
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "Invitations",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 250,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 180,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 180,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C9-D9",
+                        "s": 2
+                      }
+                    },
+                    "9": {
+                      "0": {
+                        "v": "Reserve",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 900,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C10-D10",
+                        "s": 2
+                      }
+                    },
+                    "10": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B10)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C10)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D10)",
+                        "s": 3
+                      },
+                      "4": {
+                        "f": "=SUM(E2:E10)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 210
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 120
+                    },
+                    "4": {
+                      "w": 130
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "The big day",
+        "icon": "stdl:98",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "08:30 Breakfast. Really!",
+                "due": "+365d 08:30"
+              },
+              {
+                "title": "09:30 Hair and makeup",
+                "due": "+365d 09:30"
+              },
+              {
+                "title": "12:30 Photos of the two of you",
+                "due": "+365d 12:30"
+              },
+              {
+                "title": "14:00 Ceremony",
+                "due": "+365d 14:00",
+                "priority": "Highest"
+              },
+              {
+                "title": "15:00 Drinks and congratulations",
+                "due": "+365d 15:00"
+              },
+              {
+                "title": "17:00 Dinner, first speech",
+                "due": "+365d 17:00"
+              },
+              {
+                "title": "19:30 First dance",
+                "due": "+365d 19:30"
+              },
+              {
+                "title": "21:00 Cake",
+                "due": "+365d 21:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Photo corner with old family pictures"
+              },
+              {
+                "title": "Children’s table with things to draw"
+              },
+              {
+                "title": "Guest book: one question per page"
+              },
+              {
+                "title": "Song wishes on the invitation"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

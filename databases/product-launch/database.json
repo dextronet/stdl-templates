@@ -1,0 +1,613 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "product-launch",
+  "name": "Product Launch",
+  "description": "Bring something new into the world without chaos: a countdown from twelve weeks before to four weeks after, lists for product, marketing, sales and support, a launch-day plan by the hour and a go or no-go check.",
+  "category": "projects",
+  "tags": [
+    "product-launch",
+    "go-to-market",
+    "startup",
+    "checklist",
+    "launch-plan"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Area",
+        "type": "select",
+        "options": [
+          {
+            "name": "Product",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Marketing",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Support",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Legal & money",
+            "color": "#7048E8"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Product Launch",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "How to use the countdown",
+        "icon": "stdl:197",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "The dates count to a launch in **twelve weeks**. If yours is sooner, move the tasks and drop what you can do without.\n\n- **Go or no-go** one week before: if a *must* isn’t ready, move the date. Nobody remembers a week, everybody remembers a broken launch.\n- Give each task **one** owner.\n- After the launch, the work with real customers begins. Keep two people free for it.\n"
+          }
+        ]
+      },
+      {
+        "key": "countdown",
+        "type": "list",
+        "name": "Countdown",
+        "icon": "stdl:1187",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "12 to 9 weeks before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Who is it for, and what does it replace?",
+                    "due": "+5d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Product"
+                    }
+                  },
+                  {
+                    "title": "Talk to ten possible customers",
+                    "due": "+12d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Product"
+                    }
+                  },
+                  {
+                    "title": "Name, one-sentence description, price",
+                    "due": "+18d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Set the launch date",
+                    "due": "+20d",
+                    "priority": "Highest",
+                    "fields": {
+                      "Area": "Product"
+                    }
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "8 to 5 weeks before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Waiting list page is online",
+                    "due": "+30d",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Test with 20 early users",
+                    "due": "+40d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Product"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Invite"
+                      },
+                      {
+                        "title": "Collect feedback in one list"
+                      },
+                      {
+                        "title": "Fix the three worst problems"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Pictures and a short video",
+                    "due": "+45d",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Terms, privacy, taxes",
+                    "due": "+48d",
+                    "fields": {
+                      "Area": "Legal & money"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "4 to 2 weeks before",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Help pages and answers to 15 questions",
+                    "due": "+58d",
+                    "fields": {
+                      "Area": "Support"
+                    }
+                  },
+                  {
+                    "title": "Press text and list of 30 contacts",
+                    "due": "+60d",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Train sales and support",
+                    "due": "+66d",
+                    "fields": {
+                      "Area": "Support"
+                    }
+                  },
+                  {
+                    "title": "Payment tested with real money",
+                    "due": "+68d",
+                    "priority": "Highest",
+                    "fields": {
+                      "Area": "Legal & money"
+                    }
+                  },
+                  {
+                    "title": "Emails for the waiting list",
+                    "due": "+70d",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "The last week",
+            "icon": "stdl:1189",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Go or no-go",
+                    "due": "+77d 10:00",
+                    "priority": "Highest",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Area": "Product"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Product: no serious bug open"
+                      },
+                      {
+                        "title": "Payment works"
+                      },
+                      {
+                        "title": "Help pages are online"
+                      },
+                      {
+                        "title": "Somebody can answer questions all day"
+                      },
+                      {
+                        "title": "We can go back if something breaks"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Everything scheduled",
+                    "due": "+81d",
+                    "fields": {
+                      "Area": "Marketing"
+                    }
+                  },
+                  {
+                    "title": "Sleep",
+                    "due": "+83d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Launch day, by the hour",
+        "icon": "stdl:197",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "07:30 Final test on a phone and a computer",
+                "due": "+84d 07:30",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Area": "Product"
+                }
+              },
+              {
+                "title": "08:30 Open to everyone",
+                "due": "+84d 08:30",
+                "priority": "Highest",
+                "fields": {
+                  "Area": "Product"
+                }
+              },
+              {
+                "title": "09:00 Email to the waiting list",
+                "due": "+84d 09:00",
+                "fields": {
+                  "Area": "Marketing"
+                }
+              },
+              {
+                "title": "09:30 Posts and press",
+                "due": "+84d 09:30",
+                "fields": {
+                  "Area": "Marketing"
+                }
+              },
+              {
+                "title": "Every hour: numbers, questions, errors",
+                "due": "+84d 10:00",
+                "fields": {
+                  "Area": "Support"
+                }
+              },
+              {
+                "title": "18:00 Short look back, thank the team",
+                "due": "+84d 18:00",
+                "fields": {
+                  "Area": "Product"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Four weeks after",
+        "icon": "stdl:1200",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Answer every message within a day",
+                "due": "+88d",
+                "fields": {
+                  "Area": "Support"
+                }
+              },
+              {
+                "title": "List of the ten most frequent wishes",
+                "due": "+91d",
+                "fields": {
+                  "Area": "Product"
+                }
+              },
+              {
+                "title": "Ask happy customers for a review",
+                "due": "+98d",
+                "fields": {
+                  "Area": "Marketing"
+                }
+              },
+              {
+                "title": "Second wave: a story with first results",
+                "due": "+105d",
+                "fields": {
+                  "Area": "Marketing"
+                }
+              },
+              {
+                "title": "Look back: what would we do again?",
+                "due": "+112d",
+                "estimate_minutes": 90,
+                "fields": {
+                  "Area": "Product"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Feedback from testers",
+        "icon": "stdl:1114",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "The first screen is confusing",
+                "priority": "High",
+                "fields": {
+                  "Area": "Product"
+                }
+              },
+              {
+                "title": "Two people looked for the price",
+                "fields": {
+                  "Area": "Marketing"
+                }
+              },
+              {
+                "title": "“I would pay for the export”",
+                "fields": {
+                  "Area": "Product"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Texts",
+        "icon": "stdl:79",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**One sentence:** For [people] who [problem], [product] is [category] that [benefit].\n\n**Email subject lines:** “It’s here”, “You asked for it”, “Open the doors”\n\n**For the press:** What is new? Why now? Who is behind it? A quote, a number, a picture, a contact.\n"
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Numbers",
+        "icon": "stdl:1111",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Launch numbers",
+                  "dims": {
+                    "rows": 5,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Measure",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Goal",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Reached",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Rate",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "On the waiting list",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 500,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Visitors on launch day",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3000,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Sign-ups in week 1",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4/B4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Paying after 30 days",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 60,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C5/B5",
+                        "s": 4
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 230
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

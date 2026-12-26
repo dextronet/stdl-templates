@@ -1,0 +1,409 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "rapid-log-journal",
+  "name": "Bullet Journal Style Log",
+  "description": "The paper notebook method, digital: rapid logging with short lines, a daily log, a monthly log, a future log, collections and the monthly migration that asks of every open task whether it still matters.",
+  "category": "personal",
+  "tags": [
+    "bullet-journal",
+    "journal",
+    "rapid-logging",
+    "monthly-log",
+    "planner"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "today",
+    "fields": [
+      {
+        "name": "Entry",
+        "type": "select",
+        "options": [
+          {
+            "name": "Task",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Event",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Note",
+            "color": "#1C7ED6"
+          }
+        ]
+      },
+      {
+        "name": "Signifier",
+        "type": "select",
+        "options": [
+          {
+            "name": "Priority",
+            "color": "#E03131"
+          },
+          {
+            "name": "Inspiration",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Look up",
+            "color": "#0C8599"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Bullet Journal Style Log",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Key and index",
+        "icon": "stdl:50",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Rapid logging** means short lines instead of long sentences.\n\n- A **task** is something to do. Tick it off, or move it on.\n- An **event** has a date. Write it before or after it happens.\n- A **note** is a fact or an idea you don’t want to forget.\n\nMark what matters with *Signifier*: **Priority**, **Inspiration** or **Look up**.\n\n**Index**\n\n- Daily log: this week, day by day\n- Monthly log: dates and tasks for the month\n- Future log: everything later\n- Collections: lists around one subject\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Daily log",
+        "icon": "stdl:1016",
+        "children": [
+          {
+            "key": "today",
+            "type": "todo_list",
+            "name": "Today",
+            "icon": "stdl:94",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Send the package to Nina",
+                    "due": "+0d",
+                    "fields": {
+                      "Entry": "Task",
+                      "Signifier": "Priority"
+                    }
+                  },
+                  {
+                    "title": "Lunch with Paul, 12:30",
+                    "due": "+0d 12:30",
+                    "fields": {
+                      "Entry": "Event"
+                    }
+                  },
+                  {
+                    "title": "Paul moves to Lisbon in May",
+                    "fields": {
+                      "Entry": "Note"
+                    }
+                  },
+                  {
+                    "title": "How do they make the green tiles?",
+                    "fields": {
+                      "Entry": "Note",
+                      "Signifier": "Look up"
+                    }
+                  },
+                  {
+                    "title": "Buy stamps",
+                    "due": "+0d",
+                    "fields": {
+                      "Entry": "Task"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Yesterday",
+            "icon": "stdl:1021",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Repair the lamp",
+                    "fields": {
+                      "Entry": "Task"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "First snow",
+                    "fields": {
+                      "Entry": "Event"
+                    }
+                  },
+                  {
+                    "title": "Start with the end: tell the story backwards",
+                    "fields": {
+                      "Entry": "Note",
+                      "Signifier": "Inspiration"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Monthly log",
+        "icon": "stdl:1009",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Calendar page",
+            "icon": "stdl:1009",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "One line per day that matters.\n\n- 3 Dentist, 9:00\n- 8 Dinner at our place\n- 14 Concert\n- 21 Mom’s birthday\n- 28 Migration\n"
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Tasks this month",
+            "icon": "stdl:1006",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Present for Mom",
+                    "due": "+12d",
+                    "fields": {
+                      "Entry": "Task",
+                      "Signifier": "Priority"
+                    }
+                  },
+                  {
+                    "title": "Choose the summer dates",
+                    "due": "+18d",
+                    "fields": {
+                      "Entry": "Task"
+                    }
+                  },
+                  {
+                    "title": "Return the borrowed ladder",
+                    "fields": {
+                      "Entry": "Task"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Future log",
+        "icon": "stdl:1017",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Renew the passport",
+                "due": "+75d",
+                "start": "+60d",
+                "fields": {
+                  "Entry": "Task"
+                }
+              },
+              {
+                "title": "Ana’s wedding",
+                "due": "+130d",
+                "fields": {
+                  "Entry": "Event"
+                }
+              },
+              {
+                "title": "Car inspection",
+                "due": "+95d",
+                "fields": {
+                  "Entry": "Task"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Collections",
+        "icon": "stdl:1039",
+        "children": [
+          {
+            "type": "list",
+            "name": "Books to read",
+            "icon": "stdl:19",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "The one about the lighthouse"
+                  },
+                  {
+                    "title": "A history of maps"
+                  },
+                  {
+                    "title": "Poems, slowly"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Films we want to see",
+            "icon": "stdl:1294",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Something funny for Friday"
+                  },
+                  {
+                    "title": "The documentary about whales"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Presents",
+            "icon": "stdl:209",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Mom: concert ticket"
+                  },
+                  {
+                    "title": "Nina: a warm hat"
+                  },
+                  {
+                    "title": "Paul: a map of Lisbon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Gratitude",
+            "icon": "stdl:92",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "One line a day.\n\n- The neighbor carried the box up\n- Sun at breakfast\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Trip to Lisbon",
+            "icon": "stdl:1035",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "When: after May. Ask Paul about a room. See: the tiles museum, the ferry, the hill with the view.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Migration",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Evening: today’s log",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "day",
+                  "time": "20:30"
+                }
+              },
+              {
+                "title": "End of the month: migrate",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "month",
+                  "day": 28,
+                  "time": "19:00"
+                },
+                "notes": "Take every open task and ask: **is it still worth my time?** If yes, write it again in the new month. If not, delete it. Writing it again is the point: it hurts a little, so only what matters comes along.",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Go through the open tasks"
+                  },
+                  {
+                    "title": "Look at the future log"
+                  },
+                  {
+                    "title": "Set up the new monthly log"
+                  },
+                  {
+                    "title": "Choose one thing to look forward to"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "eisenhower-matrix",
+  "name": "Eisenhower Matrix",
+  "description": "Decide what deserves your time. Every task goes into one of four quadrants by two questions: is it urgent, and is it important? The priorities are named after what to do with it: Do, Schedule, Delegate, Drop.",
+  "category": "planning",
+  "tags": [
+    "eisenhower-matrix",
+    "prioritization",
+    "urgent-important",
+    "time-management",
+    "productivity"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "two",
+    "fields": [
+      {
+        "name": "Goal",
+        "type": "select",
+        "options": [
+          {
+            "name": "Work",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Health",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Learning",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Family",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Who",
+        "type": "text",
+        "description": "Who does it instead of you."
+      }
+    ],
+    "priorities": [
+      {
+        "name": "Do",
+        "color": "#FF8A80"
+      },
+      {
+        "name": "Schedule",
+        "color": "#B9F6CA"
+      },
+      {
+        "name": "To sort",
+        "color": "#E1BEE7"
+      },
+      {
+        "name": "Delegate",
+        "color": "#FFD180"
+      },
+      {
+        "name": "Drop",
+        "color": "#CFD8DC"
+      }
+    ],
+    "filters": [
+      {
+        "name": "Do now",
+        "priority": "Do"
+      },
+      {
+        "name": "Schedule",
+        "priority": "Schedule"
+      },
+      {
+        "name": "Delegate",
+        "priority": "Delegate"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Eisenhower Matrix",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sort these into the four quadrants",
+                "due": "+0d",
+                "priority": "Do",
+                "estimate_minutes": 10
+              },
+              {
+                "title": "Update the price list",
+                "priority": "To sort"
+              },
+              {
+                "title": "Answer the survey from the bank",
+                "priority": "To sort"
+              },
+              {
+                "title": "Ask the team about the summer party",
+                "priority": "To sort"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Two questions",
+        "icon": "stdl:1185",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Ask of every task:\n\n- **Is it important?** Does it bring one of your own goals closer, or would there be real harm without it?\n- **Is it urgent?** Does it have to happen today or tomorrow?\n\n| | Urgent | Not urgent |\n| --- | --- | --- |\n| **Important** | 1 Do it now | 2 Schedule it |\n| **Not important** | 3 Delegate it | 4 Drop it |\n\nThe second quadrant is the one that changes your life, and the one that never shouts. **Give every task in it a date.**\n\nKeep at most five tasks in the first quadrant. If there are more, some of them aren’t really urgent.\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "1 Do: urgent and important",
+        "icon": "stdl:121",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Send the offer to the client before noon",
+                "due": "+0d 12:00",
+                "priority": "Do",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Goal": "Work"
+                }
+              },
+              {
+                "title": "Fix the error in the monthly report",
+                "due": "+0d",
+                "priority": "Do",
+                "estimate_minutes": 45,
+                "fields": {
+                  "Goal": "Work"
+                }
+              },
+              {
+                "title": "Pick up the medicine",
+                "due": "+0d 17:00",
+                "priority": "Do",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Goal": "Health"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "two",
+        "type": "todo_list",
+        "name": "2 Schedule: important, not urgent",
+        "icon": "stdl:119",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Plan the next quarter",
+                "due": "+4d 09:00",
+                "priority": "Schedule",
+                "estimate_minutes": 120,
+                "fields": {
+                  "Goal": "Work"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "What went well?",
+                    "priority": "Schedule"
+                  },
+                  {
+                    "title": "Three goals",
+                    "priority": "Schedule"
+                  },
+                  {
+                    "title": "What to stop",
+                    "priority": "Schedule"
+                  }
+                ]
+              },
+              {
+                "title": "Exercise",
+                "priority": "Schedule",
+                "estimate_minutes": 45,
+                "fields": {
+                  "Goal": "Health"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    3,
+                    5
+                  ],
+                  "time": "07:00"
+                }
+              },
+              {
+                "title": "Book the yearly checkup",
+                "due": "+3d",
+                "priority": "Schedule",
+                "estimate_minutes": 10,
+                "fields": {
+                  "Goal": "Health"
+                }
+              },
+              {
+                "title": "Read one chapter of the course book",
+                "priority": "Schedule",
+                "estimate_minutes": 40,
+                "fields": {
+                  "Goal": "Learning"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2,
+                    4
+                  ],
+                  "time": "20:00"
+                }
+              },
+              {
+                "title": "An evening without phones",
+                "priority": "Schedule",
+                "fields": {
+                  "Goal": "Family"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "18:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "3 Delegate: urgent, not important",
+        "icon": "stdl:122",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Order the coffee for the office",
+                "due": "+1d",
+                "priority": "Delegate",
+                "fields": {
+                  "Who": "Office manager"
+                }
+              },
+              {
+                "title": "Answer the supplier’s standard questions",
+                "due": "+1d",
+                "priority": "Delegate",
+                "fields": {
+                  "Who": "Sam"
+                }
+              },
+              {
+                "title": "Set up the meeting room",
+                "due": "+2d",
+                "priority": "Delegate",
+                "fields": {
+                  "Who": "Sam"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "4 Drop: neither",
+        "icon": "stdl:1052",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Compare phone cases again",
+                "priority": "Drop"
+              },
+              {
+                "title": "Tidy the folder of old downloads",
+                "priority": "Drop"
+              },
+              {
+                "title": "Read the newsletters from last year",
+                "priority": "Drop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sort new tasks into the matrix",
+                "priority": "Schedule",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "08:30"
+                }
+              },
+              {
+                "title": "Weekly look: how much time went into quadrant 2?",
+                "priority": "Schedule",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "15:30"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "What kept landing in quadrant 1? Could it have been planned?",
+                    "priority": "Schedule"
+                  },
+                  {
+                    "title": "What can I hand over for good?",
+                    "priority": "Schedule"
+                  },
+                  {
+                    "title": "What can I say no to?",
+                    "priority": "Schedule"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "My goals",
+        "icon": "stdl:126",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Work: a calm quarter with three finished projects"
+              },
+              {
+                "title": "Health: exercise three times a week"
+              },
+              {
+                "title": "Learning: finish the course by summer"
+              },
+              {
+                "title": "Family: one free evening a week"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

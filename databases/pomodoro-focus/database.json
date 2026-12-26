@@ -1,0 +1,516 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "pomodoro-focus",
+  "name": "Pomodoro Focus",
+  "description": "Work in short, focused rounds. Plan each task in pomodoros of 25 minutes, write interruptions down instead of following them, and compare your guess with what it really took. With an activity list, a plan for today and a sheet for your records.",
+  "category": "planning",
+  "tags": [
+    "pomodoro",
+    "focus",
+    "concentration",
+    "study",
+    "time-management"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "today",
+    "fields": [
+      {
+        "name": "Planned",
+        "type": "number",
+        "description": "Rounds of 25 minutes you expect."
+      },
+      {
+        "name": "Done rounds",
+        "type": "number",
+        "description": "Rounds you have finished."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Pomodoro Focus",
+    "children": [
+      {
+        "key": "howto",
+        "type": "memo",
+        "name": "The five steps",
+        "icon": "stdl:1187",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "1. Choose one task from **Today**.\n2. Set a timer for **25 minutes**.\n3. Work on this task only. If something comes to mind, write it into **Interruptions** and go on.\n4. When it rings, take a **5-minute break**. Stand up.\n5. After four rounds, take a **longer break** of 15 to 30 minutes.\n\n**Planned** is your guess in pomodoros. Add one to **Done rounds** after each. A task with more than five rounds is too big: split it. Several tiny tasks share one round.\n"
+          }
+        ]
+      },
+      {
+        "key": "today",
+        "type": "todo_list",
+        "name": "Today",
+        "icon": "stdl:1186",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Write the introduction",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 75,
+                "fields": {
+                  "Planned": 3,
+                  "Done rounds": 1
+                }
+              },
+              {
+                "title": "Learn chapter 4 for the exam",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 100,
+                "fields": {
+                  "Planned": 4,
+                  "Done rounds": 0
+                }
+              },
+              {
+                "title": "Small things: two emails, one form, book the room",
+                "due": "+0d",
+                "estimate_minutes": 25,
+                "fields": {
+                  "Planned": 1,
+                  "Done rounds": 0
+                }
+              },
+              {
+                "title": "Clean up the slides",
+                "due": "+0d",
+                "priority": "Low",
+                "estimate_minutes": 50,
+                "fields": {
+                  "Planned": 2,
+                  "Done rounds": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Activity inventory",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Outline of the second part",
+                "estimate_minutes": 50,
+                "fields": {
+                  "Planned": 2
+                }
+              },
+              {
+                "title": "Practice questions, set 1",
+                "estimate_minutes": 75,
+                "fields": {
+                  "Planned": 3
+                }
+              },
+              {
+                "title": "Read the article about sleep and memory",
+                "estimate_minutes": 25,
+                "fields": {
+                  "Planned": 1
+                }
+              },
+              {
+                "title": "Plan the group project",
+                "estimate_minutes": 50,
+                "fields": {
+                  "Planned": 2
+                }
+              },
+              {
+                "title": "Sort the photos",
+                "priority": "Low",
+                "estimate_minutes": 125,
+                "fields": {
+                  "Planned": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Interruptions",
+        "icon": "stdl:115",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Look up the opening hours of the library"
+              },
+              {
+                "title": "Answer Tom about Saturday"
+              },
+              {
+                "title": "New idea for the title"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Breaks",
+        "icon": "stdl:99",
+        "children": [
+          {
+            "type": "list",
+            "name": "5 minutes",
+            "icon": "stdl:99",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Fill the water glass"
+                  },
+                  {
+                    "title": "Open the window"
+                  },
+                  {
+                    "title": "Stretch neck and shoulders"
+                  },
+                  {
+                    "title": "Look out of the window, not at the phone"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "20 minutes",
+            "icon": "stdl:201",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "A walk around the block"
+                  },
+                  {
+                    "title": "Cook something small"
+                  },
+                  {
+                    "title": "Call a friend"
+                  },
+                  {
+                    "title": "Lie down"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Record",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Record",
+                  "dims": {
+                    "rows": 7,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Day",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Planned rounds",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Finished rounds",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Reached",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Monday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Tuesday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Wednesday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4/B4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Thursday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C5/B5",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Friday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C6/B6",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Week",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B6)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C6)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=C7/B7",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 120
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 130
+                    },
+                    "3": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Morning: choose today’s rounds",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "08:45"
+                }
+              },
+              {
+                "title": "Evening: write down the rounds and what disturbed you",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "17:00"
+                }
+              },
+              {
+                "title": "Weekly: were the guesses right?",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "16:00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

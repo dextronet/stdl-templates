@@ -1,0 +1,865 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "habit-tracker",
+  "name": "Habit Tracker",
+  "description": "Build habits that stay. Small daily and weekly habits as repeating tasks, a month sheet that counts your days, plans for getting started and for bad days, and a monthly look at what helps.",
+  "category": "personal",
+  "tags": [
+    "habit-tracker",
+    "habits",
+    "routine",
+    "self-improvement",
+    "streak"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "daily",
+    "fields": [
+      {
+        "name": "Part",
+        "type": "select",
+        "options": [
+          {
+            "name": "Body",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Mind",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Sleep",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "People",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Cue",
+        "type": "text",
+        "description": "After what, or when, you do it."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Habit Tracker",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Make it easy to begin",
+        "icon": "stdl:127",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**1. Make it tiny.** Two minutes on the first day: one page, one push-up, one glass of water.\n\n**2. Hang it on something.** “After I pour my coffee, I write one sentence.”\n\n**3. Make it visible.** The book lies on the pillow, the shoes stand by the door.\n\n**4. Never miss twice.** One missed day changes nothing. Two are the start of a new habit.\n\nBegin with **two or three habits**. Add another only when these feel strange to leave out.\n"
+          }
+        ]
+      },
+      {
+        "key": "daily",
+        "type": "todo_list",
+        "name": "Every day",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Drink a glass of water after getting up",
+                "estimate_minutes": 2,
+                "fields": {
+                  "Part": "Body",
+                  "Cue": "After I switch off the alarm"
+                },
+                "repeat": {
+                  "every": "day",
+                  "time": "07:00"
+                }
+              },
+              {
+                "title": "Read ten pages",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Part": "Mind",
+                  "Cue": "When I am in bed"
+                },
+                "repeat": {
+                  "every": "day",
+                  "time": "21:30"
+                }
+              },
+              {
+                "title": "Ten minutes outside",
+                "estimate_minutes": 10,
+                "fields": {
+                  "Part": "Body",
+                  "Cue": "After lunch"
+                },
+                "repeat": {
+                  "every": "day",
+                  "time": "12:30"
+                }
+              },
+              {
+                "title": "Write down one good thing",
+                "estimate_minutes": 3,
+                "fields": {
+                  "Part": "Mind",
+                  "Cue": "After brushing my teeth"
+                },
+                "repeat": {
+                  "every": "day",
+                  "time": "21:15"
+                }
+              },
+              {
+                "title": "Phone away at 22:00",
+                "fields": {
+                  "Part": "Sleep",
+                  "Cue": "When I put it on the charger in the hall"
+                },
+                "repeat": {
+                  "every": "day",
+                  "time": "22:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Every week",
+        "icon": "stdl:1016",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Exercise",
+                "estimate_minutes": 40,
+                "fields": {
+                  "Part": "Body",
+                  "Cue": "Right after work"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    3,
+                    5
+                  ],
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Call someone I like",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Part": "People",
+                  "Cue": "With the Sunday tea"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "16:00"
+                }
+              },
+              {
+                "title": "Plan the meals",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Part": "Body",
+                  "Cue": "Before shopping"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "10:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "This month",
+        "icon": "stdl:1009",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Month",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 34
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Habit (1 = done)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "1",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "2",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "3",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "4",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "5",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "6": {
+                        "v": "6",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "7": {
+                        "v": "7",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "8": {
+                        "v": "8",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "9": {
+                        "v": "9",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "10": {
+                        "v": "10",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "11": {
+                        "v": "11",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "12": {
+                        "v": "12",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "13": {
+                        "v": "13",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "14": {
+                        "v": "14",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "15": {
+                        "v": "15",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "16": {
+                        "v": "16",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "17": {
+                        "v": "17",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "18": {
+                        "v": "18",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "19": {
+                        "v": "19",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "20": {
+                        "v": "20",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "21": {
+                        "v": "21",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "22": {
+                        "v": "22",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "23": {
+                        "v": "23",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "24": {
+                        "v": "24",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "25": {
+                        "v": "25",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "26": {
+                        "v": "26",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "27": {
+                        "v": "27",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "28": {
+                        "v": "28",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "29": {
+                        "v": "29",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "30": {
+                        "v": "30",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "31": {
+                        "v": "31",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "32": {
+                        "v": "Days",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "33": {
+                        "v": "Rate",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Water",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "6": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "32": {
+                        "f": "=SUM(B2:AF2)",
+                        "s": 6
+                      },
+                      "33": {
+                        "f": "=AG2/31",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Read",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "32": {
+                        "f": "=SUM(B3:AF3)",
+                        "s": 6
+                      },
+                      "33": {
+                        "f": "=AG3/31",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Outside",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "6": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "32": {
+                        "f": "=SUM(B4:AF4)",
+                        "s": 6
+                      },
+                      "33": {
+                        "f": "=AG4/31",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Good thing",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "32": {
+                        "f": "=SUM(B5:AF5)",
+                        "s": 6
+                      },
+                      "33": {
+                        "f": "=AG5/31",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Phone away",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 1,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "32": {
+                        "f": "=SUM(B6:AF6)",
+                        "s": 6
+                      },
+                      "33": {
+                        "f": "=AG6/31",
+                        "s": 4
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 190
+                    },
+                    "1": {
+                      "w": 34
+                    },
+                    "2": {
+                      "w": 34
+                    },
+                    "3": {
+                      "w": 34
+                    },
+                    "4": {
+                      "w": 34
+                    },
+                    "5": {
+                      "w": 34
+                    },
+                    "6": {
+                      "w": 34
+                    },
+                    "7": {
+                      "w": 34
+                    },
+                    "8": {
+                      "w": 34
+                    },
+                    "9": {
+                      "w": 34
+                    },
+                    "10": {
+                      "w": 34
+                    },
+                    "11": {
+                      "w": 34
+                    },
+                    "12": {
+                      "w": 34
+                    },
+                    "13": {
+                      "w": 34
+                    },
+                    "14": {
+                      "w": 34
+                    },
+                    "15": {
+                      "w": 34
+                    },
+                    "16": {
+                      "w": 34
+                    },
+                    "17": {
+                      "w": 34
+                    },
+                    "18": {
+                      "w": 34
+                    },
+                    "19": {
+                      "w": 34
+                    },
+                    "20": {
+                      "w": 34
+                    },
+                    "21": {
+                      "w": 34
+                    },
+                    "22": {
+                      "w": 34
+                    },
+                    "23": {
+                      "w": 34
+                    },
+                    "24": {
+                      "w": 34
+                    },
+                    "25": {
+                      "w": 34
+                    },
+                    "26": {
+                      "w": 34
+                    },
+                    "27": {
+                      "w": 34
+                    },
+                    "28": {
+                      "w": 34
+                    },
+                    "29": {
+                      "w": 34
+                    },
+                    "30": {
+                      "w": 34
+                    },
+                    "31": {
+                      "w": 34
+                    },
+                    "32": {
+                      "w": 70
+                    },
+                    "33": {
+                      "w": 80
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Plans",
+        "icon": "stdl:1179",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Habits I want to start",
+            "icon": "stdl:1181",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Stretch in the morning",
+                    "fields": {
+                      "Part": "Body",
+                      "Cue": "While the coffee runs"
+                    }
+                  },
+                  {
+                    "title": "Learn five words of Italian",
+                    "fields": {
+                      "Part": "Mind",
+                      "Cue": "On the train"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Habits I want to lose",
+            "icon": "stdl:128",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Looking at the phone in bed: charger into the hall"
+                  },
+                  {
+                    "title": "Snacks at the desk: fruit bowl instead"
+                  },
+                  {
+                    "title": "Saying yes at once: “I’ll tell you tomorrow”"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "If the day goes wrong",
+            "icon": "stdl:228",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "| If … | then … |\n| --- | --- |\n| I am too tired to exercise | I put on the shoes and walk five minutes |\n| I come home late | I read one page |\n| I am away | I only keep the water and the good thing |\n| I missed a day | I start again today, without catching up |\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1010",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sunday: fill in the month sheet",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "19:00"
+                }
+              },
+              {
+                "title": "First of the month: look back, copy the sheet, choose the habits",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Which habit ran by itself?"
+                  },
+                  {
+                    "title": "Which one is too big? Halve it"
+                  },
+                  {
+                    "title": "Is there room for a new one?"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Rewards",
+        "icon": "stdl:209",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "7 days: a long bath"
+              },
+              {
+                "title": "30 days: a new book"
+              },
+              {
+                "title": "100 days: a weekend away"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

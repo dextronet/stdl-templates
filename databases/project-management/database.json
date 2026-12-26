@@ -1,0 +1,846 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "project-management",
+  "name": "Project Management",
+  "description": "A complete project from the charter to the lessons learned: phases with milestones, a work breakdown, risks and decisions, people and their roles, meetings, change requests and a budget that compares plan and reality.",
+  "category": "projects",
+  "tags": [
+    "project-management",
+    "project-plan",
+    "milestones",
+    "risk-register",
+    "budget"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "questions": [
+    {
+      "key": "project",
+      "label": "What is the project called?",
+      "default": "New Order System",
+      "help": "It goes into the project charter."
+    }
+  ],
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "Milestone",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Deliverable",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Task",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Owner",
+        "type": "text"
+      },
+      {
+        "name": "Chance",
+        "type": "select",
+        "options": [
+          {
+            "name": "High",
+            "color": "#E03131"
+          },
+          {
+            "name": "Medium",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Low",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "Impact",
+        "type": "select",
+        "options": [
+          {
+            "name": "High",
+            "color": "#E03131"
+          },
+          {
+            "name": "Medium",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Low",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Project Management",
+    "children": [
+      {
+        "key": "charter",
+        "type": "document",
+        "name": "Project Charter",
+        "icon": "stdl:1182",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Project charter: {{project}}\n\nOne page that everyone agrees on before the work begins.\n\n## Why\n\nWhat problem do we solve, and for whom? What happens if we do nothing?\n\n## What we deliver\n\n- Result 1\n- Result 2\n\n**Not included:** write down what people might expect but won’t get.\n\n## How we measure success\n\n| Measure | Now | Goal |\n| --- | --- | --- |\n| Time per order | 25 min | 10 min |\n| Complaints per month | 14 | 5 |\n\n## Limits\n\n- Finished in about four months\n- Budget: 40,000 USD\n- Team: four people, half of their time\n"
+          }
+        ]
+      },
+      {
+        "key": "plan",
+        "type": "list",
+        "name": "Plan",
+        "icon": "stdl:1194",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "1 Start",
+            "icon": "stdl:119",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Charter signed",
+                    "due": "+7d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Milestone",
+                      "Owner": "Project lead"
+                    }
+                  },
+                  {
+                    "title": "Kick-off meeting",
+                    "due": "+9d 10:00",
+                    "estimate_minutes": 90,
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Project lead"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Invite everyone"
+                      },
+                      {
+                        "title": "Goals and roles"
+                      },
+                      {
+                        "title": "How we work together"
+                      },
+                      {
+                        "title": "First risks"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Agree how to report",
+                    "due": "+10d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Project lead"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "2 Planning",
+            "icon": "stdl:1008",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Interview five users",
+                    "due": "+16d",
+                    "estimate_minutes": 300,
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Analyst"
+                    }
+                  },
+                  {
+                    "title": "List of requirements",
+                    "due": "+22d",
+                    "priority": "High",
+                    "estimate_minutes": 480,
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Analyst"
+                    }
+                  },
+                  {
+                    "title": "Schedule and budget approved",
+                    "due": "+28d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Milestone",
+                      "Owner": "Sponsor"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 Doing the work",
+            "icon": "stdl:1181",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "First version",
+                    "due": "+55d",
+                    "fields": {
+                      "Kind": "Deliverable",
+                      "Owner": "Team"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Data model"
+                      },
+                      {
+                        "title": "Order form"
+                      },
+                      {
+                        "title": "Overview page"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Connect the warehouse system",
+                    "due": "+62d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Developer"
+                    }
+                  },
+                  {
+                    "title": "Test with three users",
+                    "due": "+70d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Analyst"
+                    }
+                  },
+                  {
+                    "title": "Second version accepted",
+                    "due": "+85d",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Milestone",
+                      "Owner": "Sponsor"
+                    }
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "4 Handover",
+            "icon": "stdl:1183",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Train the team",
+                    "due": "+95d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Analyst"
+                    }
+                  },
+                  {
+                    "title": "Go live",
+                    "due": "+100d",
+                    "priority": "Highest",
+                    "fields": {
+                      "Kind": "Milestone",
+                      "Owner": "Project lead"
+                    }
+                  },
+                  {
+                    "title": "Two weeks of extra support",
+                    "due": "+114d",
+                    "start": "+100d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Developer"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "5 Close",
+            "icon": "stdl:1180",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Lessons learned meeting",
+                    "due": "+116d",
+                    "estimate_minutes": 90,
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Project lead"
+                    }
+                  },
+                  {
+                    "title": "Final report",
+                    "due": "+120d",
+                    "fields": {
+                      "Kind": "Deliverable",
+                      "Owner": "Project lead"
+                    }
+                  },
+                  {
+                    "title": "Thank the team",
+                    "due": "+120d",
+                    "fields": {
+                      "Kind": "Task",
+                      "Owner": "Sponsor"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Risks",
+        "icon": "stdl:115",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "The warehouse system can’t be connected in time",
+                "priority": "High",
+                "fields": {
+                  "Chance": "Medium",
+                  "Impact": "High",
+                  "Owner": "Developer"
+                },
+                "notes": "**Early sign:** no test access by week 5.\n\n**Plan B:** import a file once a day."
+              },
+              {
+                "title": "The analyst is needed in another project",
+                "fields": {
+                  "Chance": "High",
+                  "Impact": "Medium",
+                  "Owner": "Sponsor"
+                },
+                "notes": "**Prevent:** agree on fixed days now."
+              },
+              {
+                "title": "Users don’t like the change",
+                "fields": {
+                  "Chance": "Medium",
+                  "Impact": "High",
+                  "Owner": "Project lead"
+                },
+                "notes": "**Prevent:** let them test early, and show what gets easier."
+              },
+              {
+                "title": "Look at all risks again",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "interval": 2,
+                  "weekdays": [
+                    4
+                  ],
+                  "time": "09:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Issues & Change Requests",
+        "icon": "stdl:121",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Request: a report by region",
+                "status": "Waiting",
+                "fields": {
+                  "Owner": "Sponsor"
+                },
+                "notes": "Costs about three days. Decide in the next steering meeting."
+              },
+              {
+                "title": "Test computers are too slow",
+                "due": "+3d",
+                "priority": "High",
+                "fields": {
+                  "Owner": "Project lead"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Decision Log",
+        "icon": "stdl:1182",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Buy the form tool instead of building it",
+                "notes": "Cheaper over three years. Decided by the sponsor and the project lead."
+              },
+              {
+                "title": "Start with one location, then the other two"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "People",
+        "icon": "stdl:34",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Roles",
+            "icon": "stdl:34",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "| Role | Who | Decides about |\n| --- | --- | --- |\n| Sponsor | | Budget, goals, changes |\n| Project lead | | Schedule, daily work |\n| Analyst | | Requirements, tests |\n| Developer | | Technical solution |\n"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "name": "Stakeholders",
+            "icon": "stdl:1196",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Head of sales",
+                    "notes": "Wants fewer complaints. Short call every two weeks."
+                  },
+                  {
+                    "title": "Warehouse team",
+                    "notes": "Needs training early. Invite them to the first test."
+                  },
+                  {
+                    "title": "Works council or staff speakers",
+                    "notes": "Tell them before the kick-off."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Meetings",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Rhythm",
+            "icon": "stdl:1020",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Team meeting",
+                    "estimate_minutes": 30,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "10:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "What is finished?"
+                      },
+                      {
+                        "title": "What is next?"
+                      },
+                      {
+                        "title": "What is in the way?"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Status report",
+                    "estimate_minutes": 30,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "14:00"
+                    }
+                  },
+                  {
+                    "title": "Steering meeting",
+                    "estimate_minutes": 60,
+                    "repeat": {
+                      "every": "month",
+                      "day": 10,
+                      "time": "15:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Status report: template",
+            "icon": "stdl:45",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Overall:** green / yellow / red\n\n**Finished this week**\n\n**Next week**\n\n**Risks and problems**\n\n**Decisions we need, from whom, until when**\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Budget",
+                  "dims": {
+                    "rows": 7,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Item",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Plan (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Spent (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Left (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Used",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Software",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 12000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Outside help",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 15000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 2500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Equipment",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C4/B4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Training",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C5/B5",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Reserve (10%)",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      },
+                      "4": {
+                        "f": "=C6/B6",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B6)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C6)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 3
+                      },
+                      "4": {
+                        "f": "=C7/B7",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 210
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 130
+                    },
+                    "3": {
+                      "w": 130
+                    },
+                    "4": {
+                      "w": 90
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "Lessons Learned",
+        "icon": "stdl:11",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# Lessons learned\n\nFill it in while the project runs. At the end, nobody remembers the first month.\n\n| What happened | What we learned | What we do next time |\n| --- | --- | --- |\n| | | |\n"
+          }
+        ]
+      }
+    ]
+  }
+}

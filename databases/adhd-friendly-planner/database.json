@@ -1,0 +1,554 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "adhd-friendly-planner",
+  "name": "ADHD-Friendly Planner",
+  "description": "A planner for busy minds. One place to dump everything, three things a day, steps small enough to begin, time estimates that get checked, a menu of quick energy boosts and a gentle restart after a bad week.",
+  "category": "planning",
+  "tags": [
+    "adhd",
+    "planner",
+    "brain-dump",
+    "focus",
+    "small-steps"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "today",
+    "fields": [
+      {
+        "name": "Energy",
+        "type": "select",
+        "options": [
+          {
+            "name": "High",
+            "color": "#E03131"
+          },
+          {
+            "name": "Normal",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Low",
+            "color": "#2B8A3E"
+          }
+        ]
+      },
+      {
+        "name": "First step",
+        "type": "text",
+        "description": "So small that you can start now."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "ADHD-Friendly Planner",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Your brain dump: everything goes here first"
+              },
+              {
+                "title": "No order, no spelling, no guilt"
+              },
+              {
+                "title": "Buy a birthday card"
+              },
+              {
+                "title": "Did I answer the landlord?"
+              },
+              {
+                "title": "That noise the car makes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Read this first",
+        "icon": "stdl:92",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "This planner forgives you.\n\n- **Dump** everything into the Inbox, whenever it pops up.\n- **Three things a day.** Not ten. Three.\n- **Make the first step silly small.** “Open the document” is a step.\n- **See the time.** Guess how long it takes, then write down how long it took.\n- **You don’t have to catch up.** After a bad week, open **Restart** and begin again.\n\nLeave out whatever doesn’t help. A planner you use half is better than a perfect one you avoid.\n"
+          }
+        ]
+      },
+      {
+        "key": "today",
+        "type": "todo_list",
+        "name": "Today: three things",
+        "icon": "stdl:137",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Send the form to the school",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 15,
+                "fields": {
+                  "Energy": "Low",
+                  "First step": "Open the email from the school"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Open the email"
+                  },
+                  {
+                    "title": "Fill in the names"
+                  },
+                  {
+                    "title": "Press send"
+                  }
+                ]
+              },
+              {
+                "title": "Start the report: only the headings",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 25,
+                "fields": {
+                  "Energy": "High",
+                  "First step": "Open a new document and write the title"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Write the title"
+                  },
+                  {
+                    "title": "Write five headings"
+                  },
+                  {
+                    "title": "Stop. That’s enough for today"
+                  }
+                ]
+              },
+              {
+                "title": "Take out the trash",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Energy": "Low",
+                  "First step": "Put on shoes"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Not today",
+        "icon": "stdl:1013",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Call the garage about the noise",
+                "fields": {
+                  "Energy": "Normal",
+                  "First step": "Find the number"
+                }
+              },
+              {
+                "title": "Sort the pile on the chair",
+                "fields": {
+                  "Energy": "Low",
+                  "First step": "Take five things"
+                }
+              },
+              {
+                "title": "Look for a cheaper phone plan",
+                "fields": {
+                  "Energy": "High",
+                  "First step": "Find the last bill"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Can’t miss",
+        "icon": "stdl:152",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Take the medicine",
+                "repeat": {
+                  "every": "day",
+                  "time": "08:00"
+                }
+              },
+              {
+                "title": "Keys, wallet, phone: check at the door",
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "07:50"
+                }
+              },
+              {
+                "title": "Rent",
+                "priority": "Highest",
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              },
+              {
+                "title": "Trash goes out",
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2
+                  ],
+                  "time": "19:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Boost menu",
+        "icon": "stdl:95",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "One song, loud"
+              },
+              {
+                "title": "Ten jumps"
+              },
+              {
+                "title": "Cold water on the face"
+              },
+              {
+                "title": "Step outside for two minutes"
+              },
+              {
+                "title": "Text a friend “I’m starting now”"
+              },
+              {
+                "title": "Work next to someone, or on a video call"
+              },
+              {
+                "title": "A snack with protein"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Restart after a bad week",
+        "icon": "stdl:1021",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Restart",
+                "notes": "Nothing here is late. It only waited.",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Drink some water"
+                  },
+                  {
+                    "title": "Delete or move everything that is overdue, without reading it twice"
+                  },
+                  {
+                    "title": "Choose one thing for today"
+                  },
+                  {
+                    "title": "Tell one person you are back"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "How long does it really take?",
+        "icon": "stdl:1040",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Guess and reality",
+                  "dims": {
+                    "rows": 5,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "What",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "My guess (min)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Really (min)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Factor",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Answer one email",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 12,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2/B2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Get ready in the morning",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 20,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 45,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3/B3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Weekly shopping",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 30,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 70,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4/B4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Average",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=AVERAGE(B2:B4)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=AVERAGE(C2:C4)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=C5/B5",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 230
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 110
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Morning: choose three things",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "day",
+                  "time": "08:15"
+                }
+              },
+              {
+                "title": "Evening: what did I do today? Write it down, even the small things",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "day",
+                  "time": "20:30"
+                }
+              },
+              {
+                "title": "Sunday: empty the Inbox, ten minutes, then stop",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "16:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Done list",
+        "icon": "stdl:101",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Not what is left, but what you did.\n\n- Sent the form\n- Wrote five headings\n- Called back\n"
+          }
+        ]
+      }
+    ]
+  }
+}

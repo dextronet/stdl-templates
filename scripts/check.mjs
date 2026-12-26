@@ -59,6 +59,8 @@ const PREVIEW = { file: 'preview.png', width: 1200, height: 750, bytes: 300_000 
  * database.json with the app's own engine when a database is accepted or changed; a contributor does not need it.
  */
 const PAGE_FILE = 'page.json';
+/** The text of a database's page on the website: a title and a description for search engines, then Markdown. */
+const ABOUT_FILE = 'about.md';
 /** The catalog's license. */
 const LICENSE = 'CC-BY-4.0';
 /** Databases of Dextronet's own whose content is not free to pass on, by their id: their license. */
@@ -1125,7 +1127,7 @@ function checkTemplate(id, validate, categoryIds, features, kind) {
     if (
       f !== TEMPLATE_FILE &&
       f !== PREVIEW.file &&
-      !(f === PAGE_FILE && kind === DATABASES) &&
+      !((f === PAGE_FILE || f === ABOUT_FILE) && kind === DATABASES) &&
       !(f === 'LICENSE' && kind === DATABASES && OWN_LICENSES[id])
     )
       report.error(
@@ -1182,6 +1184,28 @@ function checkTemplate(id, validate, categoryIds, features, kind) {
       report.warn(null, `${TEMPLATES_DIR}/${id}/${PAGE_FILE} is missing: Dextronet adds it (dextronet.com/databases)`);
     else if (page.sha256 !== createHash('sha256').update(bytes).digest('hex'))
       report.warn(null, `${TEMPLATES_DIR}/${id}/${PAGE_FILE} is of another version: Dextronet makes it again`);
+
+    // the text of its page, when it has one
+    if (files.includes(ABOUT_FILE)) {
+      const text = readFileSync(join(dir, ABOUT_FILE), 'utf8');
+      const where = `${TEMPLATES_DIR}/${id}/${ABOUT_FILE}`;
+      const m = /^---\ntitle: (.+)\ndescription: (.+)\n---\n\n([\s\S]+)$/.exec(text);
+      if (!m) report.error(null, `${where} must begin with ---, title: …, description: …, --- and an empty line`);
+      else {
+        if (m[1].length > 65) report.error(null, `${where}: the title has at most 65 characters (${m[1].length})`);
+        if (m[2].length > 165)
+          report.error(null, `${where}: the description has at most 165 characters (${m[2].length})`);
+        if (/<[a-z!/]/i.test(m[3])) report.error(null, `${where} is Markdown without HTML`);
+        for (const u of m[3].matchAll(/\]\(([^)]*)\)/g)) {
+          const own = /^https:\/\/www\.dextronet\.com\/databases\/([a-z0-9-]+)$/.exec(u[1]);
+          if (own ? !existsSync(join(dir, '..', own[1], TEMPLATE_FILE)) : !/^https:\/\//.test(u[1]))
+            report.error(null, `${where}: a link that goes nowhere: ${u[1]}`);
+          else if (!own) report.link([ABOUT_FILE], u[1]);
+        }
+        if (page && page.about?.sha256 !== createHash('sha256').update(text).digest('hex'))
+          report.warn(null, `${TEMPLATES_DIR}/${id}/${PAGE_FILE} has another text than ${ABOUT_FILE}: Dextronet makes it again`);
+      }
+    }
   }
 
   if (newerThings(raw, report)) return entry;

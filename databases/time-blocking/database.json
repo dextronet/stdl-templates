@@ -1,0 +1,666 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "time-blocking",
+  "name": "Time Blocking",
+  "description": "Give every hour a job. An ideal week as a spreadsheet, a day plan with blocks for deep work, small tasks and breaks, theme days, and a shutdown ritual that lets you close the computer with a clear head.",
+  "category": "planning",
+  "tags": [
+    "time-blocking",
+    "deep-work",
+    "schedule",
+    "daily-planner",
+    "focus"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "today",
+    "fields": [
+      {
+        "name": "Block",
+        "type": "select",
+        "description": "The kind of time it needs.",
+        "options": [
+          {
+            "name": "Deep work",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Shallow work",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Meeting",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Break",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Buffer",
+            "color": "#868E96"
+          },
+          {
+            "name": "Ritual",
+            "color": "#0C8599"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Time Blocking",
+    "children": [
+      {
+        "type": "todo_list",
+        "name": "Inbox",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Ask Eva about the photos"
+              },
+              {
+                "title": "Idea for the talk: start with the mistake"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "howto",
+        "type": "memo",
+        "name": "How to block your time",
+        "icon": "stdl:1040",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "A to-do list says **what**. Time blocking also says **when**.\n\n1. Fill in the **Ideal week** once. It is a wish, not a law.\n2. Each evening, plan **Tomorrow**: put two or three real tasks into its blocks.\n3. During the day, work on the block you are in. If something comes up, write it into the **Inbox** and go on.\n4. When the plan breaks, and it will, move the blocks. Don’t throw the day away.\n\nLeave a third of the day free. Lunch and the way home are blocks too.\n"
+          }
+        ]
+      },
+      {
+        "key": "today",
+        "type": "todo_list",
+        "name": "Today",
+        "icon": "stdl:94",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Deep work: write the project plan",
+                "due": "+0d 09:00",
+                "priority": "High",
+                "estimate_minutes": 90,
+                "fields": {
+                  "Block": "Deep work"
+                }
+              },
+              {
+                "title": "Break: a short walk",
+                "due": "+0d 10:30",
+                "estimate_minutes": 15,
+                "fields": {
+                  "Block": "Break"
+                }
+              },
+              {
+                "title": "Shallow work: email and messages",
+                "due": "+0d 10:45",
+                "estimate_minutes": 45,
+                "fields": {
+                  "Block": "Shallow work"
+                }
+              },
+              {
+                "title": "Meeting with the design team",
+                "due": "+0d 13:00",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Block": "Meeting"
+                }
+              },
+              {
+                "title": "Deep work: numbers for the budget",
+                "due": "+0d 14:15",
+                "priority": "High",
+                "estimate_minutes": 75,
+                "fields": {
+                  "Block": "Deep work"
+                }
+              },
+              {
+                "title": "Buffer: whatever took longer",
+                "due": "+0d 15:45",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Block": "Buffer"
+                }
+              },
+              {
+                "title": "Shutdown",
+                "due": "+0d 16:30",
+                "estimate_minutes": 15,
+                "fields": {
+                  "Block": "Ritual"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "16:30"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Empty the Inbox"
+                  },
+                  {
+                    "title": "Look at tomorrow’s meetings"
+                  },
+                  {
+                    "title": "Plan tomorrow’s blocks"
+                  },
+                  {
+                    "title": "Say “done for today” and mean it"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Tomorrow",
+        "icon": "stdl:1013",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Deep work: first draft of the talk",
+                "due": "+1d 09:00",
+                "priority": "High",
+                "estimate_minutes": 90,
+                "fields": {
+                  "Block": "Deep work"
+                }
+              },
+              {
+                "title": "Shallow work: email and messages",
+                "due": "+1d 11:00",
+                "estimate_minutes": 45,
+                "fields": {
+                  "Block": "Shallow work"
+                }
+              },
+              {
+                "title": "Buffer",
+                "due": "+1d 13:00",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Block": "Buffer"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Ideal week",
+        "icon": "stdl:1009",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Ideal week",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 6
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Time",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Monday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Tuesday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Wednesday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Thursday",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "Friday",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "08:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Plan the week",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Deep work",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Deep work",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Deep work",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Deep work",
+                        "t": "s"
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "10:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Email",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Email",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Email",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Email",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Email",
+                        "t": "s"
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "11:15",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Team meeting",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Calls",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Free for others",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Calls",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Small tasks",
+                        "t": "s"
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "12:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Lunch and a walk",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Lunch and a walk",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Lunch and a walk",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Lunch and a walk",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Lunch and a walk",
+                        "t": "s"
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "13:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Admin",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Meetings",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Deep work",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Meetings",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Learning",
+                        "t": "s"
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "15:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Buffer",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Buffer",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Buffer",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Buffer",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Weekly review",
+                        "t": "s"
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "16:30",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": "Shutdown",
+                        "t": "s"
+                      },
+                      "2": {
+                        "v": "Shutdown",
+                        "t": "s"
+                      },
+                      "3": {
+                        "v": "Shutdown",
+                        "t": "s"
+                      },
+                      "4": {
+                        "v": "Shutdown",
+                        "t": "s"
+                      },
+                      "5": {
+                        "v": "Shutdown",
+                        "t": "s"
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 90
+                    },
+                    "1": {
+                      "w": 150
+                    },
+                    "2": {
+                      "w": 150
+                    },
+                    "3": {
+                      "w": 150
+                    },
+                    "4": {
+                      "w": 150
+                    },
+                    "5": {
+                      "w": 150
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Theme days",
+        "icon": "stdl:1017",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Monday: planning and people"
+              },
+              {
+                "title": "Tuesday: clients"
+              },
+              {
+                "title": "Wednesday: making things, no meetings"
+              },
+              {
+                "title": "Thursday: clients"
+              },
+              {
+                "title": "Friday: finishing, learning, review"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Tasks waiting for a block",
+        "icon": "stdl:1012",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Deep work",
+            "icon": "stdl:1186",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Outline of the new course",
+                    "estimate_minutes": 120,
+                    "fields": {
+                      "Block": "Deep work"
+                    }
+                  },
+                  {
+                    "title": "Think through the pricing",
+                    "estimate_minutes": 90,
+                    "fields": {
+                      "Block": "Deep work"
+                    }
+                  },
+                  {
+                    "title": "Read the study and take notes",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Block": "Deep work"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Shallow work",
+            "icon": "stdl:60",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "File the receipts",
+                    "estimate_minutes": 20,
+                    "fields": {
+                      "Block": "Shallow work"
+                    }
+                  },
+                  {
+                    "title": "Update the contact list",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Block": "Shallow work"
+                    }
+                  },
+                  {
+                    "title": "Book the train",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Block": "Shallow work"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Weekly look at the blocks",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    5
+                  ],
+                  "time": "15:30"
+                },
+                "notes": "Which blocks held? Which never happened? Change the ideal week, not yourself."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

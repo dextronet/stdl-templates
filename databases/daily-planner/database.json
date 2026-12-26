@@ -1,0 +1,352 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "daily-planner",
+  "name": "Daily Planner",
+  "description": "A short list you can finish. Choose one big, three medium and five small tasks for the day, or the six most important ones in order. With a morning and an evening routine, a list for tomorrow and a small look back.",
+  "category": "planning",
+  "tags": [
+    "daily-planner",
+    "to-do-list",
+    "1-3-5-rule",
+    "ivy-lee",
+    "routine"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "today",
+    "fields": [
+      {
+        "name": "Size",
+        "type": "select",
+        "options": [
+          {
+            "name": "Big",
+            "color": "#E03131"
+          },
+          {
+            "name": "Medium",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Small",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Daily Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Two ways to plan a day",
+        "icon": "stdl:1009",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**The 1-3-5 rule**: one big thing, three medium ones, five small ones. Nine tasks, and that is the whole day.\n\n**The Ivy Lee method**: in the evening, write down the six most important things for tomorrow, in order. Start with the first and don’t touch the second before the first is finished. Whatever is left moves to the next day’s six.\n\nTry each for a week and keep the one that suits you. In both, **the hardest thing comes first**: once it’s done, the day is already good.\n"
+          }
+        ]
+      },
+      {
+        "key": "today",
+        "type": "todo_list",
+        "name": "Today: 1-3-5",
+        "icon": "stdl:94",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "BIG: finish the presentation",
+                "due": "+0d",
+                "priority": "Highest",
+                "estimate_minutes": 150,
+                "fields": {
+                  "Size": "Big"
+                }
+              },
+              {
+                "title": "Call the insurance",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 30,
+                "fields": {
+                  "Size": "Medium"
+                }
+              },
+              {
+                "title": "Prepare the meeting with Ben",
+                "due": "+0d",
+                "priority": "High",
+                "estimate_minutes": 40,
+                "fields": {
+                  "Size": "Medium"
+                }
+              },
+              {
+                "title": "Cook for two days",
+                "due": "+0d",
+                "priority": "Medium",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Size": "Medium"
+                }
+              },
+              {
+                "title": "Pay the phone bill",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Size": "Small"
+                }
+              },
+              {
+                "title": "Answer Lisa",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Size": "Small"
+                }
+              },
+              {
+                "title": "Water the plants",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Size": "Small"
+                }
+              },
+              {
+                "title": "Book the haircut",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Size": "Small"
+                }
+              },
+              {
+                "title": "Pack the sports bag",
+                "due": "+0d",
+                "estimate_minutes": 5,
+                "fields": {
+                  "Size": "Small"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Tomorrow: the six",
+        "icon": "stdl:1013",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "1 Write the offer for the new client",
+                "due": "+1d",
+                "priority": "High"
+              },
+              {
+                "title": "2 Check the numbers for January",
+                "due": "+1d"
+              },
+              {
+                "title": "3 Talk to the team about the deadline",
+                "due": "+1d"
+              },
+              {
+                "title": "4 Order the spare part",
+                "due": "+1d"
+              },
+              {
+                "title": "5 Read the contract",
+                "due": "+1d"
+              },
+              {
+                "title": "6 Tidy the desk",
+                "due": "+1d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Routines",
+        "icon": "stdl:1020",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Morning",
+            "icon": "stdl:94",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Morning routine",
+                    "estimate_minutes": 30,
+                    "repeat": {
+                      "every": "day",
+                      "time": "07:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "A glass of water"
+                      },
+                      {
+                        "title": "Ten minutes of moving"
+                      },
+                      {
+                        "title": "Look at today’s list"
+                      },
+                      {
+                        "title": "Start with the big thing"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Evening",
+            "icon": "stdl:227",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Evening routine",
+                    "estimate_minutes": 20,
+                    "repeat": {
+                      "every": "day",
+                      "time": "21:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "What went well today?"
+                      },
+                      {
+                        "title": "Write tomorrow’s list"
+                      },
+                      {
+                        "title": "Lay out clothes and bag"
+                      },
+                      {
+                        "title": "Phone out of the bedroom"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Later",
+        "icon": "stdl:1017",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Look for a new backpack"
+              },
+              {
+                "title": "Ask about the language course"
+              },
+              {
+                "title": "Sort the photos from summer"
+              },
+              {
+                "title": "Fix the bicycle light"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Weekly",
+        "icon": "stdl:1016",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sunday: look at the week ahead",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "17:00"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Appointments"
+                  },
+                  {
+                    "title": "Three things that must happen"
+                  },
+                  {
+                    "title": "One thing to look forward to"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Small wins",
+        "icon": "stdl:101",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Write one line a day. After a month it’s the best thing in this database.\n\n- Monday: finished the presentation before lunch\n- Tuesday: a long walk with Tom\n"
+          }
+        ]
+      }
+    ]
+  }
+}

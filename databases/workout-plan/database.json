@@ -1,0 +1,769 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "workout-plan",
+  "name": "Workout Plan",
+  "description": "Three workouts a week at home or in the gym, a walking and running plan for beginners, a log for your weights, body measurements and rest days that count. For healthy adults who want to get moving.",
+  "category": "health",
+  "tags": [
+    "workout",
+    "fitness",
+    "exercise",
+    "running",
+    "training-log"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "a",
+    "fields": [
+      {
+        "name": "Type of training",
+        "type": "select",
+        "options": [
+          {
+            "name": "Strength",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Endurance",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Recovery",
+            "color": "#2B8A3E"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Workout Plan",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Before you begin",
+        "icon": "stdl:222",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Slowly is fast.** The plan works if you are still doing it in three months.\n\n- Three workouts a week with a day of rest between them\n- Warm up for five minutes, always\n- Stop two repetitions before you can’t go on\n- When all sets feel easy, add a little weight or two repetitions\n- Pain is not a goal. Stop if something hurts.\n\n*If you have been ill, are pregnant, take medicine or haven’t exercised for years, talk to a doctor first. This plan is no medical advice.*\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Strength: three days",
+        "icon": "stdl:222",
+        "children": [
+          {
+            "key": "a",
+            "type": "todo_list",
+            "name": "Workout A",
+            "icon": "stdl:1041",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Workout A",
+                    "estimate_minutes": 40,
+                    "fields": {
+                      "Type of training": "Strength"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "18:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Warm-up: 5 minutes"
+                      },
+                      {
+                        "title": "Squats: 3 × 10"
+                      },
+                      {
+                        "title": "Push-ups, on the knees if needed: 3 × 8"
+                      },
+                      {
+                        "title": "Rows with a dumbbell: 3 × 10 per side"
+                      },
+                      {
+                        "title": "Plank: 3 × 30 seconds"
+                      },
+                      {
+                        "title": "Stretch"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Workout B",
+            "icon": "stdl:1042",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Workout B",
+                    "estimate_minutes": 40,
+                    "fields": {
+                      "Type of training": "Strength"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        3
+                      ],
+                      "time": "18:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Warm-up: 5 minutes"
+                      },
+                      {
+                        "title": "Lunges: 3 × 8 per side"
+                      },
+                      {
+                        "title": "Shoulder press: 3 × 10"
+                      },
+                      {
+                        "title": "Glute bridge: 3 × 12"
+                      },
+                      {
+                        "title": "Side plank: 3 × 20 seconds per side"
+                      },
+                      {
+                        "title": "Stretch"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Workout C",
+            "icon": "stdl:1043",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Workout C",
+                    "estimate_minutes": 40,
+                    "fields": {
+                      "Type of training": "Strength"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "18:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Warm-up: 5 minutes"
+                      },
+                      {
+                        "title": "Deadlift with a light weight: 3 × 10"
+                      },
+                      {
+                        "title": "Incline push-ups: 3 × 10"
+                      },
+                      {
+                        "title": "Step-ups on a chair: 3 × 10 per side"
+                      },
+                      {
+                        "title": "Dead bug: 3 × 8 per side"
+                      },
+                      {
+                        "title": "Stretch"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "From walking to running: 8 weeks",
+        "icon": "stdl:1293",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Week 1: walk 30 minutes, 3 times",
+                "due": "+7d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 2: 1 minute running, 3 walking, 7 rounds",
+                "due": "+14d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 3: 2 minutes running, 3 walking, 6 rounds",
+                "due": "+21d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 4: 3 minutes running, 2 walking, 6 rounds",
+                "due": "+28d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 5: 5 minutes running, 2 walking, 4 rounds",
+                "due": "+35d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 6: 8 minutes running, 2 walking, 3 rounds",
+                "due": "+42d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 7: 12 minutes running, 2 walking, 2 rounds",
+                "due": "+49d",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              },
+              {
+                "title": "Week 8: 25 minutes without a break",
+                "due": "+56d",
+                "priority": "High",
+                "fields": {
+                  "Type of training": "Endurance"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rest and recovery",
+        "icon": "stdl:227",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Easy day: walk, stretch or do nothing",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Type of training": "Recovery"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2,
+                    4
+                  ]
+                }
+              },
+              {
+                "title": "Long walk outside",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Type of training": "Endurance"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "10:00"
+                }
+              },
+              {
+                "title": "In bed by 22:30",
+                "fields": {
+                  "Type of training": "Recovery"
+                },
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "22:30"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Training log",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Strength",
+                  "dims": {
+                    "rows": 5,
+                    "cols": 6
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Kilograms × 10",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Week 1",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Week 2",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Week 3",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Week 4",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "Progress",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Squats",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 10,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 12,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 12,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 14,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=E2-B2",
+                        "s": 6
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Rows",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 10,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 10,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=E3-B3",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Shoulder press",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=E4-B4",
+                        "s": 6
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Deadlift",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 14,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 16,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 16,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 20,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=E5-B5",
+                        "s": 6
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 170
+                    },
+                    "1": {
+                      "w": 90
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 90
+                    },
+                    "4": {
+                      "w": 90
+                    },
+                    "5": {
+                      "w": 110
+                    }
+                  }
+                },
+                {
+                  "id": "s2",
+                  "name": "Body",
+                  "dims": {
+                    "rows": 4,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Date",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Weight (kg)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Waist (cm)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Resting pulse",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Start",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 78,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 92,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 71,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "After 4 weeks",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 77,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 90,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 67,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Change",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=B3-B2",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=C3-C2",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=D3-D2",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 130
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 130
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "How to do the exercises",
+        "icon": "stdl:19",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Squat:** feet as wide as your shoulders, sit back as if on a chair, heels stay on the floor.\n\n**Push-up:** the body is one straight line. Too hard? Hands on a table.\n\n**Row:** flat back, pull the elbow back along the body.\n\n**Lunge:** a long step forward, the back knee goes toward the floor.\n\n**Deadlift:** push the hips back, keep the back straight, the weight stays close to the legs.\n\n**Plank:** elbows under the shoulders, belly tight, breathe.\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sunday: fill in the log, plan the three workouts",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Every 4 weeks: measure, take a photo, choose the next step",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "interval": 4,
+                  "weekdays": [
+                    7
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "When I don’t feel like it",
+        "icon": "stdl:95",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Just put on the shoes"
+              },
+              {
+                "title": "Only the warm-up, then decide"
+              },
+              {
+                "title": "Half the sets"
+              },
+              {
+                "title": "Call a friend and walk together"
+              },
+              {
+                "title": "Remember: nobody regrets a workout afterwards"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

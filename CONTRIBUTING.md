@@ -68,7 +68,7 @@ A database is everything someone needs for one part of life or work, ready to st
 2. **Save it**: choose **File › Save Database as Template File…**. The app says what the file doesn't keep: contacts, comments, attachments, pictures, reminders, statuses of your own, and saved filters of anything but one priority.
 3. **Rename the file** to `database.json` and check its top fields as in [step 3](#3-export-the-file) above.
 4. **Try it**: **File › New Database… › Open Database File…**, then **Create Database**. Try **Add to This Database** too.
-5. **Add a picture**: `preview.png` beside the file, as described in [A preview picture](#a-preview-picture). A database needs one. (`page.json`, what the website shows of the database, is made by Dextronet when it is accepted.)
+5. **Add a picture**: `preview.png` beside the file, as described in [A preview picture](#a-preview-picture). A database needs one. You may also add `about.md`, the text of its page on the website: `---`, `title: …` (up to 65 characters), `description: …` (up to 165), `---`, an empty line, then Markdown without HTML: whom it is for, how to use it, questions and answers. (`page.json`, what the website shows of the database, is made by Dextronet when it is accepted.)
 6. **Send it in** as `databases/<id>/database.json`, as in [step 5](#5-send-it-in).
 
 [FORMAT.md](FORMAT.md#a-whole-database) describes the file. The reviewers check the same points as for a template (below).

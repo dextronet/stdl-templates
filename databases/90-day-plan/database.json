@@ -1,0 +1,738 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "90-day-plan",
+  "name": "90-Day Plan",
+  "description": "Three goals, twelve weeks, one page. Break a big goal into milestones and weekly actions, score every week, and use the thirteenth week to look back and choose the next goals.",
+  "category": "planning",
+  "tags": [
+    "90-day-plan",
+    "goals",
+    "smart-goals",
+    "weekly-plan",
+    "milestones"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "week",
+    "fields": [
+      {
+        "name": "Step",
+        "type": "select",
+        "options": [
+          {
+            "name": "Milestone",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Weekly action",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "One-time",
+            "color": "#1C7ED6"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "90-Day Plan",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Why 90 days",
+        "icon": "stdl:1179",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "A year is too long to feel, a week too short to change much. Ninety days are just right.\n\n1. Choose **at most three goals**. Write them so that you can see whether you reached them.\n2. Find **three milestones** for each: after 30, 60 and 90 days.\n3. Every Sunday, take the **weekly actions** out of the milestones.\n4. Every Saturday, write your score into the sheet. 80% is a very good week.\n\nIf a goal still means nothing to you after a month, change it. That isn’t failing, it’s learning.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Goals",
+        "icon": "stdl:126",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "1 Run 10 kilometers without a break",
+            "icon": "stdl:1293",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Day 30: 3 km without stopping",
+                    "due": "+30d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 60: 6 km",
+                    "due": "+60d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 90: 10 km",
+                    "due": "+88d",
+                    "priority": "High",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Run, slowly",
+                    "estimate_minutes": 40,
+                    "fields": {
+                      "Step": "Weekly action"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2,
+                        4,
+                        7
+                      ],
+                      "time": "07:00"
+                    }
+                  },
+                  {
+                    "title": "Buy proper shoes",
+                    "due": "+2d",
+                    "fields": {
+                      "Step": "One-time"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "2 Save 1,500 USD",
+            "icon": "stdl:1239",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Day 30: 500 USD",
+                    "due": "+30d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 60: 1,000 USD",
+                    "due": "+60d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 90: 1,500 USD",
+                    "due": "+88d",
+                    "priority": "High",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Write down what I spend",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Step": "Weekly action"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "time": "21:00"
+                    }
+                  },
+                  {
+                    "title": "Cancel two subscriptions",
+                    "due": "+3d",
+                    "fields": {
+                      "Step": "One-time"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 Finish the online course",
+            "icon": "stdl:1033",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Day 30: modules 1 to 4",
+                    "due": "+30d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 60: modules 5 to 8",
+                    "due": "+60d",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Day 90: final project handed in",
+                    "due": "+88d",
+                    "priority": "High",
+                    "fields": {
+                      "Step": "Milestone"
+                    }
+                  },
+                  {
+                    "title": "Study block",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Step": "Weekly action"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        3
+                      ],
+                      "time": "19:30"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "week",
+        "type": "todo_list",
+        "name": "This week",
+        "icon": "stdl:1016",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Three runs",
+                "due": "+6d",
+                "priority": "High",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Tuesday"
+                  },
+                  {
+                    "title": "Thursday"
+                  },
+                  {
+                    "title": "Sunday"
+                  }
+                ]
+              },
+              {
+                "title": "Cancel the first subscription",
+                "due": "+2d"
+              },
+              {
+                "title": "Module 1, lessons 1 to 4",
+                "due": "+5d",
+                "priority": "High",
+                "estimate_minutes": 120
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Weekly score",
+        "icon": "stdl:1240",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Score",
+                  "dims": {
+                    "rows": 14,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Week",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Planned",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Done",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Score",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Week 1",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 9,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B2=0,0,C2/B2)",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Week 2",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 9,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B3=0,0,C3/B3)",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Week 3",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B4=0,0,C4/B4)",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Week 4",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B5=0,0,C5/B5)",
+                        "s": 4
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Week 5",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B6=0,0,C6/B6)",
+                        "s": 4
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Week 6",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B7=0,0,C7/B7)",
+                        "s": 4
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Week 7",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B8=0,0,C8/B8)",
+                        "s": 4
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "Week 8",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B9=0,0,C9/B9)",
+                        "s": 4
+                      }
+                    },
+                    "9": {
+                      "0": {
+                        "v": "Week 9",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B10=0,0,C10/B10)",
+                        "s": 4
+                      }
+                    },
+                    "10": {
+                      "0": {
+                        "v": "Week 10",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B11=0,0,C11/B11)",
+                        "s": 4
+                      }
+                    },
+                    "11": {
+                      "0": {
+                        "v": "Week 11",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B12=0,0,C12/B12)",
+                        "s": 4
+                      }
+                    },
+                    "12": {
+                      "0": {
+                        "v": "Week 12",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=IF(B13=0,0,C13/B13)",
+                        "s": 4
+                      }
+                    },
+                    "13": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B13)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C13)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=IF(B14=0,0,C14/B14)",
+                        "s": 5
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 90
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 110
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Reviews",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Sunday: plan the week",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "18:00"
+                }
+              },
+              {
+                "title": "Saturday: write down the score",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "10:00"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "What helped?"
+                  },
+                  {
+                    "title": "What got in the way?"
+                  },
+                  {
+                    "title": "One thing to change"
+                  }
+                ]
+              },
+              {
+                "title": "Week 13: look back, celebrate, rest",
+                "due": "+84d",
+                "estimate_minutes": 60,
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "What am I proud of?"
+                  },
+                  {
+                    "title": "What did I learn about myself?"
+                  },
+                  {
+                    "title": "What do I drop?"
+                  },
+                  {
+                    "title": "The next three goals"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Parking lot",
+        "icon": "stdl:1282",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Learn Spanish"
+              },
+              {
+                "title": "Renovate the balcony"
+              },
+              {
+                "title": "Write a blog"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "A goal you can check",
+        "icon": "stdl:1182",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "A good goal is **specific, measurable, achievable, relevant** and has a **date** (SMART).\n\n| Wish | Goal |\n| --- | --- |\n| Get fit | Run 10 kilometers without a break by the end of March |\n| Save money | Have 1,500 USD more in savings in 90 days |\n| Learn something | Hand in the final project of the course |\n"
+          }
+        ]
+      }
+    ]
+  }
+}

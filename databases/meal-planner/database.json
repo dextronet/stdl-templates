@@ -1,0 +1,673 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "meal-planner",
+  "name": "Meal Planner",
+  "description": "What’s for dinner? A plan for the week, a grocery list sorted by aisle, recipes as Documents, a list of what is in the freezer and a pantry you can rely on. Plan once a week, shop once, cook with less stress.",
+  "category": "home",
+  "tags": [
+    "meal-planning",
+    "grocery-list",
+    "recipes",
+    "cooking",
+    "family"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "week",
+    "fields": [
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "Breakfast",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Lunch",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Dinner",
+            "color": "#7048E8"
+          }
+        ]
+      },
+      {
+        "name": "Effort",
+        "type": "select",
+        "options": [
+          {
+            "name": "Quick",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Normal",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Takes time",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Aisle",
+        "type": "select",
+        "options": [
+          {
+            "name": "Fruit & vegetables",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Fridge",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Dry goods",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Bread",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Household",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Use by",
+        "type": "date"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Meal Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Fifteen minutes on Saturday",
+        "icon": "stdl:1289",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "1. Look into the fridge and the freezer. What has to be used?\n2. Choose **five dinners**. The other two days are for leftovers and surprises.\n3. Quick meals go on busy days.\n4. Write what is missing into the **Grocery list**.\n5. Shop once.\n\n**A pattern makes it easy:** Monday pasta, Tuesday vegetables, Wednesday soup, Thursday rice, Friday everyone’s favorite.\n"
+          }
+        ]
+      },
+      {
+        "key": "week",
+        "type": "todo_list",
+        "name": "This week",
+        "icon": "stdl:1009",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Tomato pasta with spinach",
+                "due": "+1d 18:30",
+                "estimate_minutes": 25,
+                "fields": {
+                  "Kind": "Dinner",
+                  "Effort": "Quick"
+                }
+              },
+              {
+                "title": "Vegetable curry, cook double",
+                "due": "+2d 18:00",
+                "estimate_minutes": 45,
+                "fields": {
+                  "Kind": "Dinner",
+                  "Effort": "Normal"
+                },
+                "notes": "Freeze half of it."
+              },
+              {
+                "title": "Lentil soup",
+                "due": "+3d 18:30",
+                "estimate_minutes": 40,
+                "fields": {
+                  "Kind": "Dinner",
+                  "Effort": "Normal"
+                }
+              },
+              {
+                "title": "Fried rice with egg and what is left",
+                "due": "+4d 18:30",
+                "estimate_minutes": 20,
+                "fields": {
+                  "Kind": "Dinner",
+                  "Effort": "Quick"
+                }
+              },
+              {
+                "title": "Homemade pizza",
+                "due": "+5d 18:00",
+                "estimate_minutes": 60,
+                "fields": {
+                  "Kind": "Dinner",
+                  "Effort": "Takes time"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Make the dough in the morning"
+                  },
+                  {
+                    "title": "Everyone chooses a topping"
+                  }
+                ]
+              },
+              {
+                "title": "Lunch box: wraps",
+                "due": "+2d 07:15",
+                "estimate_minutes": 10,
+                "fields": {
+                  "Kind": "Lunch",
+                  "Effort": "Quick"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Grocery list",
+        "icon": "stdl:1034",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Tomatoes, 1 kg",
+                "fields": {
+                  "Aisle": "Fruit & vegetables"
+                }
+              },
+              {
+                "title": "Spinach",
+                "fields": {
+                  "Aisle": "Fruit & vegetables"
+                }
+              },
+              {
+                "title": "Carrots, onions, garlic",
+                "fields": {
+                  "Aisle": "Fruit & vegetables"
+                }
+              },
+              {
+                "title": "Bananas and apples",
+                "fields": {
+                  "Aisle": "Fruit & vegetables"
+                }
+              },
+              {
+                "title": "Milk",
+                "fields": {
+                  "Aisle": "Fridge"
+                }
+              },
+              {
+                "title": "Mozzarella, 2",
+                "fields": {
+                  "Aisle": "Fridge"
+                }
+              },
+              {
+                "title": "Eggs, 10",
+                "fields": {
+                  "Aisle": "Fridge"
+                }
+              },
+              {
+                "title": "Red lentils",
+                "fields": {
+                  "Aisle": "Dry goods"
+                }
+              },
+              {
+                "title": "Coconut milk, 2 cans",
+                "fields": {
+                  "Aisle": "Dry goods"
+                }
+              },
+              {
+                "title": "Wraps",
+                "fields": {
+                  "Aisle": "Bread"
+                }
+              },
+              {
+                "title": "Dish soap",
+                "fields": {
+                  "Aisle": "Household"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Recipes",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "document",
+            "name": "Vegetable curry",
+            "icon": "stdl:1289",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Vegetable curry\n\n**For 4 · 45 minutes · good for the freezer**\n\n## Ingredients\n\n- 1 onion, 2 cloves of garlic, a piece of ginger\n- 3 carrots, 1 bell pepper, 1 small cauliflower\n- 1 can of coconut milk, 1 can of tomatoes\n- 2 tablespoons of curry powder, salt, lime\n- Rice\n\n## Steps\n\n1. Chop everything. Put on the rice.\n2. Fry the onion until it’s soft. Add garlic, ginger and curry powder for one minute.\n3. Add the carrots and the cauliflower, then tomatoes and coconut milk.\n4. Simmer for 20 minutes. Add the bell pepper after 10.\n5. Salt, lime, done.\n\n*Without cauliflower? Take potatoes or chickpeas.*\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Lentil soup",
+            "icon": "stdl:1289",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Lentil soup\n\n**For 4 · 40 minutes · very cheap**\n\n## Ingredients\n\n- 250 g of red lentils\n- 1 onion, 2 carrots, 1 potato\n- 1.2 liters of vegetable stock\n- Cumin, lemon, a little oil\n\n## Steps\n\n1. Fry the chopped onion and the carrots with a teaspoon of cumin.\n2. Add the potato in cubes, the lentils and the stock.\n3. Cook for 20 minutes. Blend half of it if you like it creamy.\n4. Finish with lemon juice.\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Pizza dough",
+            "icon": "stdl:1289",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Pizza dough\n\n**For 4 pizzas · 10 minutes of work, 8 hours of rest**\n\n- 600 g of flour\n- 390 ml of water\n- 12 g of salt\n- 2 g of dry yeast\n\nMix, knead for five minutes, cover. After eight hours, form four balls and let them rest for another hour. Bake as hot as your oven goes.\n"
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Recipes to try",
+            "icon": "stdl:1039",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Stuffed peppers"
+                  },
+                  {
+                    "title": "Risotto with peas"
+                  },
+                  {
+                    "title": "Bean chili"
+                  },
+                  {
+                    "title": "Potato gratin"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "At home",
+        "icon": "stdl:1212",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Freezer",
+            "icon": "stdl:1012",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Curry, 2 portions",
+                    "start": "-10d",
+                    "fields": {
+                      "Use by": "+80d"
+                    }
+                  },
+                  {
+                    "title": "Bread, sliced",
+                    "start": "-5d",
+                    "fields": {
+                      "Use by": "+55d"
+                    }
+                  },
+                  {
+                    "title": "Berries",
+                    "start": "-30d",
+                    "fields": {
+                      "Use by": "+150d"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Pantry: always there",
+            "icon": "stdl:1212",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Pasta and rice"
+                  },
+                  {
+                    "title": "Canned tomatoes, 4"
+                  },
+                  {
+                    "title": "Chickpeas or beans"
+                  },
+                  {
+                    "title": "Flour, sugar, yeast"
+                  },
+                  {
+                    "title": "Oil and vinegar"
+                  },
+                  {
+                    "title": "Stock"
+                  },
+                  {
+                    "title": "Curry, cumin, oregano"
+                  },
+                  {
+                    "title": "Coffee and tea"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Kitchen rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Plan the week and write the list",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "09:30"
+                }
+              },
+              {
+                "title": "Shopping",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    6
+                  ],
+                  "time": "11:00"
+                }
+              },
+              {
+                "title": "Prepare: wash vegetables, cook rice, make one sauce",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "17:00"
+                }
+              },
+              {
+                "title": "What is in the freezer?",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Everyone’s favorites",
+        "icon": "stdl:93",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Pizza"
+              },
+              {
+                "title": "Pancakes for dinner"
+              },
+              {
+                "title": "Noodle soup"
+              },
+              {
+                "title": "Tacos"
+              },
+              {
+                "title": "Potatoes with dip"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "What it costs",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Food budget",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 3
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Week",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Groceries (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Eating out (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Week 1",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 112,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 35,
+                        "t": "n",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Week 2",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 98,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Week 3",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 121,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 42,
+                        "t": "n",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Week 4",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 104,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 18,
+                        "t": "n",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Month",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B5)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C5)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 150
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

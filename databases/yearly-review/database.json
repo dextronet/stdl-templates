@@ -1,0 +1,677 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "yearly-review",
+  "name": "Yearly Review & Life Plan",
+  "description": "Close the old year and begin the new one on purpose: thirty questions for looking back, the eight areas of life with a score, one theme, goals by quarter, a list of things to do once in your life and a check every three months.",
+  "category": "planning",
+  "tags": [
+    "yearly-review",
+    "new-year",
+    "life-planning",
+    "goals",
+    "bucket-list"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "back",
+    "fields": [
+      {
+        "name": "Area",
+        "type": "select",
+        "options": [
+          {
+            "name": "Health",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Family",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Friends",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Work",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Money",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Learning",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Home",
+            "color": "#868E96"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Yearly Review & Life Plan",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "An afternoon for yourself",
+        "icon": "stdl:98",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Take three hours, something warm to drink, and your calendar and photos of the last year.\n\n1. **Look back** with the questions. Don’t judge, just collect.\n2. Give each **area of life** a number from 1 to 10.\n3. Choose **one theme** for the new year. A word is easier to remember than ten resolutions.\n4. Choose **three goals**, not more, and put the first step into the first quarter.\n5. Set the four **quarterly checks**.\n\nIt doesn’t have to be January. A birthday is just as good.\n"
+          }
+        ]
+      },
+      {
+        "key": "back",
+        "type": "todo_list",
+        "name": "Look back",
+        "icon": "stdl:1021",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Go through the calendar and the photos, month by month",
+                "estimate_minutes": 40
+              },
+              {
+                "title": "What were the best ten moments?",
+                "estimate_minutes": 10
+              },
+              {
+                "title": "What am I proud of?",
+                "estimate_minutes": 10
+              },
+              {
+                "title": "What was hard, and what helped me through?",
+                "estimate_minutes": 10
+              },
+              {
+                "title": "What did I learn about myself?",
+                "estimate_minutes": 5
+              },
+              {
+                "title": "Who was important to me? Do they know?",
+                "estimate_minutes": 5
+              },
+              {
+                "title": "What did I spend too much time on?",
+                "estimate_minutes": 5
+              },
+              {
+                "title": "What did I want to do and didn’t? Do I still want it?",
+                "estimate_minutes": 10
+              },
+              {
+                "title": "What do I leave behind in the old year?",
+                "estimate_minutes": 5
+              },
+              {
+                "title": "Three words for the old year",
+                "estimate_minutes": 5
+              },
+              {
+                "title": "Write thank-you messages to three people",
+                "priority": "High",
+                "estimate_minutes": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Areas of life",
+        "icon": "stdl:1240",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Areas",
+                  "dims": {
+                    "rows": 10,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Area",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Now (1–10)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Wish",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Difference",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "What would add one point?",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Health and energy",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C2-B2",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": "Move three times a week",
+                        "t": "s"
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Family",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C3-B3",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Friends",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C4-B4",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": "One evening a month",
+                        "t": "s"
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Love",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C5-B5",
+                        "s": 6
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Work",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C6-B6",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": "Fewer meetings",
+                        "t": "s"
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Money",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C7-B7",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": "An emergency fund",
+                        "t": "s"
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Learning and creativity",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C8-B8",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": "Take the guitar off the wall",
+                        "t": "s"
+                      }
+                    },
+                    "8": {
+                      "0": {
+                        "v": "Home and nature",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 8,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "f": "=C9-B9",
+                        "s": 6
+                      }
+                    },
+                    "9": {
+                      "0": {
+                        "v": "Average",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=AVERAGE(B2:B9)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=AVERAGE(C2:C9)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=C10-B10",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 210
+                    },
+                    "1": {
+                      "w": 100
+                    },
+                    "2": {
+                      "w": 100
+                    },
+                    "3": {
+                      "w": 110
+                    },
+                    "4": {
+                      "w": 250
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "document",
+        "name": "My theme for the year",
+        "icon": "stdl:94",
+        "parts": [
+          {
+            "kind": "document",
+            "markdown": "# My theme: “Lighter”\n\nA theme is a question you can ask of every decision. *Does this make life lighter?*\n\n## What it means\n\n- Own less, plan less, promise less\n- More evenings without a screen\n- Go outside when in doubt\n\n## Three goals\n\n1. An emergency fund of 3,000 USD by September\n2. Play five songs on the guitar at the summer party\n3. One evening with friends each month\n\n## What I say no to this year\n\n- A second hobby that needs equipment\n- Meetings after 4 p.m.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "The new year",
+        "icon": "stdl:1009",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Quarter 1",
+            "icon": "stdl:135",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Open a savings account",
+                    "due": "+14d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Money"
+                    }
+                  },
+                  {
+                    "title": "Guitar: first two songs",
+                    "due": "+80d",
+                    "fields": {
+                      "Area": "Learning"
+                    }
+                  },
+                  {
+                    "title": "Invite friends for the first evening",
+                    "due": "+20d",
+                    "fields": {
+                      "Area": "Friends"
+                    }
+                  },
+                  {
+                    "title": "Clear out one room",
+                    "due": "+60d",
+                    "fields": {
+                      "Area": "Home"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Quarter 2",
+            "icon": "stdl:136",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Emergency fund: 1,500 USD",
+                    "due": "+170d",
+                    "fields": {
+                      "Area": "Money"
+                    }
+                  },
+                  {
+                    "title": "Guitar: songs three and four",
+                    "due": "+165d",
+                    "fields": {
+                      "Area": "Learning"
+                    }
+                  },
+                  {
+                    "title": "A weekend in nature",
+                    "due": "+140d",
+                    "fields": {
+                      "Area": "Health"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Quarter 3",
+            "icon": "stdl:137",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Play at the summer party",
+                    "due": "+215d",
+                    "priority": "High",
+                    "fields": {
+                      "Area": "Learning"
+                    }
+                  },
+                  {
+                    "title": "Emergency fund: 3,000 USD",
+                    "due": "+265d",
+                    "fields": {
+                      "Area": "Money"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Quarter 4",
+            "icon": "stdl:138",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Yearly checkup",
+                    "due": "+300d",
+                    "fields": {
+                      "Area": "Health"
+                    }
+                  },
+                  {
+                    "title": "Make a photo book of the year",
+                    "due": "+345d",
+                    "fields": {
+                      "Area": "Family"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Checks",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Quarterly check",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "month",
+                  "interval": 3,
+                  "day": 28,
+                  "time": "17:00"
+                },
+                "notes": "Look at the theme, the three goals and the areas of life. What stays, what changes?"
+              },
+              {
+                "title": "Yearly review: next time",
+                "due": "+363d",
+                "estimate_minutes": 180
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Once in my life",
+        "icon": "stdl:93",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "See the northern lights"
+              },
+              {
+                "title": "Write down my grandparents’ stories"
+              },
+              {
+                "title": "Sleep under the open sky"
+              },
+              {
+                "title": "Learn to swim properly"
+              },
+              {
+                "title": "Plant a tree and visit it"
+              },
+              {
+                "title": "Speak a second language well enough to make a joke"
+              },
+              {
+                "title": "Travel alone for a week"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Letter to myself",
+        "icon": "stdl:60",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Open in a year.**\n\nDear me,\n\na year ago I was worried about … Today I hope that you …\n\nDon’t forget …\n"
+          }
+        ]
+      }
+    ]
+  }
+}

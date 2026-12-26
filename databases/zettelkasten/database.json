@@ -1,0 +1,303 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "zettelkasten",
+  "name": "Zettelkasten",
+  "description": "A slip box for thinking and writing: quick notes, notes on what you read, and permanent notes with one idea each, numbered so that they can grow in any direction. With index notes and a routine that turns reading into writing.",
+  "category": "education",
+  "tags": [
+    "zettelkasten",
+    "note-taking",
+    "slip-box",
+    "research",
+    "writing"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "start"
+  },
+  "root": {
+    "type": "list",
+    "name": "Zettelkasten",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "How the slip box works",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**One note, one idea, in your own words.**\n\n1. **Fleeting notes**: catch a thought in a few words. Throw them away after a day or two.\n2. **Literature notes**: what a book or article says, short, in your own words, with the page.\n3. **Permanent notes**: one idea that is worth keeping, written so that you still understand it in five years.\n\n**Numbers** show where an idea grew. *1a* continues *1*; *1a1* continues *1a*. A new subject gets the next free number.\n\n**Connect.** Before you file a note, ask: which note does it support, which does it contradict? Write the numbers under *See also*.\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Fleeting notes",
+        "icon": "stdl:0",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Why do we remember stories better than lists?"
+              },
+              {
+                "title": "Walking and thinking: is there research?"
+              },
+              {
+                "title": "Quote at the exhibition: “Order is a verb”"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Literature notes",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Ahrens: How to Take Smart Notes",
+            "icon": "stdl:154",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Source:** Sönke Ahrens, *How to Take Smart Notes*, 2017.\n\n- Writing isn’t the last step of thinking. It is how thinking happens.\n- Collecting quotes feels like work, but the work is putting them in your own words.\n- Start from what is in the slip box, not from an empty page.\n\n→ became notes **1**, **1a** and **2**\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Article: spacing and memory",
+            "icon": "stdl:154",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Source:** an example; put the author, the title, the year and the pages here.\n\n- Learning spread over days lasts longer than learning in one go.\n- Remembering is training: test yourself instead of reading again.\n\n→ became note **3**\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Permanent notes",
+        "icon": "stdl:1004",
+        "children": [
+          {
+            "type": "memo",
+            "name": "1 Writing is thinking",
+            "icon": "stdl:79",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "We don’t first think and then write it down. While we write, we notice what we haven’t understood.\n\n*See also:* 1a, 2\n"
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "1a A note must work without its source",
+                "icon": "stdl:79",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "A sentence copied from a book needs the book around it. A note in my own words stands alone, so it can meet notes from other subjects.\n\n*See also:* 1b\n"
+                  }
+                ],
+                "children": [
+                  {
+                    "type": "memo",
+                    "name": "1a1 Own words are a test",
+                    "icon": "stdl:79",
+                    "parts": [
+                      {
+                        "kind": "memo",
+                        "markdown": "If I can’t say it simply, I haven’t understood it yet. Rewriting is a cheap exam.\n\n*See also:* 3\n"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "memo",
+                "name": "1b One idea per note",
+                "icon": "stdl:79",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "A note with one idea can be linked exactly. A note with five ideas can only be linked roughly.\n\n*See also:* 1a\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "2 Order can grow from below",
+            "icon": "stdl:79",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "A fixed table of contents asks where a thought belongs before we know. Numbers that branch let the order appear by itself.\n\n*See also:* 1, 2a\n"
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "2a The index shows entrances, not everything",
+                "icon": "stdl:79",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "The index only names one or two good places to start for a subject. From there, the links lead on.\n\n*See also:* 2\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "3 Remembering is training",
+            "icon": "stdl:79",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Every time we call something back from memory, it gets stronger. Reading again feels easier, and does less.\n\n*See also:* 1a1\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Index",
+        "icon": "stdl:1003",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Subjects",
+            "icon": "stdl:1003",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "| Subject | Start at |\n| --- | --- |\n| Learning | 3 |\n| Note-taking | 1, 1b |\n| Order and structure | 2 |\n| Writing | 1 |\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Structure note: how to learn from books",
+            "icon": "stdl:1010",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "An outline that strings notes together into an argument:\n\n1. Read with a pen: *literature notes*\n2. Say it in your own words: **1a**, **1a1**\n3. Connect it: **1b**, **2**\n4. Come back to it: **3**\n\nThis is the beginning of an article.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Writing projects",
+        "icon": "stdl:51",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Article: learning from books",
+            "icon": "stdl:50",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Collect the notes that belong to it",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Put them in order",
+                    "status": "In progress"
+                  },
+                  {
+                    "title": "First draft from the notes",
+                    "due": "+7d",
+                    "estimate_minutes": 120
+                  },
+                  {
+                    "title": "Find the gaps, read on",
+                    "due": "+10d"
+                  },
+                  {
+                    "title": "Send it to a friend",
+                    "due": "+16d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Routine",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Turn today’s fleeting notes into permanent ones, or delete them",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "day",
+                  "time": "18:30"
+                }
+              },
+              {
+                "title": "Read for half an hour with a pen",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    3,
+                    5
+                  ],
+                  "time": "20:00"
+                }
+              },
+              {
+                "title": "Walk through the slip box: follow links for ten minutes",
+                "estimate_minutes": 10,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    7
+                  ],
+                  "time": "10:00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

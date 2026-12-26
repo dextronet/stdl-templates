@@ -1,0 +1,802 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "home-renovation",
+  "name": "Home Renovation",
+  "description": "Renovate without losing your nerves: rooms with their steps in the right order, contractors and quotes side by side, materials with quantities, a budget with a reserve and a list of defects for the final check.",
+  "category": "home",
+  "tags": [
+    "home-renovation",
+    "remodeling",
+    "contractors",
+    "renovation-budget",
+    "diy"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "bath",
+    "fields": [
+      {
+        "name": "Trade",
+        "type": "select",
+        "options": [
+          {
+            "name": "Self",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Plumbing",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Electrical",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Tiles",
+            "color": "#0C8599"
+          },
+          {
+            "name": "Painting",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Floor",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Cost",
+        "type": "currency"
+      },
+      {
+        "name": "Phone",
+        "type": "phone"
+      },
+      {
+        "name": "Quote",
+        "type": "currency"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Home Renovation",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "The right order",
+        "icon": "stdl:77",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Most trouble comes from doing the right thing too early.\n\n1. **Plan** and get permits\n2. **Tear out** what goes\n3. **Walls, windows**\n4. **Pipes, wires, heating**\n5. **Plaster**, then let it dry. Really.\n6. **Tiles**\n7. **Paint**\n8. **Floor**\n9. **Doors, kitchen, lamps**\n10. **Clean, check, move in**\n\n**Dust goes first, floors come last.** Take photos of open walls before they are closed: one day you’ll want to know where the pipes are.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Rooms",
+        "icon": "stdl:38",
+        "children": [
+          {
+            "key": "bath",
+            "type": "todo_list",
+            "name": "Bathroom",
+            "icon": "stdl:1251",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Measure and draw the plan",
+                    "fields": {
+                      "Trade": "Self"
+                    },
+                    "status": "done"
+                  },
+                  {
+                    "title": "Three quotes",
+                    "due": "+6d",
+                    "priority": "High",
+                    "status": "In progress",
+                    "fields": {
+                      "Trade": "Plumbing"
+                    }
+                  },
+                  {
+                    "title": "Choose tiles and fixtures",
+                    "due": "+14d",
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  },
+                  {
+                    "title": "Tear out the old bathroom",
+                    "due": "+35d",
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  },
+                  {
+                    "title": "Pipes and wires",
+                    "due": "+42d",
+                    "fields": {
+                      "Trade": "Plumbing",
+                      "Cost": 2400
+                    }
+                  },
+                  {
+                    "title": "Seal and tile",
+                    "due": "+52d",
+                    "fields": {
+                      "Trade": "Tiles",
+                      "Cost": 1900
+                    }
+                  },
+                  {
+                    "title": "Install sink, toilet, shower",
+                    "due": "+58d",
+                    "fields": {
+                      "Trade": "Plumbing",
+                      "Cost": 1500
+                    }
+                  },
+                  {
+                    "title": "Paint the ceiling",
+                    "due": "+60d",
+                    "fields": {
+                      "Trade": "Painting",
+                      "Cost": 120
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Kitchen",
+            "icon": "stdl:97",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Which appliances stay?",
+                    "due": "+10d",
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  },
+                  {
+                    "title": "Outlets: how many, where?",
+                    "due": "+20d",
+                    "priority": "High",
+                    "fields": {
+                      "Trade": "Electrical"
+                    },
+                    "notes": "One more than you think, next to the counter."
+                  },
+                  {
+                    "title": "Order the kitchen (eight weeks delivery)",
+                    "due": "+25d",
+                    "priority": "High",
+                    "fields": {
+                      "Trade": "Self",
+                      "Cost": 6200
+                    }
+                  },
+                  {
+                    "title": "New floor",
+                    "due": "+75d",
+                    "fields": {
+                      "Trade": "Floor",
+                      "Cost": 1100
+                    }
+                  },
+                  {
+                    "title": "Install the kitchen",
+                    "due": "+82d",
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Bedroom",
+            "icon": "stdl:1250",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Remove the wallpaper",
+                    "due": "+28d",
+                    "estimate_minutes": 360,
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  },
+                  {
+                    "title": "Fill holes, sand",
+                    "due": "+30d",
+                    "estimate_minutes": 180,
+                    "fields": {
+                      "Trade": "Self"
+                    }
+                  },
+                  {
+                    "title": "Paint: two coats",
+                    "due": "+33d",
+                    "estimate_minutes": 300,
+                    "fields": {
+                      "Trade": "Painting",
+                      "Cost": 90
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Contractors",
+        "icon": "stdl:1254",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Contacts",
+            "icon": "stdl:1196",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Waters Plumbing",
+                    "fields": {
+                      "Trade": "Plumbing",
+                      "Phone": "+1 202 555 0143",
+                      "Quote": 3900
+                    },
+                    "notes": "Came on time, explained everything. Free from next month."
+                  },
+                  {
+                    "title": "Pipe & Co.",
+                    "fields": {
+                      "Trade": "Plumbing",
+                      "Phone": "+1 202 555 0178",
+                      "Quote": 3300
+                    },
+                    "notes": "Cheaper, but the removal isn’t included."
+                  },
+                  {
+                    "title": "Bright Electric",
+                    "fields": {
+                      "Trade": "Electrical",
+                      "Phone": "+1 202 555 0112",
+                      "Quote": 1450
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Questions before you sign",
+            "icon": "stdl:117",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- What exactly is included? Removal, cleaning, materials?\n- Is it a fixed price or an estimate?\n- When do you begin, when do you finish?\n- Who is my contact on site?\n- Can I see a job you did a year ago?\n- Are you insured?\n\n**Never pay everything in advance.** Pay by progress, and keep about 10% until the final check.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Materials",
+        "icon": "stdl:43",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Tiles 60 × 30, 14 m² plus 10%",
+                "due": "+30d",
+                "fields": {
+                  "Trade": "Tiles",
+                  "Cost": 520
+                }
+              },
+              {
+                "title": "Tile glue, 5 bags",
+                "due": "+45d",
+                "fields": {
+                  "Trade": "Tiles",
+                  "Cost": 95
+                }
+              },
+              {
+                "title": "White paint, 10 liters",
+                "due": "+28d",
+                "fields": {
+                  "Trade": "Painting",
+                  "Cost": 70
+                }
+              },
+              {
+                "title": "Painter’s tape and foil",
+                "due": "+28d",
+                "fields": {
+                  "Trade": "Painting",
+                  "Cost": 25
+                }
+              },
+              {
+                "title": "Floor, 16 m² plus 8%",
+                "due": "+60d",
+                "fields": {
+                  "Trade": "Floor",
+                  "Cost": 680
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Budget",
+        "icon": "stdl:1199",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Budget",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "What",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Plan (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Real (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Difference (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Bathroom",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 6500,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B2-C2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Kitchen",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 8000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 6200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B3-C3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Bedroom",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 300,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 90,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B4-C4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Tools and rental",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 350,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 140,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B5-C5",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Waste container",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 280,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B6-C6",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Reserve (15%)",
+                        "t": "s"
+                      },
+                      "1": {
+                        "f": "=ROUND(SUM(B2:B6)*0.15,0)",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=B7-C7",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B7)",
+                        "s": 3
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C7)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D7)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 200
+                    },
+                    "1": {
+                      "w": 120
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 130
+                    }
+                  }
+                },
+                {
+                  "id": "s2",
+                  "name": "Paint calculator",
+                  "dims": {
+                    "rows": 7,
+                    "cols": 2
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Paint for one room",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Value",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Length of all walls (m)",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 14,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Height (m)",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2.5,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Doors and windows (m²)",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Coats",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Square meters per liter",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 9,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Liters you need",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=ROUNDUP((B2*B3-B4)*B5/B6,1)",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 230
+                    },
+                    "1": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Permits & papers",
+        "icon": "stdl:1182",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Ask the city: do I need a permit?",
+                "due": "+5d",
+                "priority": "High"
+              },
+              {
+                "title": "Tell the insurance",
+                "due": "+15d"
+              },
+              {
+                "title": "Tell the neighbors: dates and noise",
+                "due": "+30d"
+              },
+              {
+                "title": "Keep invoices for taxes and warranty",
+                "due": "+90d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Final check",
+        "icon": "stdl:1006",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Do all outlets and lights work?"
+              },
+              {
+                "title": "Does water drain, is everything tight?"
+              },
+              {
+                "title": "Do doors and windows close?"
+              },
+              {
+                "title": "Scratches on floor, tiles, kitchen"
+              },
+              {
+                "title": "Manuals and warranty papers"
+              },
+              {
+                "title": "Defects written down, with a date, signed by both"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas and colors",
+        "icon": "stdl:83",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Warm white with one sage-green wall"
+              },
+              {
+                "title": "Shelf in the shower"
+              },
+              {
+                "title": "Dimmer in the bedroom"
+              },
+              {
+                "title": "Outlet inside the bathroom cabinet"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

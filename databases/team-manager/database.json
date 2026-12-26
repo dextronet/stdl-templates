@@ -1,0 +1,534 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "team-manager",
+  "name": "Team Manager",
+  "description": "Lead a small team without losing track: a page and an agenda for each person, one-on-ones that come back by themselves, goals and feedback, delegated work, vacation cover and a calm yearly rhythm.",
+  "category": "work",
+  "tags": [
+    "manager",
+    "one-on-one",
+    "team",
+    "delegation",
+    "feedback"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "One-on-one",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Agenda",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Goal",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Feedback",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Delegated",
+            "color": "#0C8599"
+          }
+        ]
+      },
+      {
+        "name": "Owner",
+        "type": "text",
+        "description": "Who does it, or who covers."
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Team Manager",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "A good week as a manager",
+        "icon": "stdl:34",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**People first, then paper.**\n\n- One **one-on-one** per person, every week or every other week. It belongs to them, not to you.\n- When you think “I should tell Dana”, write it into Dana’s agenda at once.\n- **Delegate** with a result, a date and the freedom to choose the way.\n- Praise at once and in public. Criticize soon and in private.\n- What you promised goes into **My promises**. Nothing costs more trust than a forgotten promise.\n\nNotes about people are personal data: write only what you would show them.\n"
+          }
+        ]
+      },
+      {
+        "key": "people",
+        "type": "list",
+        "name": "People",
+        "icon": "stdl:1196",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Dana",
+            "icon": "stdl:29",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "One-on-one with Dana",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Kind": "One-on-one"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2
+                      ],
+                      "time": "10:00"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "How are you?"
+                      },
+                      {
+                        "title": "What are you proud of?"
+                      },
+                      {
+                        "title": "What is in the way?"
+                      },
+                      {
+                        "title": "What can I do for you?"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Talk about: wants to lead the next project",
+                    "fields": {
+                      "Kind": "Agenda"
+                    }
+                  },
+                  {
+                    "title": "Praise: handled the angry customer calmly",
+                    "fields": {
+                      "Kind": "Feedback"
+                    }
+                  },
+                  {
+                    "title": "Goal: runs the customer meeting alone by summer",
+                    "due": "+120d",
+                    "percent": 30,
+                    "fields": {
+                      "Kind": "Goal"
+                    }
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Dana: notes",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Role:** customer service, since 2023\n\n**Strengths:** calm, explains well\n\n**Wants to learn:** leading a project\n\n**Works best:** in the morning, with clear priorities\n"
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "Leo",
+            "icon": "stdl:27",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "One-on-one with Leo",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Kind": "One-on-one"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2
+                      ],
+                      "time": "11:00"
+                    }
+                  },
+                  {
+                    "title": "Talk about: too many meetings on Wednesday",
+                    "fields": {
+                      "Kind": "Agenda"
+                    }
+                  },
+                  {
+                    "title": "Feedback: send the notes on the same day",
+                    "fields": {
+                      "Kind": "Feedback"
+                    }
+                  },
+                  {
+                    "title": "Goal: writes the help pages for the new product",
+                    "due": "+45d",
+                    "percent": 50,
+                    "fields": {
+                      "Kind": "Goal"
+                    }
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Leo: notes",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Role:** writer, since last spring\n\n**Strengths:** fast, curious\n\n**Wants to learn:** video\n\n**Works best:** with quiet afternoons\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Mia",
+            "icon": "stdl:29",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "One-on-one with Mia",
+                    "estimate_minutes": 30,
+                    "fields": {
+                      "Kind": "One-on-one"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "interval": 2,
+                      "weekdays": [
+                        4
+                      ],
+                      "time": "14:00"
+                    }
+                  },
+                  {
+                    "title": "Talk about: part-time from September?",
+                    "priority": "High",
+                    "fields": {
+                      "Kind": "Agenda"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "delegated",
+        "type": "todo_list",
+        "name": "Delegated",
+        "icon": "stdl:1183",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Leo: comparison of three video tools",
+                "due": "+6d",
+                "status": "In progress",
+                "fields": {
+                  "Kind": "Delegated",
+                  "Owner": "Leo"
+                }
+              },
+              {
+                "title": "Dana: new answers for the top ten questions",
+                "due": "+9d",
+                "status": "In progress",
+                "fields": {
+                  "Kind": "Delegated",
+                  "Owner": "Dana"
+                }
+              },
+              {
+                "title": "Mia: numbers for the quarter",
+                "due": "+3d",
+                "status": "Waiting",
+                "fields": {
+                  "Kind": "Delegated",
+                  "Owner": "Mia"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "My promises",
+        "icon": "stdl:35",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Ask HR about part-time for Mia",
+                "due": "+2d",
+                "priority": "High"
+              },
+              {
+                "title": "Get a second screen for Leo",
+                "due": "+5d"
+              },
+              {
+                "title": "Cancel one Wednesday meeting",
+                "due": "+1d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Meetings",
+        "icon": "stdl:1024",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Team meeting",
+            "icon": "stdl:1024",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Team meeting",
+                    "estimate_minutes": 30,
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1
+                      ],
+                      "time": "09:30"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Good news first"
+                      },
+                      {
+                        "title": "Numbers of the week"
+                      },
+                      {
+                        "title": "Who needs help?"
+                      },
+                      {
+                        "title": "Decisions: who, what, by when"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "For the next meeting: who covers in July?"
+                  },
+                  {
+                    "title": "For the next meeting: new coffee machine"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "With my boss",
+            "icon": "stdl:29",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Monthly talk with my boss",
+                    "estimate_minutes": 45,
+                    "repeat": {
+                      "every": "month",
+                      "day": 12,
+                      "time": "15:00"
+                    }
+                  },
+                  {
+                    "title": "Ask: budget for one training per person"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Vacation & cover",
+        "icon": "stdl:106",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Dana: two weeks",
+                "due": "+54d",
+                "start": "+40d",
+                "fields": {
+                  "Owner": "Leo"
+                },
+                "notes": "Cover: Leo answers customers, Mia takes the phone."
+              },
+              {
+                "title": "Leo: one week",
+                "due": "+70d",
+                "start": "+63d",
+                "fields": {
+                  "Owner": "Dana"
+                }
+              },
+              {
+                "title": "Check that every absence has a cover",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "The manager’s year",
+        "icon": "stdl:1009",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Yearly talks: goals and pay",
+                "due": "+60d",
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Ask each person to prepare"
+                  },
+                  {
+                    "title": "Look through the notes of the year"
+                  },
+                  {
+                    "title": "No surprises: only what we have talked about"
+                  }
+                ]
+              },
+              {
+                "title": "Team day",
+                "due": "+95d"
+              },
+              {
+                "title": "Budget for next year",
+                "due": "+200d"
+              },
+              {
+                "title": "Look at salaries",
+                "due": "+210d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Handbook",
+        "icon": "stdl:19",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Questions for one-on-ones",
+            "icon": "stdl:117",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- What was the best part of your week?\n- Where did you lose time?\n- What should we stop doing?\n- Who helped you, and do they know?\n- What would you like to do more of?\n- Is there something you haven’t told me yet?\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "How to give feedback",
+            "icon": "stdl:1114",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Situation, behavior, effect, wish.**\n\n“In the meeting on Tuesday *(situation)* you interrupted Mia twice *(behavior)*. She stopped sharing her idea *(effect)*. Please let her finish next time *(wish)*.”\n\nPraise works the same way. “Good job” says nothing; “your summary saved us an hour” does.\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "How to delegate",
+            "icon": "stdl:1183",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "1. What is the result, and why does it matter?\n2. By when?\n3. What may the person decide alone?\n4. When do we look at it together?\n\nAsk them to repeat it in their own words. Then let go.\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

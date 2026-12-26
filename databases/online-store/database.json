@@ -1,0 +1,932 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "online-store",
+  "name": "Online Store",
+  "description": "Run a small online shop: products with cost, price and stock, orders and returns, a checklist for each new product, marketing dates for the year, texts for customers and a sheet that shows what you really earn per item.",
+  "category": "work",
+  "tags": [
+    "online-store",
+    "ecommerce",
+    "inventory",
+    "orders",
+    "product-launch"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "orders",
+    "fields": [
+      {
+        "name": "Step",
+        "type": "select",
+        "options": [
+          {
+            "name": "Paid",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "To pack",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Sent",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Problem",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Total",
+        "type": "currency"
+      },
+      {
+        "name": "Reason",
+        "type": "select",
+        "options": [
+          {
+            "name": "Damaged",
+            "color": "#E03131"
+          },
+          {
+            "name": "Looks different",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Too late",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Changed mind",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Price",
+        "type": "currency"
+      },
+      {
+        "name": "Cost",
+        "type": "currency"
+      },
+      {
+        "name": "Stock",
+        "type": "number"
+      },
+      {
+        "name": "Channel",
+        "type": "select",
+        "options": [
+          {
+            "name": "Newsletter",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Social media",
+            "color": "#E8590C"
+          },
+          {
+            "name": "All",
+            "color": "#868E96"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Online Store",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Know what you earn per item** before you sell more of it. Open *Profit per item* first.\n\n- **Orders** are packed every weekday before noon. Whatever is packed is ticked off.\n- When the stock falls below the minimum, a task goes into **Restock**.\n- Each new product follows the **new product checklist**.\n- Every return has a reason. Three times the same reason is a task.\n\nDon’t keep payment data here. Order numbers are enough.\n"
+          }
+        ]
+      },
+      {
+        "key": "orders",
+        "type": "todo_list",
+        "name": "Orders",
+        "icon": "stdl:43",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "#1042: 2 mugs, 1 tea towel",
+                "due": "+0d",
+                "priority": "High",
+                "fields": {
+                  "Step": "To pack",
+                  "Total": 54
+                }
+              },
+              {
+                "title": "#1043: gift box, with a card",
+                "due": "+0d",
+                "priority": "High",
+                "fields": {
+                  "Step": "To pack",
+                  "Total": 68
+                },
+                "notes": "Card: “Happy birthday, Mom!”"
+              },
+              {
+                "title": "#1044: 1 mug",
+                "due": "+1d",
+                "fields": {
+                  "Step": "Paid",
+                  "Total": 19
+                }
+              },
+              {
+                "title": "#1039: parcel lost",
+                "due": "+2d",
+                "status": "Waiting",
+                "fields": {
+                  "Step": "Problem",
+                  "Total": 42
+                },
+                "notes": "Asked the carrier. If there is no answer in two days, send a new one."
+              },
+              {
+                "title": "#1041: 3 candles",
+                "fields": {
+                  "Step": "Sent",
+                  "Total": 36
+                },
+                "status": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Returns",
+        "icon": "stdl:1201",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "#1031: mug arrived broken",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Reason": "Damaged",
+                  "Total": 19
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Say sorry"
+                  },
+                  {
+                    "title": "Send a new one"
+                  },
+                  {
+                    "title": "Photo to the carrier"
+                  }
+                ]
+              },
+              {
+                "title": "#1028: tea towel in the wrong color",
+                "due": "+3d",
+                "fields": {
+                  "Reason": "Looks different",
+                  "Total": 16
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Products",
+        "icon": "stdl:1212",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "In the shop",
+            "icon": "stdl:1212",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Blue mug",
+                    "fields": {
+                      "Price": 19,
+                      "Cost": 7.4,
+                      "Stock": 34
+                    }
+                  },
+                  {
+                    "title": "Tea towel, linen",
+                    "fields": {
+                      "Price": 16,
+                      "Cost": 5.9,
+                      "Stock": 12
+                    }
+                  },
+                  {
+                    "title": "Scented candle",
+                    "fields": {
+                      "Price": 12,
+                      "Cost": 3.8,
+                      "Stock": 51
+                    }
+                  },
+                  {
+                    "title": "Gift box",
+                    "fields": {
+                      "Price": 49,
+                      "Cost": 22,
+                      "Stock": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Restock",
+            "icon": "stdl:56",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Gift boxes: order 30",
+                    "due": "+2d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Tea towels: order 50",
+                    "due": "+5d",
+                    "notes": "Delivery takes three weeks."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "New product checklist (copy me)",
+            "icon": "stdl:1011",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Is anyone looking for it? Check the search volume"
+                  },
+                  {
+                    "title": "Cost, price, profit"
+                  },
+                  {
+                    "title": "Three suppliers, one sample each"
+                  },
+                  {
+                    "title": "Photos: front, detail, in use, size"
+                  },
+                  {
+                    "title": "Title and description with the words customers use"
+                  },
+                  {
+                    "title": "Weight and shipping price"
+                  },
+                  {
+                    "title": "Rules: labels, safety, language"
+                  },
+                  {
+                    "title": "Ask three people to order it on the phone"
+                  },
+                  {
+                    "title": "Email to customers"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Ideas for products",
+            "icon": "stdl:11",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Mug in green"
+                  },
+                  {
+                    "title": "Calendar for the kitchen"
+                  },
+                  {
+                    "title": "Set for new homes"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Profit per item",
+        "icon": "stdl:1200",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Profit",
+                  "dims": {
+                    "rows": 5,
+                    "cols": 7
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Item",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Price",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Cost",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Shipping & box",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Fees",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "Profit",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "6": {
+                        "v": "Margin",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Blue mug",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 19,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 7.4,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 2.1,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": 0.85,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "5": {
+                        "f": "=B2-C2-D2-E2",
+                        "s": 2
+                      },
+                      "6": {
+                        "f": "=F2/B2",
+                        "s": 4
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Tea towel",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 16,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 5.9,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 1.2,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": 0.76,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "5": {
+                        "f": "=B3-C3-D3-E3",
+                        "s": 2
+                      },
+                      "6": {
+                        "f": "=F3/B3",
+                        "s": 4
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Scented candle",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 12,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 3.8,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 1.6,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": 0.65,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "5": {
+                        "f": "=B4-C4-D4-E4",
+                        "s": 2
+                      },
+                      "6": {
+                        "f": "=F4/B4",
+                        "s": 4
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Gift box",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 49,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 22,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "v": 4.5,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "4": {
+                        "v": 1.72,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "5": {
+                        "f": "=B5-C5-D5-E5",
+                        "s": 2
+                      },
+                      "6": {
+                        "f": "=F5/B5",
+                        "s": 4
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 170
+                    },
+                    "1": {
+                      "w": 90
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 100
+                    },
+                    "4": {
+                      "w": 100
+                    },
+                    "5": {
+                      "w": 110
+                    },
+                    "6": {
+                      "w": 90
+                    }
+                  }
+                },
+                {
+                  "id": "s2",
+                  "name": "Months",
+                  "dims": {
+                    "rows": 4,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Month",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Orders",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Sales (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Per order (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "January",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 46,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 1518,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=IF(B2=0,0,C2/B2)",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "February",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 58,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 2030,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "3": {
+                        "f": "=IF(B3=0,0,C3/B3)",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B3)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C3)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=IF(B4=0,0,C4/B4)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 120
+                    },
+                    "1": {
+                      "w": 100
+                    },
+                    "2": {
+                      "w": 120
+                    },
+                    "3": {
+                      "w": 140
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Marketing",
+        "icon": "stdl:1027",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Dates of the year",
+            "icon": "stdl:1009",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Mother’s Day: gift sets online",
+                    "due": "+100d",
+                    "fields": {
+                      "Channel": "Newsletter"
+                    }
+                  },
+                  {
+                    "title": "Summer sale",
+                    "due": "+190d",
+                    "fields": {
+                      "Channel": "All"
+                    }
+                  },
+                  {
+                    "title": "Black Friday: plan discounts and stock",
+                    "due": "+270d",
+                    "priority": "High",
+                    "fields": {
+                      "Channel": "All"
+                    }
+                  },
+                  {
+                    "title": "Last day to order before Christmas",
+                    "due": "+330d",
+                    "priority": "High",
+                    "fields": {
+                      "Channel": "All"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Every week",
+            "icon": "stdl:1016",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Newsletter: one story, one product",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Channel": "Newsletter"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        4
+                      ],
+                      "time": "10:00"
+                    }
+                  },
+                  {
+                    "title": "Three pictures for social media",
+                    "estimate_minutes": 45,
+                    "fields": {
+                      "Channel": "Social media"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2
+                      ],
+                      "time": "14:00"
+                    }
+                  },
+                  {
+                    "title": "Ask last week’s customers for a review",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Channel": "Newsletter"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        5
+                      ],
+                      "time": "11:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Texts for customers",
+        "icon": "stdl:60",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Parcel is late",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Hello …,\n\nI’m sorry your parcel isn’t there yet. It left us on … and the tracking number is …. I have asked the carrier today and will write to you by … at the latest.\n\nIf it doesn’t arrive by then, I’ll send you a new one.\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Thank you, and a question",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Hello …,\n\nI hope you like your …. Would you write a sentence about it? It helps a small shop a lot. And if something isn’t right, just answer this email.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Pack orders",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "09:00"
+                }
+              },
+              {
+                "title": "Answer customers",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "11:00"
+                }
+              },
+              {
+                "title": "Count the stock",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "month",
+                  "day": 1
+                }
+              },
+              {
+                "title": "Close the month: sales, invoices, taxes",
+                "estimate_minutes": 90,
+                "repeat": {
+                  "every": "month",
+                  "day": 3
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

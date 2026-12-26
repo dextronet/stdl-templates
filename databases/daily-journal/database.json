@@ -1,0 +1,460 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "daily-journal",
+  "name": "Daily Journal",
+  "description": "A diary that is easy to keep: five minutes in the morning, five in the evening, thirty questions for days without words, gratitude, a page for hard days and a look back at the end of each month.",
+  "category": "personal",
+  "tags": [
+    "journal",
+    "diary",
+    "gratitude",
+    "self-reflection",
+    "mindfulness"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first"
+  },
+  "root": {
+    "type": "list",
+    "name": "Daily Journal",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Five minutes are enough",
+        "icon": "stdl:79",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Write badly.** Nobody reads this but you, and that is the point.\n\n- In the **morning**: what matters today?\n- In the **evening**: what was good, what did I learn?\n- No idea? Take a question from **30 questions**.\n- Missed a week? Write today’s date and begin again.\n\nCopy the page *Template: one day* for each new day, or simply write below the last one.\n\nKeep the diary in a database of its own, so it never shows up when you share your work lists.\n"
+          }
+        ]
+      },
+      {
+        "key": "month",
+        "type": "list",
+        "name": "This month",
+        "icon": "stdl:1009",
+        "children": [
+          {
+            "type": "document",
+            "name": "Monday",
+            "icon": "stdl:154",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Monday\n\n## Morning\n\n**What would make today good?** Finish the letter, and an hour outside.\n\n**What am I looking forward to?** Dinner with Sam.\n\n## Evening\n\n**Three good things**\n\n1. The sun came out exactly at lunch.\n2. The letter is finished, and it’s better than I thought.\n3. Sam laughed so hard that the neighbors knocked.\n\n**What did I learn?** I put things off that take twenty minutes.\n\n**One sentence for today:** Start earlier, worry less.\n"
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "document",
+            "name": "Tuesday",
+            "icon": "stdl:154",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Tuesday\n\n## Morning\n\n**What would make today good?** Saying no once.\n\n## Evening\n\nA long day. The meeting could have been an email. But on the way home I walked two stops, and for the first time since fall it still was light.\n\n**One sentence for today:** The days are getting longer.\n"
+              }
+            ]
+          },
+          {
+            "type": "document",
+            "name": "Template: one day",
+            "icon": "stdl:1011",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Date\n\n## Morning\n\n**What would make today good?**\n\n**What am I looking forward to?**\n\n**What can wait?**\n\n## Evening\n\n**Three good things**\n\n1.\n2.\n3.\n\n**What did I learn?**\n\n**One sentence for today:**\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Morning page",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "day",
+                  "time": "07:15"
+                }
+              },
+              {
+                "title": "Evening page",
+                "estimate_minutes": 5,
+                "repeat": {
+                  "every": "day",
+                  "time": "21:30"
+                }
+              },
+              {
+                "title": "Look back at the month",
+                "estimate_minutes": 20,
+                "repeat": {
+                  "every": "month",
+                  "day": 28,
+                  "time": "19:00"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Read the month"
+                  },
+                  {
+                    "title": "Best moment"
+                  },
+                  {
+                    "title": "Hardest moment"
+                  },
+                  {
+                    "title": "Who was important?"
+                  },
+                  {
+                    "title": "One word for this month"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "30 questions",
+        "icon": "stdl:117",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "What made me smile today?"
+              },
+              {
+                "title": "What am I putting off, and why?"
+              },
+              {
+                "title": "Who would be happy to hear from me?"
+              },
+              {
+                "title": "What would I do with a free day?"
+              },
+              {
+                "title": "What did I believe five years ago that I don’t believe now?"
+              },
+              {
+                "title": "When did I last do something for the first time?"
+              },
+              {
+                "title": "What takes more energy than it gives?"
+              },
+              {
+                "title": "What am I good at without noticing?"
+              },
+              {
+                "title": "What would I tell a friend in my situation?"
+              },
+              {
+                "title": "Which smell reminds me of childhood?"
+              },
+              {
+                "title": "What do I want to remember about this week?"
+              },
+              {
+                "title": "What am I afraid of, and what would happen then?"
+              },
+              {
+                "title": "What is enough?"
+              },
+              {
+                "title": "Which small thing would make home nicer?"
+              },
+              {
+                "title": "Whom do I admire, and what for?"
+              },
+              {
+                "title": "What did I forgive?"
+              },
+              {
+                "title": "Where do I feel calm?"
+              },
+              {
+                "title": "What would I do if nobody found out?"
+              },
+              {
+                "title": "Which habit is good for me?"
+              },
+              {
+                "title": "What did my parents teach me?"
+              },
+              {
+                "title": "What do I want less of?"
+              },
+              {
+                "title": "What do I want more of?"
+              },
+              {
+                "title": "What was the kindest thing someone did for me?"
+              },
+              {
+                "title": "What am I curious about?"
+              },
+              {
+                "title": "Which book or song belongs to this time?"
+              },
+              {
+                "title": "What would the older me say?"
+              },
+              {
+                "title": "What am I proud of that nobody knows?"
+              },
+              {
+                "title": "What can I let go of today?"
+              },
+              {
+                "title": "What does a good ordinary day look like?"
+              },
+              {
+                "title": "What am I grateful for right now?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Gratitude",
+        "icon": "stdl:92",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "One line, whenever you notice it.\n\n- Warm hands on a cup of tea\n- The bus driver who waited\n- A message from an old friend\n- Clean sheets\n"
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "For hard days",
+        "icon": "stdl:228",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "1. Write down what happened, only the facts.\n2. Write down what you feel. One word is enough.\n3. What would you say to a friend?\n4. What do you need in the next hour? Water, air, sleep, a person?\n\n*Writing helps to sort thoughts. It doesn’t replace a person to talk to. If things stay dark for a long time, please talk to someone you trust or to a doctor.*\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Collections",
+        "icon": "stdl:1039",
+        "children": [
+          {
+            "type": "memo",
+            "name": "Moments to keep",
+            "icon": "stdl:93",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "- The evening by the lake\n- The first day in the new job\n- Grandpa’s story about the bicycle\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Dreams and ideas",
+            "icon": "stdl:227",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Write them down before you get up.\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Letters I won’t send",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Dear …\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Mood",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Mood",
+                  "dims": {
+                    "rows": 4,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Day",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Mood 1 to 5",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Sleep (hours)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Why?",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Monday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 7.5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": "Finished the letter",
+                        "t": "s"
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Tuesday",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": "Long meeting, nice walk",
+                        "t": "s"
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Average",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=AVERAGE(B2:B3)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=AVERAGE(C2:C3)",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 120
+                    },
+                    "1": {
+                      "w": 110
+                    },
+                    "2": {
+                      "w": 110
+                    },
+                    "3": {
+                      "w": 220
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

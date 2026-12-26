@@ -1,0 +1,693 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "sales-crm",
+  "name": "Sales CRM",
+  "description": "A simple CRM: leads, deals by stage with their value and next step, customers with a history, follow-ups that come back by themselves, email texts to reuse and a forecast that weighs each deal by its chance.",
+  "category": "work",
+  "tags": [
+    "crm",
+    "sales-pipeline",
+    "leads",
+    "customers",
+    "follow-up"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Company",
+        "type": "text"
+      },
+      {
+        "name": "Value",
+        "type": "currency",
+        "description": "In a year."
+      },
+      {
+        "name": "Chance",
+        "type": "percent"
+      },
+      {
+        "name": "Next step",
+        "type": "text"
+      },
+      {
+        "name": "Source",
+        "type": "select",
+        "options": [
+          {
+            "name": "Website",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Referral",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Event",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Cold call",
+            "color": "#868E96"
+          }
+        ]
+      },
+      {
+        "name": "Reason lost",
+        "type": "select",
+        "options": [
+          {
+            "name": "Price",
+            "color": "#E03131"
+          },
+          {
+            "name": "Timing",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Competitor",
+            "color": "#7048E8"
+          },
+          {
+            "name": "No answer",
+            "color": "#868E96"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Sales CRM",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Every deal has a next step with a date.** That is the whole secret.\n\n1. New contacts go to **Leads**. Decide within two days: worth a talk or not?\n2. A real chance becomes a deal in the **Pipeline**. Fill in value, chance and the expected month.\n3. After each call, write one line into the notes and set the date of the next step.\n4. Won? Move it to **Customers**. Lost? Write down why.\n\nOn Monday, look at everything whose date has passed.\n"
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Leads",
+        "icon": "stdl:1195",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Northside Dental: asked for a price list",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Company": "Northside Dental",
+                  "Source": "Website"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Who decides?"
+                  },
+                  {
+                    "title": "What is the problem?"
+                  },
+                  {
+                    "title": "Is there a budget?"
+                  }
+                ]
+              },
+              {
+                "title": "Harbor Hotel: met at the fair",
+                "due": "+2d",
+                "fields": {
+                  "Company": "Harbor Hotel",
+                  "Source": "Event"
+                }
+              },
+              {
+                "title": "Miller & Sons: recommended by Oak Bakery",
+                "due": "+1d",
+                "priority": "High",
+                "fields": {
+                  "Company": "Miller & Sons",
+                  "Source": "Referral"
+                }
+              },
+              {
+                "title": "Sunny Kids: downloaded the guide",
+                "due": "+4d",
+                "priority": "Low",
+                "fields": {
+                  "Company": "Sunny Kids",
+                  "Source": "Website"
+                }
+              }
+            ]
+          }
+        ],
+        "key": "first"
+      },
+      {
+        "key": "pipeline",
+        "type": "list",
+        "name": "Pipeline",
+        "icon": "stdl:1200",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "1 First talk",
+            "icon": "stdl:1028",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Green Garden Center: 12 seats",
+                    "due": "+2d",
+                    "fields": {
+                      "Company": "Green Garden Center",
+                      "Value": 3600,
+                      "Chance": 20,
+                      "Next step": "Show the product by video"
+                    }
+                  },
+                  {
+                    "title": "City Library: yearly contract",
+                    "due": "+5d",
+                    "fields": {
+                      "Company": "City Library",
+                      "Value": 5200,
+                      "Chance": 20,
+                      "Next step": "Ask about the purchasing rules"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "2 Offer sent",
+            "icon": "stdl:1198",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Bright Paints: 30 seats",
+                    "due": "+3d",
+                    "priority": "High",
+                    "fields": {
+                      "Company": "Bright Paints",
+                      "Value": 9000,
+                      "Chance": 50,
+                      "Next step": "Call about open questions"
+                    }
+                  },
+                  {
+                    "title": "Lake Clinic: pilot",
+                    "due": "+4d",
+                    "fields": {
+                      "Company": "Lake Clinic",
+                      "Value": 2400,
+                      "Chance": 50,
+                      "Next step": "Send the data protection sheet"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 Negotiation",
+            "icon": "stdl:35",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Atlas Logistics: 80 seats",
+                    "due": "+1d",
+                    "priority": "Highest",
+                    "fields": {
+                      "Company": "Atlas Logistics",
+                      "Value": 21000,
+                      "Chance": 80,
+                      "Next step": "Agree on the payment terms"
+                    },
+                    "notes": "They want to pay quarterly. We can offer 5% off for paying the year in advance."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Won",
+        "icon": "stdl:101",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Oak Bakery: 6 seats",
+                "fields": {
+                  "Company": "Oak Bakery",
+                  "Value": 1800,
+                  "Chance": 100
+                },
+                "status": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Lost",
+        "icon": "stdl:1201",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Fast Fitness: chose another provider",
+                "due": "+330d",
+                "status": "Canceled",
+                "fields": {
+                  "Company": "Fast Fitness",
+                  "Value": 4000,
+                  "Chance": 0,
+                  "Reason lost": "Price"
+                },
+                "notes": "Ask again in a year."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Customers",
+        "icon": "stdl:1023",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Oak Bakery",
+            "icon": "stdl:1288",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Check-in call after 30 days",
+                    "due": "+22d",
+                    "estimate_minutes": 15
+                  },
+                  {
+                    "title": "Ask for a review",
+                    "due": "+35d"
+                  },
+                  {
+                    "title": "Renewal",
+                    "due": "+350d",
+                    "start": "+320d"
+                  }
+                ]
+              }
+            ],
+            "children": [
+              {
+                "type": "memo",
+                "name": "Oak Bakery: history",
+                "icon": "stdl:50",
+                "parts": [
+                  {
+                    "kind": "memo",
+                    "markdown": "**Contact:** Jan, owner. Mornings before 10 are bad.\n\n- First call: loses orders on paper\n- Offer: 6 seats, one training\n- Signed after a week. Recommended us to Miller & Sons.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Rhythm",
+        "icon": "stdl:1020",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Follow-ups due today",
+                "estimate_minutes": 45,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "time": "09:00"
+                }
+              },
+              {
+                "title": "Write to five new contacts",
+                "estimate_minutes": 60,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    2,
+                    4
+                  ],
+                  "time": "10:30"
+                }
+              },
+              {
+                "title": "Pipeline review",
+                "estimate_minutes": 30,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1
+                  ],
+                  "time": "08:30"
+                },
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Every deal has a next step"
+                  },
+                  {
+                    "title": "Update value and chance"
+                  },
+                  {
+                    "title": "What is stuck? Ask or let go"
+                  },
+                  {
+                    "title": "Update the forecast"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Texts to reuse",
+        "icon": "stdl:60",
+        "children": [
+          {
+            "type": "memo",
+            "name": "After the first talk",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Hello …,\n\nthank you for the good talk. In short, this is what I understood:\n\n- Today, … costs you about … hours a week\n- You would like …\n- You decide together with …\n\nI’ll send you an offer by …. Is there anything I should add?\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Friendly reminder",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Hello …,\n\nlast week I sent you our offer. Do you have any questions, or has something changed on your side? A short yes, no or later helps me too.\n"
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "A good goodbye",
+            "icon": "stdl:60",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "Hello …,\n\nI haven’t heard from you, so I’ll close the offer for now. If it becomes important again, just answer this email.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Forecast",
+        "icon": "stdl:1111",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Forecast",
+                  "dims": {
+                    "rows": 7,
+                    "cols": 4
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Deal",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Value (USD)",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Chance",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Weighted (USD)",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Green Garden Center",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3600,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.2,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B2*C2",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "City Library",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 5200,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.2,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B3*C3",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Bright Paints",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 9000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.5,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B4*C4",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Lake Clinic",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2400,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.5,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B5*C5",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Atlas Logistics",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 21000,
+                        "t": "n",
+                        "s": 2
+                      },
+                      "2": {
+                        "v": 0.8,
+                        "t": "n",
+                        "s": 4
+                      },
+                      "3": {
+                        "f": "=B6*C6",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B6)",
+                        "s": 3
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D6)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 230
+                    },
+                    "1": {
+                      "w": 130
+                    },
+                    "2": {
+                      "w": 100
+                    },
+                    "3": {
+                      "w": 150
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

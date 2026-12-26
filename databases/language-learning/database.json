@@ -1,0 +1,742 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "language-learning",
+  "name": "Language Learning",
+  "description": "Learn a language in twenty minutes a day: vocabulary with spaced repetition, a balance of listening, speaking, reading and writing, a list of mistakes worth keeping, small real-life goals and a plan from beginner to conversation.",
+  "category": "education",
+  "tags": [
+    "language-learning",
+    "vocabulary",
+    "spaced-repetition",
+    "study-plan",
+    "flashcards"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "questions": [
+    {
+      "key": "language",
+      "label": "Which language are you learning?",
+      "default": "Spanish"
+    }
+  ],
+  "database": {
+    "start": "box1",
+    "fields": [
+      {
+        "name": "Topic",
+        "type": "select",
+        "options": [
+          {
+            "name": "Meeting people",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Restaurant",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Travel",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Shopping",
+            "color": "#F2B705"
+          },
+          {
+            "name": "Grammar",
+            "color": "#7048E8"
+          }
+        ]
+      },
+      {
+        "name": "In my language",
+        "type": "text"
+      },
+      {
+        "name": "Skill",
+        "type": "select",
+        "options": [
+          {
+            "name": "Listen",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Speak",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Read",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Write",
+            "color": "#7048E8"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Language Learning",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Twenty minutes a day",
+        "icon": "stdl:1150",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**A little every day beats three hours on Sunday.**\n\n- **5 minutes** of words: the boxes that are due today\n- **10 minutes** of listening or reading something you like\n- **5 minutes** of speaking out loud, even alone\n\nLearn **sentences**, not single words. “I’d like a coffee, please” gives you five words and a use for them.\n\nMistakes are your material. Write them into **My mistakes**.\n\nThe example language is **{{language}}**. The words are in English, so that you can fill in your own.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Vocabulary boxes",
+        "icon": "stdl:56",
+        "children": [
+          {
+            "key": "box1",
+            "type": "todo_list",
+            "name": "Box 1: every day",
+            "icon": "stdl:1041",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Hello, how are you?",
+                    "fields": {
+                      "Topic": "Meeting people",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day"
+                    }
+                  },
+                  {
+                    "title": "I’d like a coffee, please.",
+                    "fields": {
+                      "Topic": "Restaurant",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day"
+                    }
+                  },
+                  {
+                    "title": "Where is the station?",
+                    "fields": {
+                      "Topic": "Travel",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day"
+                    }
+                  },
+                  {
+                    "title": "Could you speak more slowly?",
+                    "fields": {
+                      "Topic": "Meeting people",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Box 2: every 3 days",
+            "icon": "stdl:1042",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "How much is it?",
+                    "fields": {
+                      "Topic": "Shopping",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "interval": 3
+                    }
+                  },
+                  {
+                    "title": "The bill, please.",
+                    "fields": {
+                      "Topic": "Restaurant",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "interval": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Box 3: every week",
+            "icon": "stdl:1043",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "My name is … and I am from …",
+                    "fields": {
+                      "Topic": "Meeting people",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "interval": 7
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Box 4: every month",
+            "icon": "stdl:1044",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Thank you very much.",
+                    "fields": {
+                      "Topic": "Meeting people",
+                      "In my language": "…"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "interval": 30
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "How the boxes work",
+            "icon": "stdl:118",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "1. New sentences go into **box 1**.\n2. Look at the sentence, say it in the other language, check.\n3. **Right?** Tick it off. After three times right in a row, drag it to the next box and change the repeat to that of the box.\n4. **Wrong?** Back to box 1.\n\nFive new sentences a day are plenty. This is called *spaced repetition*: you see a word again shortly before you would forget it.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Four skills",
+        "icon": "stdl:1033",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Listen",
+            "icon": "stdl:21",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "A podcast for learners",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Skill": "Listen"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        1,
+                        3,
+                        5
+                      ],
+                      "time": "07:30"
+                    }
+                  },
+                  {
+                    "title": "A song: listen, read the text, sing",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Skill": "Listen"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        6
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Speak",
+            "icon": "stdl:1120",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Talk to myself: what did I do today?",
+                    "estimate_minutes": 5,
+                    "fields": {
+                      "Skill": "Speak"
+                    },
+                    "repeat": {
+                      "every": "day",
+                      "time": "19:00"
+                    }
+                  },
+                  {
+                    "title": "Language partner: 30 minutes each way",
+                    "priority": "High",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Skill": "Speak"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        4
+                      ],
+                      "time": "18:30"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Read",
+            "icon": "stdl:154",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "A page of an easy book",
+                    "estimate_minutes": 10,
+                    "fields": {
+                      "Skill": "Read"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        2,
+                        4
+                      ],
+                      "time": "21:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Write",
+            "icon": "stdl:79",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Five sentences about my week",
+                    "estimate_minutes": 15,
+                    "fields": {
+                      "Skill": "Write"
+                    },
+                    "repeat": {
+                      "every": "week",
+                      "weekdays": [
+                        7
+                      ],
+                      "time": "17:00"
+                    },
+                    "notes": "Let your language partner correct them, and put the corrections into My mistakes."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "My mistakes",
+        "icon": "stdl:1182",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Word order after “because”",
+                "fields": {
+                  "Topic": "Grammar"
+                }
+              },
+              {
+                "title": "The two words for “to know”",
+                "fields": {
+                  "Topic": "Grammar"
+                }
+              },
+              {
+                "title": "I always forget the polite form",
+                "fields": {
+                  "Topic": "Meeting people"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Real-life goals",
+        "icon": "stdl:126",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Order a meal without English",
+                "due": "+30d",
+                "fields": {
+                  "Skill": "Speak"
+                }
+              },
+              {
+                "title": "Understand the weather report",
+                "due": "+60d",
+                "fields": {
+                  "Skill": "Listen"
+                }
+              },
+              {
+                "title": "A phone call of three minutes",
+                "due": "+90d",
+                "fields": {
+                  "Skill": "Speak"
+                }
+              },
+              {
+                "title": "Read a children’s book to the end",
+                "due": "+120d",
+                "fields": {
+                  "Skill": "Read"
+                }
+              },
+              {
+                "title": "Talk for fifteen minutes about my work",
+                "due": "+180d",
+                "priority": "High",
+                "fields": {
+                  "Skill": "Speak"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Levels",
+        "icon": "stdl:1179",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "The European levels, in everyday words:\n\n| Level | You can … |\n| --- | --- |\n| A1 | introduce yourself, order, ask the way |\n| A2 | talk about daily life and shopping |\n| B1 | manage on a trip, tell a story, explain an opinion |\n| B2 | talk fluently with native speakers |\n| C1 | use the language at work and at university |\n| C2 | understand almost everything |\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Fun, not study",
+        "icon": "stdl:91",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Change the phone’s language"
+              },
+              {
+                "title": "Cook from a recipe in the language"
+              },
+              {
+                "title": "A series you already know, with subtitles"
+              },
+              {
+                "title": "Label things in the kitchen"
+              },
+              {
+                "title": "Follow someone funny"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Log",
+        "icon": "stdl:46",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Minutes",
+                  "dims": {
+                    "rows": 4,
+                    "cols": 6
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Week",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Listen",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Speak",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Read",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Write",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "5": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Week 1",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 40,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 35,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 20,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 15,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=SUM(B2:E2)",
+                        "s": 6
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Week 2",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 30,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 65,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 20,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "v": 10,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "5": {
+                        "f": "=SUM(B3:E3)",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Total",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B3)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUM(C2:C3)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=SUM(D2:D3)",
+                        "s": 7
+                      },
+                      "4": {
+                        "f": "=SUM(E2:E3)",
+                        "s": 7
+                      },
+                      "5": {
+                        "f": "=SUM(F2:F3)",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 110
+                    },
+                    "1": {
+                      "w": 90
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 90
+                    },
+                    "4": {
+                      "w": 90
+                    },
+                    "5": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

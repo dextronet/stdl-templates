@@ -1,0 +1,777 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "travel-planner",
+  "name": "Travel Planner",
+  "description": "Plan a trip and enjoy it: a day-by-day itinerary, bookings with their numbers, a packing list for every kind of weather, papers, a travel budget, ideas for later and what to do before you lock the door.",
+  "category": "travel",
+  "tags": [
+    "travel",
+    "itinerary",
+    "packing-list",
+    "vacation",
+    "trip"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "days",
+    "fields": [
+      {
+        "name": "Where",
+        "type": "text"
+      },
+      {
+        "name": "Number",
+        "type": "text",
+        "description": "The number of the booking."
+      },
+      {
+        "name": "Price",
+        "type": "currency"
+      },
+      {
+        "name": "Best time",
+        "type": "text"
+      },
+      {
+        "name": "Days",
+        "type": "number"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Travel Planner",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "The example is a trip of **five days in Lisbon**. Copy the folder *Trip* for your next one.\n\n1. Dates and budget first, then transport, then the bed.\n2. **Two things a day** are enough: one before lunch, one after. The best moments aren’t planned.\n3. Put every booking into the list with its number, and attach the ticket.\n4. The app works without internet, so your plan is there in the plane and in the mountains.\n5. Pack two days before, from the list.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Trip: Lisbon",
+        "icon": "stdl:106",
+        "children": [
+          {
+            "key": "days",
+            "type": "todo_list",
+            "name": "Day by day",
+            "icon": "stdl:1009",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Day 1: arrive, walk through Alfama",
+                    "due": "+45d 13:20",
+                    "fields": {
+                      "Where": "Alfama"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Airport to the hotel: metro, 45 minutes"
+                      },
+                      {
+                        "title": "Viewpoint at sunset"
+                      },
+                      {
+                        "title": "Dinner close to the hotel"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Day 2: Belém",
+                    "due": "+46d 10:00",
+                    "fields": {
+                      "Where": "Belém"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Tower and monastery"
+                      },
+                      {
+                        "title": "Pastries"
+                      },
+                      {
+                        "title": "Museum if it rains"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Day 3: day trip to Sintra",
+                    "due": "+47d 08:40",
+                    "fields": {
+                      "Where": "Sintra"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Early train"
+                      },
+                      {
+                        "title": "Palace: book a time"
+                      },
+                      {
+                        "title": "Good shoes"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Day 4: nothing planned",
+                    "due": "+48d",
+                    "fields": {
+                      "Where": "Lisbon"
+                    }
+                  },
+                  {
+                    "title": "Day 5: market, flight home",
+                    "due": "+49d 10:00",
+                    "fields": {
+                      "Where": "Lisbon"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Leave the bags at the hotel"
+                      },
+                      {
+                        "title": "At the airport by 15:30"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Bookings",
+            "icon": "stdl:159",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Flight there",
+                    "due": "+45d 10:05",
+                    "priority": "High",
+                    "status": "done",
+                    "fields": {
+                      "Number": "ABC123",
+                      "Price": 96
+                    }
+                  },
+                  {
+                    "title": "Hotel, 4 nights",
+                    "due": "+45d",
+                    "fields": {
+                      "Number": "H-55210",
+                      "Price": 420
+                    },
+                    "notes": "Free cancellation until a week before."
+                  },
+                  {
+                    "title": "Palace in Sintra: tickets",
+                    "due": "+30d",
+                    "fields": {
+                      "Price": 28
+                    }
+                  },
+                  {
+                    "title": "Flight home",
+                    "due": "+49d 17:35",
+                    "fields": {
+                      "Number": "ABC123",
+                      "Price": 104
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Before the trip",
+            "icon": "stdl:1006",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Passport or ID valid?",
+                    "due": "+3d",
+                    "priority": "Highest"
+                  },
+                  {
+                    "title": "Visa or entry rules",
+                    "due": "+3d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Travel insurance",
+                    "due": "+20d"
+                  },
+                  {
+                    "title": "Vaccinations: ask the doctor",
+                    "due": "+10d"
+                  },
+                  {
+                    "title": "Bank card works abroad?",
+                    "due": "+30d"
+                  },
+                  {
+                    "title": "Offline maps and tickets on the phone",
+                    "due": "+42d"
+                  },
+                  {
+                    "title": "Neighbor: plants and mail",
+                    "due": "+38d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spreadsheet",
+            "name": "Travel budget",
+            "icon": "stdl:1199",
+            "parts": [
+              {
+                "kind": "spreadsheet",
+                "workbook": {
+                  "v": 1,
+                  "sheets": [
+                    {
+                      "id": "s1",
+                      "name": "Budget",
+                      "dims": {
+                        "rows": 8,
+                        "cols": 4
+                      },
+                      "cells": {
+                        "0": {
+                          "0": {
+                            "v": "What",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "v": "Plan (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "2": {
+                            "v": "Real (USD)",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "3": {
+                            "v": "Left (USD)",
+                            "t": "s",
+                            "s": 1
+                          }
+                        },
+                        "1": {
+                          "0": {
+                            "v": "Transport",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 220,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 200,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B2-C2",
+                            "s": 2
+                          }
+                        },
+                        "2": {
+                          "0": {
+                            "v": "Hotel",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 420,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 420,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B3-C3",
+                            "s": 2
+                          }
+                        },
+                        "3": {
+                          "0": {
+                            "v": "Food, 5 days",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 200,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B4-C4",
+                            "s": 2
+                          }
+                        },
+                        "4": {
+                          "0": {
+                            "v": "Tickets and tours",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 80,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 28,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B5-C5",
+                            "s": 2
+                          }
+                        },
+                        "5": {
+                          "0": {
+                            "v": "Presents and other",
+                            "t": "s"
+                          },
+                          "1": {
+                            "v": 80,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "2": {
+                            "v": 0,
+                            "t": "n",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=B6-C6",
+                            "s": 2
+                          }
+                        },
+                        "6": {
+                          "0": {
+                            "v": "Total",
+                            "t": "s"
+                          },
+                          "1": {
+                            "f": "=SUM(B2:B6)",
+                            "s": 2
+                          },
+                          "2": {
+                            "f": "=SUM(C2:C6)",
+                            "s": 2
+                          },
+                          "3": {
+                            "f": "=SUM(D2:D6)",
+                            "s": 2
+                          }
+                        },
+                        "7": {
+                          "0": {
+                            "v": "Per day",
+                            "t": "s",
+                            "s": 1
+                          },
+                          "1": {
+                            "f": "=B7/5",
+                            "s": 3
+                          },
+                          "2": {
+                            "f": "=C7/5",
+                            "s": 3
+                          }
+                        }
+                      },
+                      "cols": {
+                        "0": {
+                          "w": 190
+                        },
+                        "1": {
+                          "w": 120
+                        },
+                        "2": {
+                          "w": 120
+                        },
+                        "3": {
+                          "w": 130
+                        }
+                      }
+                    }
+                  ],
+                  "active": 0,
+                  "styles": [
+                    {},
+                    {
+                      "font": {
+                        "b": true
+                      }
+                    },
+                    {
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "#,##0.00"
+                    },
+                    {
+                      "numFmt": "0%"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0%"
+                    },
+                    {
+                      "numFmt": "0"
+                    },
+                    {
+                      "font": {
+                        "b": true
+                      },
+                      "numFmt": "0"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Good to know there",
+            "icon": "stdl:118",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "**Emergency number:** 112\n\n**Hotel:** address and phone here, for the taxi\n\n**A few words:** *obrigado / obrigada* (thank you), *por favor* (please), *a conta* (the bill)\n\n**Tip:** the old tram is full at noon. Go before nine.\n"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Packing lists",
+        "icon": "stdl:1274",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Always",
+            "icon": "stdl:1274",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Passport or ID"
+                  },
+                  {
+                    "title": "Tickets and insurance card"
+                  },
+                  {
+                    "title": "Bank card and some cash"
+                  },
+                  {
+                    "title": "Phone, charger, adapter"
+                  },
+                  {
+                    "title": "Medicine"
+                  },
+                  {
+                    "title": "Toothbrush, toothpaste, soap"
+                  },
+                  {
+                    "title": "Underwear and socks: one per day, plus one"
+                  },
+                  {
+                    "title": "Shirts: one per day"
+                  },
+                  {
+                    "title": "Sleepwear"
+                  },
+                  {
+                    "title": "Comfortable shoes"
+                  },
+                  {
+                    "title": "Reusable water bottle"
+                  },
+                  {
+                    "title": "Headphones, book"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Beach",
+            "icon": "stdl:94",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Swimsuit"
+                  },
+                  {
+                    "title": "Sunscreen"
+                  },
+                  {
+                    "title": "Hat and sunglasses"
+                  },
+                  {
+                    "title": "Towel"
+                  },
+                  {
+                    "title": "Sandals"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Mountains",
+            "icon": "stdl:1278",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Hiking boots, worn in"
+                  },
+                  {
+                    "title": "Rain jacket"
+                  },
+                  {
+                    "title": "Warm layer"
+                  },
+                  {
+                    "title": "First-aid kit"
+                  },
+                  {
+                    "title": "Map, offline"
+                  },
+                  {
+                    "title": "Snacks"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Winter",
+            "icon": "stdl:227",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Warm coat"
+                  },
+                  {
+                    "title": "Gloves, hat, scarf"
+                  },
+                  {
+                    "title": "Thermal shirt"
+                  },
+                  {
+                    "title": "Hand cream"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "With children",
+            "icon": "stdl:255",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Favorite stuffed animal"
+                  },
+                  {
+                    "title": "Snacks and wipes"
+                  },
+                  {
+                    "title": "A small new toy for the way"
+                  },
+                  {
+                    "title": "Change of clothes in the hand luggage"
+                  },
+                  {
+                    "title": "Children’s passport"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Before locking the door",
+        "icon": "stdl:38",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Windows closed"
+              },
+              {
+                "title": "Stove and iron off"
+              },
+              {
+                "title": "Trash out"
+              },
+              {
+                "title": "Heating down"
+              },
+              {
+                "title": "Water off"
+              },
+              {
+                "title": "Keys with the neighbor"
+              },
+              {
+                "title": "Out-of-office message"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Ideas for later",
+        "icon": "stdl:1035",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Places",
+            "icon": "stdl:13",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Slovenia: lake and mountains",
+                    "fields": {
+                      "Best time": "June",
+                      "Days": 7
+                    }
+                  },
+                  {
+                    "title": "Night train to Rome",
+                    "fields": {
+                      "Best time": "Spring",
+                      "Days": 4
+                    }
+                  },
+                  {
+                    "title": "Cabin by the sea",
+                    "fields": {
+                      "Best time": "September",
+                      "Days": 3
+                    }
+                  },
+                  {
+                    "title": "Northern lights",
+                    "fields": {
+                      "Best time": "Winter",
+                      "Days": 6
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "memo",
+            "name": "Travel diary",
+            "icon": "stdl:1010",
+            "parts": [
+              {
+                "kind": "memo",
+                "markdown": "One picture and three sentences a day.\n\n- What surprised me?\n- What did it smell like?\n- Whom did we meet?\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

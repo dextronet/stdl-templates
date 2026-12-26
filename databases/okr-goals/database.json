@@ -1,0 +1,594 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "okr-goals",
+  "name": "OKR Goals",
+  "description": "Objectives and key results for one quarter: three objectives, measurable key results with a score that works itself out, the initiatives behind them, weekly check-ins and a retrospective at the end.",
+  "category": "planning",
+  "tags": [
+    "okr",
+    "objectives",
+    "key-results",
+    "goal-setting",
+    "strategy"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Kind",
+        "type": "select",
+        "options": [
+          {
+            "name": "Key result",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Initiative",
+            "color": "#1C7ED6"
+          }
+        ]
+      },
+      {
+        "name": "Owner",
+        "type": "text"
+      },
+      {
+        "name": "Confidence",
+        "type": "select",
+        "options": [
+          {
+            "name": "On track",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "At risk",
+            "color": "#E8590C"
+          },
+          {
+            "name": "Off track",
+            "color": "#E03131"
+          }
+        ]
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "OKR Goals",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "OKRs in one minute",
+        "icon": "stdl:126",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Objective**: where do we want to go? Short, clear, and worth getting up for.\n\n**Key results**: how do we see that we are there? Two to four numbers per objective. A key result is a *result*, not a task.\n\n**Initiatives**: what we do to move the numbers. These may change every week.\n\nScore each key result from 0.0 to 1.0 in the sheet **Scores**. With ambitious goals, about 0.7 is a success. If everything reaches 1.0, aim higher next time.\n\nAt most three objectives. If everything is a priority, nothing is.\n"
+          }
+        ]
+      },
+      {
+        "key": "quarter",
+        "type": "list",
+        "name": "This quarter",
+        "icon": "stdl:1016",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "O1 Customers love how fast we answer",
+            "icon": "stdl:92",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "KR 1.1 First answer within 4 hours instead of 11",
+                    "priority": "High",
+                    "percent": 55,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Dana",
+                      "Confidence": "On track"
+                    }
+                  },
+                  {
+                    "title": "KR 1.2 Satisfaction from 82% to 90%",
+                    "priority": "High",
+                    "percent": 40,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Dana",
+                      "Confidence": "At risk"
+                    }
+                  },
+                  {
+                    "title": "KR 1.3 Half of all questions answered by the help pages",
+                    "percent": 30,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Leo",
+                      "Confidence": "On track"
+                    }
+                  },
+                  {
+                    "title": "Write answers to the 20 most frequent questions",
+                    "due": "+9d",
+                    "estimate_minutes": 300,
+                    "fields": {
+                      "Kind": "Initiative",
+                      "Owner": "Leo"
+                    }
+                  },
+                  {
+                    "title": "Plan who answers at lunchtime",
+                    "due": "+3d",
+                    "fields": {
+                      "Kind": "Initiative",
+                      "Owner": "Dana"
+                    }
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "O2 New users succeed in their first week",
+            "icon": "stdl:1200",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "KR 2.1 60% finish the first steps (now 38%)",
+                    "priority": "High",
+                    "percent": 20,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Mia",
+                      "Confidence": "At risk"
+                    }
+                  },
+                  {
+                    "title": "KR 2.2 35% come back on day 7 (now 24%)",
+                    "percent": 25,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Mia",
+                      "Confidence": "On track"
+                    }
+                  },
+                  {
+                    "title": "Talk to ten new users",
+                    "due": "+12d",
+                    "fields": {
+                      "Kind": "Initiative",
+                      "Owner": "Mia"
+                    }
+                  },
+                  {
+                    "title": "Shorten the sign-up to two steps",
+                    "due": "+25d",
+                    "estimate_minutes": 960,
+                    "fields": {
+                      "Kind": "Initiative",
+                      "Owner": "Jon"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "O3 A team that likes Mondays",
+            "icon": "stdl:34",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "KR 3.1 Team survey from 6.9 to 8.0",
+                    "percent": 50,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Ruth",
+                      "Confidence": "On track"
+                    }
+                  },
+                  {
+                    "title": "KR 3.2 No more than 5 meeting hours per person and week",
+                    "percent": 70,
+                    "fields": {
+                      "Kind": "Key result",
+                      "Owner": "Ruth",
+                      "Confidence": "On track"
+                    }
+                  },
+                  {
+                    "title": "Cancel or shorten three repeating meetings",
+                    "due": "+6d",
+                    "fields": {
+                      "Kind": "Initiative",
+                      "Owner": "Ruth"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Scores",
+        "icon": "stdl:1111",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Scores",
+                  "dims": {
+                    "rows": 8,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Key result",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Start",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Target",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Now",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Score",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "1.1 First answer in hours",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 11,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 7,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D2-B2)/(C2-B2)",
+                        "s": 2
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "1.2 Satisfaction in %",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 82,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 90,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 85,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D3-B3)/(C3-B3)",
+                        "s": 2
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "1.3 Answered by help pages in %",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 20,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 50,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 29,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D4-B4)/(C4-B4)",
+                        "s": 2
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "2.1 Finish the first steps in %",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 38,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 60,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 43,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D5-B5)/(C5-B5)",
+                        "s": 2
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "2.2 Come back on day 7 in %",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 24,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 35,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 27,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D6-B6)/(C6-B6)",
+                        "s": 2
+                      }
+                    },
+                    "6": {
+                      "0": {
+                        "v": "3.2 Meeting hours a week",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 9,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 6,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "4": {
+                        "f": "=(D7-B7)/(C7-B7)",
+                        "s": 2
+                      }
+                    },
+                    "7": {
+                      "0": {
+                        "v": "Average",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "f": "=AVERAGE(E2:E7)",
+                        "s": 3
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 330
+                    },
+                    "1": {
+                      "w": 90
+                    },
+                    "2": {
+                      "w": 90
+                    },
+                    "3": {
+                      "w": 90
+                    },
+                    "4": {
+                      "w": 90
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Check-ins",
+        "icon": "stdl:1024",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Weekly check-in: numbers, confidence, next steps",
+                "estimate_minutes": 15,
+                "repeat": {
+                  "every": "week",
+                  "weekdays": [
+                    1
+                  ],
+                  "time": "10:00"
+                },
+                "notes": "Fifteen minutes. For each key result: the new number, on track or not, and the one thing to do this week."
+              },
+              {
+                "title": "Mid-quarter look: which objective needs help?",
+                "due": "+42d",
+                "estimate_minutes": 60
+              },
+              {
+                "title": "End of the quarter: score and learn",
+                "due": "+85d",
+                "estimate_minutes": 90,
+                "subtask_order": "manual",
+                "subtasks": [
+                  {
+                    "title": "Final numbers"
+                  },
+                  {
+                    "title": "What moved them?"
+                  },
+                  {
+                    "title": "What do we stop doing?"
+                  },
+                  {
+                    "title": "Draft of the next objectives"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "todo_list",
+        "name": "Ideas for next quarter",
+        "icon": "stdl:11",
+        "options": {
+          "task_order": "manual"
+        },
+        "parts": [
+          {
+            "kind": "tasks",
+            "tasks": [
+              {
+                "title": "Enter a second market"
+              },
+              {
+                "title": "Halve the time for a new release"
+              },
+              {
+                "title": "A program for partners"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Good and bad key results",
+        "icon": "stdl:1182",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "| Instead of | Better |\n| --- | --- |\n| Improve support | First answer within 4 hours instead of 11 |\n| Launch the newsletter | 2,000 subscribers who open every second issue |\n| Hire people | Three open positions filled by the end of March |\n\nAsk: *could we tick it off without anything getting better?* Then it is a task.\n"
+          }
+        ]
+      }
+    ]
+  }
+}

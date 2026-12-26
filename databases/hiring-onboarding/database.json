@@ -1,0 +1,699 @@
+{
+  "format": "stdl-template",
+  "schema": 1,
+  "id": "hiring-onboarding",
+  "name": "Hiring & Onboarding",
+  "description": "From “we need someone” to the first hundred days: the job ad, applicants by stage with a fair score, interview questions, the offer and an onboarding plan that makes new people feel expected.",
+  "category": "work",
+  "tags": [
+    "hiring",
+    "recruiting",
+    "onboarding",
+    "interview",
+    "hr"
+  ],
+  "author": "Dextronet",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "minAppVersion": "12.0.2",
+  "preview": "preview.png",
+  "database": {
+    "start": "first",
+    "fields": [
+      {
+        "name": "Stage",
+        "type": "select",
+        "options": [
+          {
+            "name": "New",
+            "color": "#868E96"
+          },
+          {
+            "name": "First call",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Interview",
+            "color": "#7048E8"
+          },
+          {
+            "name": "Offer",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "No",
+            "color": "#E03131"
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "type": "select",
+        "options": [
+          {
+            "name": "Website",
+            "color": "#1C7ED6"
+          },
+          {
+            "name": "Referral",
+            "color": "#2B8A3E"
+          },
+          {
+            "name": "Job site",
+            "color": "#E8590C"
+          }
+        ]
+      },
+      {
+        "name": "Score",
+        "type": "rating"
+      }
+    ]
+  },
+  "root": {
+    "type": "list",
+    "name": "Hiring & Onboarding",
+    "children": [
+      {
+        "key": "start",
+        "type": "memo",
+        "name": "Start here",
+        "icon": "stdl:118",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "**Decide what you need before you read the first application.**\n\n1. Write down the three things the person must be able to do. Put them into the **Scorecard**.\n2. Publish the ad and set a date for the last interview.\n3. Ask every applicant **the same questions**. Score right after the talk, before you speak with the others.\n4. Answer everyone within a week, with a yes or a no.\n5. The day someone says yes, **Onboarding** begins.\n\nKeep applicants’ data only as long as the law in your country allows, and delete it afterwards.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Job: customer advisor",
+        "icon": "stdl:7",
+        "children": [
+          {
+            "type": "document",
+            "name": "Job ad",
+            "icon": "stdl:1112",
+            "parts": [
+              {
+                "kind": "document",
+                "markdown": "# Customer advisor (full-time or part-time)\n\n**You help people who are stuck, and you enjoy it.**\n\n## What you do\n\n- Answer questions by phone and email\n- Turn frequent questions into help pages\n- Tell the team what customers wish for\n\n## What you bring\n\n- You explain difficult things simply\n- You stay friendly when others don’t\n- You write well\n\n## What we offer\n\n- Salary from … to …\n- 28 days of vacation, two days a week from home\n- A mentor for the first three months\n\n**Apply by email with a few sentences about a problem you solved for someone. No cover letter needed.**\n"
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Tasks for this job",
+            "icon": "stdl:1006",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Agree on salary and start date",
+                    "priority": "High",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Write the job ad",
+                    "status": "done"
+                  },
+                  {
+                    "title": "Publish it in three places",
+                    "due": "+1d",
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Our website"
+                      },
+                      {
+                        "title": "A job site"
+                      },
+                      {
+                        "title": "Ask the team for people they know"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Plan the interview days",
+                    "due": "+4d"
+                  },
+                  {
+                    "title": "Last interview",
+                    "due": "+28d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Decision",
+                    "due": "+31d",
+                    "priority": "High"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "applicants",
+        "type": "list",
+        "name": "Applicants",
+        "icon": "stdl:1195",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "1 New",
+            "icon": "stdl:0",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Sam B.",
+                    "due": "+2d",
+                    "fields": {
+                      "Stage": "New",
+                      "Source": "Job site"
+                    }
+                  },
+                  {
+                    "title": "Priya K.",
+                    "due": "+2d",
+                    "fields": {
+                      "Stage": "New",
+                      "Source": "Referral"
+                    }
+                  },
+                  {
+                    "title": "Tomás R.",
+                    "due": "+3d",
+                    "fields": {
+                      "Stage": "New",
+                      "Source": "Website"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "2 First call",
+            "icon": "stdl:1028",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Hannah W.",
+                    "due": "+3d 10:00",
+                    "estimate_minutes": 20,
+                    "fields": {
+                      "Stage": "First call",
+                      "Source": "Website"
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Why this job?"
+                      },
+                      {
+                        "title": "Salary and start date"
+                      },
+                      {
+                        "title": "Questions they have"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "3 Interview",
+            "icon": "stdl:1024",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Jonas F.",
+                    "due": "+6d 14:00",
+                    "priority": "High",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Stage": "Interview",
+                      "Source": "Referral",
+                      "Score": 4
+                    },
+                    "subtask_order": "manual",
+                    "subtasks": [
+                      {
+                        "title": "Send the invitation with names and duration"
+                      },
+                      {
+                        "title": "Book the quiet room"
+                      },
+                      {
+                        "title": "Print the scorecard"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Aylin D.",
+                    "due": "+7d 10:00",
+                    "priority": "High",
+                    "estimate_minutes": 60,
+                    "fields": {
+                      "Stage": "Interview",
+                      "Source": "Job site"
+                    }
+                  }
+                ]
+              }
+            ],
+            "key": "first"
+          },
+          {
+            "type": "todo_list",
+            "name": "4 Offer",
+            "icon": "stdl:1182",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": []
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Said no",
+            "icon": "stdl:128",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Reply to M. S. with thanks",
+                    "due": "+1d",
+                    "fields": {
+                      "Stage": "No"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spreadsheet",
+        "name": "Scorecard",
+        "icon": "stdl:1005",
+        "parts": [
+          {
+            "kind": "spreadsheet",
+            "workbook": {
+              "v": 1,
+              "sheets": [
+                {
+                  "id": "s1",
+                  "name": "Scores",
+                  "dims": {
+                    "rows": 6,
+                    "cols": 5
+                  },
+                  "cells": {
+                    "0": {
+                      "0": {
+                        "v": "Points 1 to 5",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "v": "Weight",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "2": {
+                        "v": "Jonas F.",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "3": {
+                        "v": "Aylin D.",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "4": {
+                        "v": "Applicant 3",
+                        "t": "s",
+                        "s": 1
+                      }
+                    },
+                    "1": {
+                      "0": {
+                        "v": "Explains simply",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "2": {
+                      "0": {
+                        "v": "Stays friendly under pressure",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "3": {
+                      "0": {
+                        "v": "Writes well",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 3,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "4": {
+                      "0": {
+                        "v": "Learns fast",
+                        "t": "s"
+                      },
+                      "1": {
+                        "v": 2,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "2": {
+                        "v": 5,
+                        "t": "n",
+                        "s": 6
+                      },
+                      "3": {
+                        "v": 4,
+                        "t": "n",
+                        "s": 6
+                      }
+                    },
+                    "5": {
+                      "0": {
+                        "v": "Sum",
+                        "t": "s",
+                        "s": 1
+                      },
+                      "1": {
+                        "f": "=SUM(B2:B5)",
+                        "s": 7
+                      },
+                      "2": {
+                        "f": "=SUMPRODUCT($B2:$B5,C2:C5)",
+                        "s": 7
+                      },
+                      "3": {
+                        "f": "=SUMPRODUCT($B2:$B5,D2:D5)",
+                        "s": 7
+                      },
+                      "4": {
+                        "f": "=SUMPRODUCT($B2:$B5,E2:E5)",
+                        "s": 7
+                      }
+                    }
+                  },
+                  "cols": {
+                    "0": {
+                      "w": 220
+                    },
+                    "1": {
+                      "w": 100
+                    },
+                    "2": {
+                      "w": 100
+                    },
+                    "3": {
+                      "w": 100
+                    },
+                    "4": {
+                      "w": 100
+                    }
+                  }
+                }
+              ],
+              "active": 0,
+              "styles": [
+                {},
+                {
+                  "font": {
+                    "b": true
+                  }
+                },
+                {
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "#,##0.00"
+                },
+                {
+                  "numFmt": "0%"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0%"
+                },
+                {
+                  "numFmt": "0"
+                },
+                {
+                  "font": {
+                    "b": true
+                  },
+                  "numFmt": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "memo",
+        "name": "Interview questions",
+        "icon": "stdl:117",
+        "parts": [
+          {
+            "kind": "memo",
+            "markdown": "Ask everyone the same ones.\n\n1. Tell me about a customer you couldn’t help at first. What did you do?\n2. Explain something from your hobby to me as if I had never heard of it.\n3. When was your last mistake at work, and what changed afterwards?\n4. What makes a good team for you?\n5. *Exercise:* here is a short, angry email. Write an answer. You have ten minutes.\n\n**Don’t ask** about family plans, religion, health, age or origin. It isn’t fair, and in many countries it isn’t allowed.\n"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "name": "Onboarding",
+        "icon": "stdl:197",
+        "children": [
+          {
+            "type": "todo_list",
+            "name": "Before the first day",
+            "icon": "stdl:1018",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Contract signed",
+                    "due": "+35d",
+                    "priority": "High"
+                  },
+                  {
+                    "title": "Order computer, chair, keys",
+                    "due": "+38d"
+                  },
+                  {
+                    "title": "Create accounts",
+                    "due": "+50d"
+                  },
+                  {
+                    "title": "Choose a mentor",
+                    "due": "+45d"
+                  },
+                  {
+                    "title": "Email: where, when, who, what about lunch",
+                    "due": "+53d"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "First day",
+            "icon": "stdl:94",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Welcome at the door",
+                    "due": "+60d 09:00"
+                  },
+                  {
+                    "title": "Tour, keys, computer",
+                    "due": "+60d 09:30",
+                    "estimate_minutes": 60
+                  },
+                  {
+                    "title": "Lunch with the team",
+                    "due": "+60d 12:00"
+                  },
+                  {
+                    "title": "One small, real task",
+                    "due": "+60d 14:00",
+                    "estimate_minutes": 60
+                  },
+                  {
+                    "title": "How was it?",
+                    "due": "+60d 16:00",
+                    "estimate_minutes": 15
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "First month",
+            "icon": "stdl:1009",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Meet someone from every team",
+                    "due": "+70d"
+                  },
+                  {
+                    "title": "Listen to ten customer calls",
+                    "due": "+74d"
+                  },
+                  {
+                    "title": "Talk at the end of each week",
+                    "due": "+67d",
+                    "estimate_minutes": 20
+                  },
+                  {
+                    "title": "30-day talk: what surprised you?",
+                    "due": "+90d",
+                    "priority": "High",
+                    "estimate_minutes": 45
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "todo_list",
+            "name": "Up to day 90",
+            "icon": "stdl:1180",
+            "options": {
+              "task_order": "manual"
+            },
+            "parts": [
+              {
+                "kind": "tasks",
+                "tasks": [
+                  {
+                    "title": "Works alone on normal questions",
+                    "due": "+105d"
+                  },
+                  {
+                    "title": "60-day talk",
+                    "due": "+120d",
+                    "estimate_minutes": 45
+                  },
+                  {
+                    "title": "90-day talk: stay, change, grow",
+                    "due": "+150d",
+                    "priority": "High",
+                    "estimate_minutes": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
